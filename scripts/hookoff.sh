@@ -22,9 +22,6 @@
 #
 # Nor ~/.local/bin/doc-ids, doc-get, agent-stats or fedit: plain commands, harmless
 # with the team off.
-#
-# Deliberately does NOT touch opencode.jsonc / the llmward provider lock —
-# that's a separate, permanent DLP-routing boundary, not "team presence".
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

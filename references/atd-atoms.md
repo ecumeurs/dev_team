@@ -187,8 +187,7 @@ and everything that references them.
 
 ## Without an LLM provider
 
-atd's LLM calls go to Ollama. When no provider in `.atd` answers (always in
-a cloud session, and at home whenever Ollama is down), atd falls back to its
+atd's LLM calls go to Ollama. When no provider in `.atd` answers (whenever Ollama is down), atd falls back to its
 `ide_agent` passthrough. The signs are `Provider=ide_agent (IDE Fallback)`
 on stderr, `Task delegated to IDE Agent: …/pipeline_output/task_list.md` on
 stdout, or an error saying a command "requires a local or remote Ollama

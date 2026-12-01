@@ -18,7 +18,7 @@ A branch checked out in a worktree is read from that worktree, uncommitted
 changes included (`--committed` reads the branch instead); any other branch is
 read as committed. Reservations live in the repository's common git directory,
 which all its worktrees share and nothing commits, so two worktrees on one
-machine never get the same number. Separate clones (a cloud session) don't
+machine never get the same number. Separate clones don't
 share it: `compare` and `lint` catch what they collide on.
 
 Standard library only.

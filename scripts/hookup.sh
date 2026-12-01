@@ -40,9 +40,6 @@
 # nothing unless every one matched (a python .replace or sed -i reports
 # success on a miss): ~/.local/bin/fedit -> scripts/fedit.py. hookoff.sh
 # leaves it in place.
-#
-# Deliberately does NOT touch opencode.jsonc / the llmward provider lock —
-# that's a separate, permanent DLP-routing boundary, not "team presence".
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
