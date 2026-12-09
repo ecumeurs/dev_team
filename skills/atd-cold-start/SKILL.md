@@ -18,7 +18,7 @@ Code is the source of truth; your job is to produce an honest first draft of
 2. **Prioritize.** `atd roadmap --dir <src> --out roadmap.json` ranks files by
    complexity/density. Work the densest files first — that's where the
    highest-value atoms live.
-3. **Index (best-effort).** `atd index` builds the semantic vector DB. This
+3. **Index (best-effort).** `atd index --mode all` builds the semantic vector DB. This
    needs a configured embedding provider (Ollama by default); if it's not
    available, skip it and rely on `atd query` / grep instead — don't block
    cold-start on infrastructure that isn't your job to stand up.

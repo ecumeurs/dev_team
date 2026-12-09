@@ -48,7 +48,8 @@ for anything that slips past planning, once implementation catches up
    document if no such pointer is given.
 3. **On a milestone refinement, find what already exists before drafting
    anything new.** Query existing BUSINESS-layer atoms (`atd query --field
-   layer --search BUSINESS`, `atd search --query "<mechanic>"`) for the spec
+   layer --search BUSINESS`, then `atd index --mode all` and
+   `atd search --query "<mechanic>"`) for the spec
    sections under consideration. A refined objective or mechanic usually
    means an existing atom needs `atd update` (revised INTENT/LOGIC/
    EXPECTATION), not a fresh atom — reserve new atoms for material the spec

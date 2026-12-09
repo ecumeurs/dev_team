@@ -18,9 +18,11 @@ The leader hands you the task in its own words — no file paths yet, because
 none have been identified. Your job is to find what, if anything, already
 governs this area of the business.
 
-1. **Query by meaning, not by guessing IDs.** `atd search --query "<task in
-   plain language>"` (semantic search over atoms) is the primary tool here —
-   this is exactly the "find existing atoms before creating new ones" use
+1. **Query by meaning, not by guessing IDs.** Refresh the index with
+   `atd index --mode all` ("Semantic index" in
+   `~/.local/share/dev_team/references/atd-atoms.md`). Then
+   `atd search --query "<task in plain language>"` (semantic search over
+   atoms) is the primary tool here — this is exactly the "find existing atoms before creating new ones" use
    case. Follow up with `atd query --field <field> --search <value>` for any
    keyword/type/tag lead the semantic search surfaces (e.g. narrowing to
    `type=RULE` or a suspected `tags` value). Without Ollama,
@@ -103,7 +105,8 @@ radius your role exists to catch. Collapse D1+D2 into one lightweight call:
 
 1. `atd map --file <path>` (the file is already known — the leader's whole
    premise on this path is that the target is obvious) plus one `atd search
-   --query "<short task description>"` as a cheap cross-check.
+   --query "<short task description>"`, after `atd index --mode all`, as a
+   cheap cross-check.
 2. If either turns up a STABLE/BUSINESS atom in the blast radius, or no atom
    at all with the description also giving too little to infer one —
    escalate to a full D1/D2 pass rather than guessing on a shortened

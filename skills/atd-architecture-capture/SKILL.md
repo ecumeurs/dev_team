@@ -24,7 +24,7 @@ exists.
    leader's decision has moved outside the area D1/D2 originally checked.
 2. **Check for a near-miss first.** `atd query --field layer --search
    ARCHITECTURE` plus `atd search --query "<the decision, in plain
-   language>"` — a refined or extended version of an existing API/entity/
+   language>"`, after `atd index --mode all` — a refined or extended version of an existing API/entity/
    module usually means `atd update` on that atom, not a fresh one. Reserve a
    new atom for architecture the project genuinely didn't have before.
 3. **Classify by ATD type**: API, ENTITY, MODULE, SERVICE, UI, or

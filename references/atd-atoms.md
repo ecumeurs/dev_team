@@ -185,6 +185,25 @@ and everything that references them.
   that traces back to a BUSINESS-layer atom, never CONTRACT or VISION
   directly.
 
+## Semantic index
+
+`atd search --query` reads a vector index that only `atd index` builds or
+refreshes; writing atoms or code does not touch it. The index lives outside
+the repo, in `~/.cache/atd/<hash>/index.db`, so it is never committed.
+
+- **Refresh it right before you search**: run `atd index --mode all` as the
+  first step of any pass that uses `atd search --query`. The default mode
+  indexes code only and misses the atoms. A refresh re-embeds only files
+  whose mtime changed, so it is cheap after the first build.
+- `no semantic index found for this project` means it was never built: run
+  `atd index --mode all`, then search.
+- When the embedding provider is down, `index` fails: say in your report that
+  semantic search was unavailable, and search as "No substitute" below says.
+  Never present a grep-only search as a semantic one.
+- After the embedding model or the Ollama version changes, the refresh keeps
+  the old vectors (it only compares mtimes): delete the project's
+  `~/.cache/atd/<hash>/` directory and run `atd index --mode all`.
+
 ## Without an LLM provider
 
 atd's LLM calls go to Ollama. When no provider in `.atd` answers (whenever Ollama is down), atd falls back to its
@@ -225,7 +244,7 @@ one tool call per row.
 |---|---|
 | Bootstrap project | `atd init` / `atd init --docs <path> --model <name>` / `atd init --upgrade` |
 | Prioritize files by complexity | `atd roadmap --dir <src> --out roadmap.json` |
-| Build semantic index | `atd index` |
+| Build or refresh the semantic index (see "Semantic index") | `atd index --mode all` |
 | Propose atom boundaries | **Manual Dissection Protocol** (above); `atd dissect` no longer exists |
 | Rebuild parent/dependent graph | `atd weave` |
 | Find/confirm/propose atom-code matches | `atd map --file <path> [--atom <id>] [--new]` |
