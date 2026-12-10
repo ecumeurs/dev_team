@@ -20,7 +20,7 @@ directory at a target is left alone and reported. Setup links:
 | `~/.config/opencode/agents` | `agents/` |
 | `~/.claude/skills/<name>` | `skills/<name>/`, one link per skill (OpenCode reads them too) |
 | `~/.local/share/dev_team/references` | `references/` |
-| `~/.local/bin/{doc-ids,doc-get,fedit,agent-stats,cve-watch}` | `scripts/*.py` |
+| `~/.local/bin/{doc-ids,doc-get,fedit,agent-stats,chunk-cost,cve-watch}` | `scripts/*.py` |
 | `~/.config/systemd/user/cve-watch.{service,timer}` | `systemd/`, timer enabled |
 
 `cve-watch` needs osv-scanner:
@@ -36,6 +36,7 @@ Teardown leaves the timer running; stop it with
 | `coordination-leader` | Scopes ambiguous or multi-part requests before handing off. |
 | `spec-writer` | Turns an unscoped idea into a master spec, then writes its build plan. |
 | `coding-executor` | Implements one bounded, already-scoped step. |
+| `chunk-builder` | Builds one build-plan chunk from the wave driver's brief, with a minimal toolset. |
 | `codebase-explorer` | Read-only: finds code, call chains, patterns. |
 | `web-researcher` | Read-only: external libraries, docs, OSS source. |
 | `reviewer` | OKAY/REJECT gate on plans and finished work. |
@@ -83,6 +84,7 @@ under `~/work` and writes new findings to each project's `SECURITY_TODO.md`.
 | `doc-get` | Prints exactly one chunk, spec section, register entry or atom; `doc-get pack <chunk>` gathers a chunk's context; `doc-get lint` checks the trees. |
 | `doc-ids` | Hands out the next free `D`/`O`/`Q` register ID across worktrees; finds and fixes collisions. |
 | `fedit` | Exact-match multi-block file edits that fail loudly instead of silently. |
+| `chunk-cost` | A build plan's projected cost per chunk and lane (`plan`), its structural check, and measured costs from transcripts (`actual`, `calibrate`). |
 | `agent-stats` | Cost, tokens and peak context of a chunk or wave, from session transcripts. |
 | `cve-watch` | Vulnerability lookups and sweeps (osv-scanner + NVD). |
 

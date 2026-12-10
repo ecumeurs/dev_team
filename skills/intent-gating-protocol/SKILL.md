@@ -78,15 +78,16 @@ task to the wave, per "Intent gating under a plan" in
 `~/.local/share/dev_team/references/build-plan-model.md`:
 
 - **The wave driver** calls documentalist once at the wave's start for a
-  wave preflight (a full pass over every chunk's Atoms and Files, a verdict
+  wave preflight (a full pass over every chunk's Atoms, Creates and Changes, a verdict
   per chunk) together with every architecture capture the wave's chunks
   name, and once after the wave gate's tests for one post-task sync over
   the wave's diff, which applies the merged chunks' planned Revisions.
-- **A chunk owner** (coding-leader in chunk mode) runs no preflight, capture
-  or sync. Its brief carries the chunk's verdict, governing entries and
-  capture IDs. It calls documentalist only for a peek when it meets an entry
-  that contradicts the chunk, or an architectural decision nobody captured,
-  and reports either one to the driver instead of resolving it.
+- **A chunk owner** (`chunk-builder`, or coding-leader in chunk mode) runs
+  no preflight, capture or sync. Its brief carries the chunk's verdict,
+  governing entries and capture IDs. When it meets an entry that contradicts
+  the chunk, or an architectural decision nobody captured, it reports either
+  one to the driver instead of resolving it (a coding-leader may first ask
+  documentalist for a peek).
 - **An inserted chunk** gets a peek over its files before it starts.
 
 A wave preflight's halt stops the chunk it concerns, not the wave. The

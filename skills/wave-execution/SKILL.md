@@ -1,6 +1,6 @@
 ---
 name: wave-execution
-description: Use when driving a build plan wave by wave (a `specs/versions/<v>/build-plan*.md` whose chunks are grouped into waves) — normally from the user's top-level session — to start a wave, get its single intent preflight and captures, dispatch each chunk to a coding-leader in chunk mode with the standard brief, run the wave gate and the sync, report to the owner and merge on request. Also covers mid-wave events (a blocked chunk, an insertion, a ruling, a chunk owner whose context is getting heavy).
+description: Use when driving a build plan wave by wave (a `specs/versions/<v>/build-plan*.md` whose chunks are grouped into waves) — normally from the user's top-level session — to start a wave, get its single intent preflight and captures, dispatch each chunk to a chunk-builder with the standard brief, run the wave gate and the sync, report to the owner and merge on request. Also covers mid-wave events (a blocked chunk, an insertion, a ruling, a chunk owner whose context is getting heavy).
 ---
 
 # Wave execution (for the wave driver)
@@ -17,7 +17,7 @@ gate's status once it clears), dispatching, relaying between the owner and
 the agents, the wave's merge into `main`.
 What never is: plan content (send it to `spec-writer`), intent records
 (`documentalist`), design (`ux-writer`), the code itself (the chunk's
-`coding-leader`). Keep your own context small: you read reports, not diffs.
+`chunk-builder`). Keep your own context small: you read reports, not diffs.
 
 ## Where every wave edit lands
 
@@ -53,7 +53,7 @@ plan's deltas name).
    > Wave preflight for <release> wave <n> (build plan
    > `<path>`, model `~/.local/share/dev_team/references/build-plan-model.md`,
    > "Intent gating under a plan"). Chunks: <ids>. Run a full preflight
-   > from each chunk's **Atoms** line and **Files**; give one verdict per
+   > from each chunk's **Atoms**, **Creates** and **Changes** lines; give one verdict per
    > chunk. Then record every **Architecture capture** these chunks name,
    > before any code, and commit your record changes on branch `<wave
    > branch>` in `<worktree>`. Report per-chunk verdicts, the capture IDs,
@@ -70,8 +70,11 @@ plan's deltas name).
 ## Running chunks
 
 Dispatch chunks in the wave's order (topological, ties by number), at most
-κ in flight (the plan's delta, default 1). One `coding-leader` per chunk,
-in the background, with the brief below. Fill it from the plan and the wave
+κ in flight (the plan's delta, default 1). One `chunk-builder` per chunk,
+in the background, with the brief below. It has no agents to call and a
+short prompt, so it starts on far less context than a `coding-leader`;
+send a `coding-leader` (it reads "Chunk mode" as its own) only for a chunk
+that needs helper agents, such as a sweep over many files. Fill it from the plan and the wave
 log; paste the chunk's text verbatim, don't paraphrase it, and don't
 pre-settle its design beyond what the plan, the spec and the design set
 already settle: that judgment is the chunk owner's. You read the chunk's
@@ -163,9 +166,9 @@ When a chunk owner reports:
   owner or `spec-writer` to decide (the chunk owner's report proposes one).
   Once it is settled, `documentalist` records it (a capture, or the entry's
   revision, with the owner's sign-off where it needs one) on the wave
-  branch; log it; then a fresh `coding-leader` resumes from the stopped
+  branch; log it; then a fresh `chunk-builder` resumes from the stopped
   chunk's WIP commit, with the settlement in its brief.
-- **Paused (WIP).** Start a fresh `coding-leader` on the same brief, plus:
+- **Paused (WIP).** Start a fresh `chunk-builder` on the same brief, plus:
   "Resume from WIP commit <sha> on <branch>; its report: <paste>."
 - **Owner wants a running chunk to pause.** Send the owner a message to
   pass on: reach a safe point, WIP commit, report. Don't kill it.

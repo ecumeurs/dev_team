@@ -28,16 +28,27 @@ plan) sits next to it and belongs to the wave driver.
 
 ## Writing it
 
-1. **Ground the code facts.** Have `codebase-explorer` (or an earlier
-   grounding document) give you the files and seams each part of the spec
-   touches. A chunk's **Files** line is a claim about real code; verify it.
+1. **Ground the code facts.** Start from `chunk-cost map --repo <checkout>`
+   (each file's size in tokens, what imports it, the hubs; `--detail <dir>`
+   for one directory). Have `codebase-explorer` (or an earlier grounding
+   document) give you the behaviour and seams the map can't show. A
+   chunk's **Creates** and **Changes** lines are claims about real code;
+   verify them.
 2. **Cut chunks.** One feature slice per chunk, ending in one commit that
    leaves the app working. Size: a chunk owner should be able to hold it in
-   one session. When a chunk's brief would pass about five source files,
-   give it a split rule (halves `a`, `b`) rather than cutting it smaller
-   by layer: layer-by-layer cutting creates chains, and chains create thin
-   waves.
-3. **Fill the template** for every chunk. **Atoms** from what you know of
+   one session; a chunk of a few related behaviours is right, a chunk of one
+   function is too small (every owner pays the same start-up reading before
+   its first edit). When `chunk-cost plan` projects a chunk's peak over
+   about 250k, or it creates more than about five source files (stubs
+   aside), give it a split rule (halves `a`, `b`) rather than cutting it
+   smaller by layer: layer-by-layer cutting creates chains, and chains
+   create thin waves.
+3. **Fill the template** for every chunk. **Creates** and **Changes** list
+   every file, tests, fixtures, generated files and docs included: past
+   plans' lists missed most of these, and the owner's reading, the wave
+   preflight and the in-wave edge rule all work from them. Name what the
+   chunk only uses on **Interfaces**, so its owner looks it up instead of
+   reading the module. Declare the shared lists in the deltas. **Atoms** from what you know of
    the intent record (documentalist's wave preflight refines it).
    **Architecture capture** for every new or changed API, entity, module or
    flow the chunk decides. **Revisions** for intent the chunk will change.
@@ -62,7 +73,14 @@ plan) sits next to it and belongs to the wave driver.
    IDs and adopted measures into each chunk's **Data** line, a measure it
    proposes and the owner declines into the gates table as declined, and
    each human decision it raises into the gates table as a gate.
-8. **Review and approve.** Run `doc-get lint plan`: every spec anchor,
+8. **Measure.** Run `chunk-cost plan --repo <checkout> --plan <plan>`. It
+   projects each chunk's peak context, checks every listed path against the
+   code (a Changes path must exist, or be created by an earlier chunk), and
+   flags chunks over the split thresholds and parallel chunks in a wave
+   that change the same non-shared file. Fix each flag, or write its reason
+   in the chunk's split rule. Re-run it after every revision that changes
+   a chunk's files.
+9. **Review and approve.** Run `doc-get lint plan`: every spec anchor,
    definition-of-done item, design piece and intent ID a chunk names must
    resolve exactly (how to name design pieces: `build-plan-model.md`'s chunk
    template and `ui-ux-docs.md`, "Citing a piece"). Fix each one it lists;

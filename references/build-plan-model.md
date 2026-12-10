@@ -9,7 +9,8 @@ restate it.
 Three parties read it: `spec-writer`, who writes and maintains the plan
 (skill `build-plan-authoring`); the **wave driver**, normally the user's
 top-level session, which runs it (skill `wave-execution`); and
-`coding-leader`, which builds one chunk at a time in chunk mode.
+`chunk-builder`, which builds one chunk at a time (a `coding-leader` in
+chunk mode when a chunk needs helper agents).
 
 ## Why waves
 
@@ -44,7 +45,7 @@ chunk into waves.
 |---|---|
 | `spec-writer` | Writes the plan from the master spec and the design set, forms the waves, revises the plan when a ruling, an insertion, a split or a move changes it, and records rulings in `decisions.md`. The plan's only writer, except for its execution state. |
 | Wave driver | Runs each wave per skill `wave-execution`: branches, the wave preflight, chunk dispatch at κ, the wave gate, the sync, the report, the merge on the owner's word. Keeps the wave log and the plan's **execution state** current: each chunk's **Status** and **Record** lines, the waves table's Status column, a gate's status once it clears. Routes every other plan change to `spec-writer`. |
-| `coding-leader` (chunk mode) | Builds one chunk: tests first, implement, chunk checks, documents, one commit, merge into the wave branch. Writes the code itself. |
+| `chunk-builder` | Builds one chunk: tests first, implement, chunk checks, documents, one commit, merge into the wave branch. Writes the code itself, with no agents to call: it stops and reports on anything the chunk leaves unsettled. A `coding-leader` in chunk mode builds a chunk instead only when the driver judges it needs helper agents. |
 | `documentalist` | One wave preflight per wave (a verdict per chunk), the architecture captures before any code, one post-task sync over the wave's diff. |
 | `data-steward` | Once per version: a data preflight on the draft plan, a post-task sync at the release gate. See "Data register". |
 | `ux-writer`, `spec-writer` | Clear the design gates and spec gaps that block chunks. |
@@ -69,7 +70,12 @@ A plan holds the **current state** only. History lives elsewhere: rulings in
 5. **Workflow deltas.** Only what this plan adds to or changes in this
    model: κ if not 1, the project's commands for each verification level,
    checks a chunk keeps at chunk level (a replay-corpus guard, say), when
-   the sweep runs at the wave gate, the branch and worktree names.
+   the sweep runs at the wave gate, the branch and worktree names, and a
+   `Shared lists:` line naming the files several chunks append to (a
+   message table, a test-script list, generated schemas, golden outputs;
+   paths, `dir/` or globs), whose merge conflicts the chunk owner resolves.
+   A file whose order matters (a section list hashed in order) is not a
+   shared list.
 6. **Measurements and hand checks**, each assigned to the chunk or gate
    that runs it.
 7. **Chunks**, in the template below.
@@ -87,7 +93,18 @@ Architecture capture: <what the wave preflight must record, or "none">
 
 - Goal: one or two sentences.
 - Scope: what is in, what is explicitly out.
-- Files: the source and test files it creates or changes.
+- Creates: the files it brings into existence, tests and docs included,
+  each a backticked repo path.
+- Stubs: placeholder files it creates for a later chunk to fill:
+  `` `path` — filled by chunk <id> ``. Omit when none.
+- Changes: the existing files it edits, and files an earlier chunk creates
+  or stubs, tests, fixtures, generated files and docs included. A shared
+  list goes under Shared instead.
+- Shared: the shared lists (from the deltas) it appends to. Omit when none.
+- Interfaces: the surfaces it uses without changing them, each with where
+  it is defined: `` `GameStore` (`state`, `speed`) — `web/src/stores/game.ts` ``,
+  or `` <surface> — chunk <id> `` for one a chunk of this plan creates. The
+  owner looks these up instead of reading whole modules.
 - Spec sections / Design docs: links. Link a spec section by its anchor;
   name definition-of-done items as "items 2, 11". After a design document's
   link, name its sections or labelled items in parentheses, exactly as the
@@ -104,8 +121,10 @@ Architecture capture: <what the wave preflight must record, or "none">
 - Verification: "chunk checks", plus any check that is this chunk's point
   (a measurement, the area's own suite), and any check it places at the
   wave gate.
-- Split rule: when the brief would pass about five source files, the
-  halves (<id>a, <id>b) and what each covers.
+- Split rule: when `chunk-cost plan` projects the chunk's peak over about
+  250k, or it creates more than about five source files (stubs aside), the
+  halves (<id>a, <id>b) and what each covers. Each half goes to its own
+  owner.
 ```
 
 After merge, the driver adds one `Record:` line: the commit, and any place
@@ -143,8 +162,8 @@ gate for one chunk.
    chunks are large: the wave preflight has to read every chunk's files)
    and every new in-wave edge is allowed (next rule).
 5. **In-wave edges.** Chunks with no path between them must not change the
-   same source file (shared lists such as a test-script list or a README
-   table are fine; the chunk owner resolves those when it merges). A dependency between
+   same source file (the shared lists the deltas declare are fine; the
+   chunk owner resolves those when it merges). A dependency between
    two chunks of the same wave is allowed only when the interface the second
    one needs is fixed by an architecture capture made in the wave preflight,
    and the chain is at most two chunks long. Then one preflight still holds
@@ -223,8 +242,8 @@ Where the repo declares intent (skill `intent-gating-protocol`), gating moves
 from the task to the wave:
 
 - **Wave preflight.** At the wave's start, `documentalist` runs one full
-  preflight over every chunk of the wave, from the chunks' **Atoms** lines
-  and **Files**. It returns a verdict per chunk. A halt stops that chunk
+  preflight over every chunk of the wave, from the chunks' **Atoms**,
+  **Creates** and **Changes** lines. It returns a verdict per chunk. A halt stops that chunk
   only; the wave's other chunks go on. A spec gap goes to `spec-writer`, a
   design gap to `ux-writer`.
 - **Captures.** In the same pass, before any code, `documentalist` records

@@ -40,6 +40,11 @@
 # nothing unless every one matched (a python .replace or sed -i reports
 # success on a miss): ~/.local/bin/fedit -> scripts/fedit.py. hookoff.sh
 # leaves it in place.
+#
+# Also installs chunk-cost, a build plan's projected chunk and lane costs and
+# its structural check: ~/.local/bin/chunk-cost -> scripts/chunk-cost.py,
+# calibrated by references/chunk-cost-coeffs.json. hookoff.sh leaves it in
+# place.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -100,6 +105,8 @@ ensure_link "$REPO_DIR/scripts/agent-stats.py"   "$HOME/.local/bin/agent-stats" 
 
 # fedit: the command agents edit a file with when they read it through Bash.
 ensure_link "$REPO_DIR/scripts/fedit.py"         "$HOME/.local/bin/fedit"                       "fedit"           || failed=1
+# chunk-cost: projected chunk and lane costs of a build plan, and its check.
+ensure_link "$REPO_DIR/scripts/chunk-cost.py"    "$HOME/.local/bin/chunk-cost"                  "chunk-cost"      || failed=1
 
 # cve-watch: the command the advisor's skills call, and the daily timer.
 ensure_link "$REPO_DIR/scripts/cve-watch.py"     "$HOME/.local/bin/cve-watch"                   "cve-watch"       || failed=1
