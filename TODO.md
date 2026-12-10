@@ -41,3 +41,8 @@
   - maybe: an `NVD_API_KEY` (raises NVD's rate limit), a spec-writer **Dependencies** line on build-plan chunks
 - [ ] Host runtimes, postponed on 2026-10-26: Node.js 22.23.3 (nodesource) → 22.23.4 is available (`sudo apt-get install --only-upgrade nodejs`); PHP is not installed on the host, so check the projects that pin it (grav's `composer.json`, Docker images) instead
 
+- [ ] Atom retirement (owner, 2026-12-10, after the arch_gm three-way run): atoms describe what is now (Vision excepted), so an atom whose rule no longer holds is retired, not left beside its replacement.
+  - two steps, like a resolved issue: set `status: RETIRED` (with the atom that supersedes it, if any) and commit; delete the file in the next natural commit, so git keeps the trail
+  - a STABLE BUSINESS atom waiting for owner sign-off gets a visible "revision pending" mark in the file itself (pointing at the wave log or plan entry), so `docs/` never shows a stale rule silently; seen in arch_gm v0.3 (`rule_customers_pay_in_advance` beside `rule_anniversary_billing`, ~40 such atoms)
+  - atd: accept `RETIRED` (lint, check, stats, search should skip or flag it); dev_team: `references/atd-atoms.md` status line and the post-task sync / spec ingestion skills; intent-register backend gets the same
+  - do it after the experiment's run A ends (agents read dev_team live)
