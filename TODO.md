@@ -50,3 +50,9 @@
   - a `reviewer` pass on each wave's merged diff before the wave gate, and a whole-version pass at the release gate (code, tests, intent links), OKAY/REJECT with blocking items fed back as fix chunks
   - also from the run: borrow A's gates into a lighter shape (full UI critique in every display mode, re-validated after fixes; full browser rerun after each fix batch; plan review; design ALIGNED before freeze) and drop the fresh coding-leader per chunk (`fable_experiment/analysis/A-vs-C.md`)
   - after run A ends
+- [ ] Deterministic code-quality gate (owner, 2026-12-10): tools, not judgment, so the same commit always gets the same verdict.
+  - per project a `make quality` target (or the stack's equivalent) with pinned tool versions: Go golangci-lint (staticcheck, unused, gocyclo/gocognit, dupl), `deadcode`, `go test -cover`; web ESLint stricter rules plus `complexity`, jscpd, knip, vitest coverage; other stacks by analogy
+  - ratchet, not absolute thresholds: a committed baseline file (`quality-baseline.json`: complexity hotspots, duplication %, dead symbols, coverage per package); the gate fails when a change makes any figure worse, and a deliberate regression needs a logged decision that updates the baseline
+  - wired into the wave gate and the release gate (wave-execution, build-plan model), and run by coding-leader before closing outside waves; the reviewer pass reads its report instead of re-deriving the numbers
+  - pilot first: run the tool set on the three-way run's checkpoints (A, B, C) to calibrate rules and noise before any project adopts it
+  - after run A ends
