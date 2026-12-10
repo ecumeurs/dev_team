@@ -46,3 +46,7 @@
   - a STABLE BUSINESS atom waiting for owner sign-off gets a visible "revision pending" mark in the file itself (pointing at the wave log or plan entry), so `docs/` never shows a stale rule silently; seen in arch_gm v0.3 (`rule_customers_pay_in_advance` beside `rule_anniversary_billing`, ~40 such atoms)
   - atd: accept `RETIRED` (lint, check, stats, search should skip or flag it); dev_team: `references/atd-atoms.md` status line and the post-task sync / spec ingestion skills; intent-register backend gets the same
   - do it after the experiment's run A ends (agents read dev_team live)
+- [ ] Global code reviewer in wave mode (owner, 2026-12-10, from the arch_gm three-way run): today chunk mode skips `reviewer` by default (`claude-agents/coding-leader.md:334`) and the wave gate checks behaviour only, so no agent ever reads the code as a whole (duplication, weak or weakened tests, shortcuts, coupling).
+  - a `reviewer` pass on each wave's merged diff before the wave gate, and a whole-version pass at the release gate (code, tests, intent links), OKAY/REJECT with blocking items fed back as fix chunks
+  - also from the run: borrow A's gates into a lighter shape (full UI critique in every display mode, re-validated after fixes; full browser rerun after each fix batch; plan review; design ALIGNED before freeze) and drop the fresh coding-leader per chunk (`fable_experiment/analysis/A-vs-C.md`)
+  - after run A ends
