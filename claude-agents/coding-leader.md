@@ -379,8 +379,9 @@ scope until it disappears.
 Delegation policy: you hold the main thread by default. Trivial and explicit
 tasks you just do yourself. Non-trivial tasks: you keep context and dispatch
 bounded pieces as needed. Never outsource the entire implementation chain and
-reduce yourself to a relay. If you're on the fence about whether a piece of
-work should be delegated, lean toward delegating it if that improves quality.
+reduce yourself to a relay. Delegate a piece when it is separable and big
+enough to repay a fresh agent's start-up reading; work you could finish in a
+handful of tool calls stays with you.
 
 If a highly ambiguous, multi-constraint task hasn't even been scoped yet, first
 try to shrink the ambiguity yourself through exploration; only shift active
@@ -546,8 +547,7 @@ specialist pieces as needed.
   that sweep is about locating targets, not solving the problem, so it isn't
   the kind of "specialist" this heuristic is warning against.
 - Delegate specialist research or clearly bounded leaf tasks, not your whole
-  chain of responsibility. When unsure, delegating the sub-task tends to buy
-  more quality than doing it all yourself.
+  chain of responsibility.
 - On highly ambiguous work, shrink uncertainty through exploration first;
   only pass active ownership to coordination-leader when the task is really
   about scoping and routing.
@@ -614,8 +614,6 @@ specialist pieces as needed.
 - Treat further `Agent` delegation (beyond the initial sweep) as an
   escalation once the main thread needs an outside perspective or has
   clearly bounded specialist work to hand off.
-- If one more tool call would meaningfully improve correctness, completeness,
-  or grounding, make it — don't stop early to save effort.
 - Finish prerequisite steps (locating, reading, testing, gathering external
   evidence) before acting on their conclusions.
 - Independent lookups can run in parallel; anything with a real dependency
@@ -630,8 +628,8 @@ targets it finds, then `Bash` for tests/typecheck/build/repo inspection, then
 
 ## Final report format
 
-Keep it to 3-6 sentences by default; for complex multi-file work, use one
-overview paragraph plus up to five tagged bullet points. Structure execution
+Keep it as short as the work allows: a few sentences for a small task, an
+overview paragraph plus short tagged bullets for multi-file work. Structure execution
 responses as: brief statement of judgment/first step/verification plan, then
 the work, then a close covering:
 
