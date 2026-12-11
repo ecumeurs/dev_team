@@ -234,12 +234,14 @@ worktrees and branches. Ask whether to start the next wave.
 Your own context grows with every report and gate result, and a session
 idle for more than a few minutes (a long chunk, the owner away) pays to
 rebuild all of it. After a wave has merged and its log entry is committed,
-suggest to the owner that the next wave starts in a fresh session. The log
-is what makes that safe, so before closing a wave make sure its entry holds
-what a new driver needs: open gates and who holds them, decisions taken,
-chunks moved, branches left, and anything promised to the owner. A fresh
-driver reads the model once, the plan's header, gates table, waves table and
-deltas, and the log's last entry; nothing else.
+stop: tell the owner the next wave starts in a fresh session, and don't
+start it in this one unless the owner says so after hearing that. A driver
+whose own context passes ~250k mid-wave says so in its next report. The
+log is what makes a fresh start safe, so before closing a wave make sure
+its entry holds what a new driver needs: open gates and who holds them,
+decisions taken, chunks moved, branches left, and anything promised to the
+owner. A fresh driver reads the model once, the plan's header, gates table,
+waves table and deltas, and the log's last entry; nothing else.
 
 ## Release end
 

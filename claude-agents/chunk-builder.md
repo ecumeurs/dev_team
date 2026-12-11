@@ -34,7 +34,9 @@ Tests first, red to green, then the implementation. Match the conventions
 of the code around you. Run the chunk checks the model and the chunk's
 **Verification** line name, with the project's commands from the deltas,
 and nothing more: the full suite, the sweep and measurements belong to the
-wave gate unless that line names them.
+wave gate unless that line names them. When the deltas name a quality
+ratchet's chunk form, a figure your code made worse (complexity, coverage,
+an unchecked error) is yours to fix before you commit.
 
 Never manufacture a pass: no `as any`, `@ts-ignore`, `@ts-expect-error`,
 empty catch blocks, or deleted or skipped tests. Leave no debug code.

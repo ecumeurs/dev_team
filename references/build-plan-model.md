@@ -68,7 +68,8 @@ A plan holds the **current state** only. History lives elsewhere: rulings in
 4. **Waves table.** `Wave | Chunks | Waits for | Status`, plus a dependency
    graph. A wave of fewer than three chunks says why in its row.
 5. **Workflow deltas.** Only what this plan adds to or changes in this
-   model: κ if not 1, the project's commands for each verification level,
+   model: κ if not 1, the project's commands for each verification level
+   (with the quality ratchet's chunk form, when the project has a ratchet),
    checks a chunk keeps at chunk level (a replay-corpus guard, say), when
    the sweep runs at the wave gate, the branch and worktree names, and a
    `Shared lists:` line naming the files several chunks append to (a
@@ -209,7 +210,7 @@ The plan's workflow deltas name the project's commands for each level.
 
 | Level | Runs | Never runs |
 |---|---|---|
-| **Chunk checks** | The chunk's **Done when**; the tests it adds or changes; the existing unit tests related to the files it touches; typecheck, lint, format; link lint when it changed Markdown; a debug run showing the behaviour; any check its **Verification** line names. | The full suite, the end-to-end, accessibility or notation suites as a whole, the sweep, bundle or timing measurements, unless its **Verification** line names one. |
+| **Chunk checks** | The chunk's **Done when**; the tests it adds or changes; the existing unit tests related to the files it touches; typecheck, lint, format; link lint when it changed Markdown; the quality ratchet's chunk form when the project has a ratchet (its static figures against the baseline, and coverage of the packages the chunk touched), with every figure the chunk's own code made worse fixed in the chunk; a debug run showing the behaviour; any check its **Verification** line names. | The full suite, the end-to-end, accessibility or notation suites as a whole, the sweep, bundle or timing measurements, unless its **Verification** line names one. |
 | **Wave gate** | The full quality command; the sweep when a chunk places it there; every check chunks deferred to it; the bundle figure against the previous wave; performance figures, recorded with machine and date (a virtual machine's figure never gates); then the post-task sync. | — |
 | **Release gate** | Every item of the definition of done on the merged code; the release notes. | — |
 

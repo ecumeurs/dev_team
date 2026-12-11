@@ -64,7 +64,10 @@ plan) sits next to it and belongs to the wave driver.
    wave under three chunks needs its reason written in the waves table.
    The release gate is not a wave.
 6. **Write the deltas.** The project's commands for each verification
-   level; chunk-level checks this project keeps (a replay-corpus guard for
+   level; the quality ratchet's chunk form, when the project has a ratchet
+   (a project whose ratchet command has no chunk form gets one as a plan
+   chunk or a note for the owner, never a full run per chunk);
+   chunk-level checks this project keeps (a replay-corpus guard for
    generator chunks, say); when the sweep runs; branch and worktree names;
    κ if the owner set one.
 7. **Data preflight, once for the version.** In a repo with a data register
