@@ -89,6 +89,9 @@ under `~/work` and writes new findings to each project's `SECURITY_TODO.md`.
 | `cve-watch` | Vulnerability lookups and sweeps (osv-scanner + NVD). |
 
 Conventions for the document trees are in `references/doc-tree-conventions.md`.
+`references/contributor-brief.md` is a short handout a project owner may
+copy into a project for contributors who don't use this team: what the
+records are and what a change owes them.
 
 ## Layout
 
