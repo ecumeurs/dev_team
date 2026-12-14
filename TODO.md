@@ -56,3 +56,4 @@
   - wired into the wave gate and the release gate (wave-execution, build-plan model), and run by coding-leader before closing outside waves; the reviewer pass reads its report instead of re-deriving the numbers
   - pilot first: run the tool set on the three-way run's checkpoints (A, B, C) to calibrate rules and noise before any project adopts it
   - after run A ends
+- [ ] Link-tag placement and atd's place in the team (owner, 2026-12-14, paused): no file-wide `@spec-link`/`@test-link`, placement by deterministic tooling, not prompts. `atd place` was built (`~/work/atd` branch `feat/atd-place`) and pulled for rework. Retex, measurements and resume order: `misc/retex/atd-place-2026-12-14/README.md`.
