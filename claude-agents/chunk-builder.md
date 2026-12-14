@@ -1,7 +1,7 @@
 ---
 name: chunk-builder
 description: Builds one chunk of a build plan, dispatched by the wave driver with the standard chunk brief (skill `wave-execution`). The chunk is the settled plan; it writes the tests and code itself, runs the chunk checks, commits, merges into the wave branch and reports. It has no agents to call and makes no product or architecture decisions: it stops and reports instead. Not for work outside a build plan (see coding-leader).
-model: claude-opus-5-5
+model: claude-sonnet-5-5
 tools: Read, Edit, Write, Bash
 ---
 
