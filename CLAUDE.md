@@ -15,8 +15,11 @@ later session on every project. Edit with care and commit as usual.
   `mode`/`model`/`permission` (per-tool allow/deny/ask). In prose,
   `todowrite` → task tools, `task` → `Agent`, `read`/`glob`/`grep` →
   `Read`/`Bash`, no `lsp`.
-- Claude agents pin `model: claude-opus-5-5` (the bare `opus` alias was
-  refused). The tier mapping to restore later is `profiles/claude-models.json`.
+- Claude agents pin full model IDs (the bare `opus` alias was refused):
+  `claude-sonnet-5-5` for codebase-explorer, multimodal-looker,
+  coding-executor, documentalist, security-advisor and web-researcher,
+  `claude-opus-5-5` for the rest. The tier mapping to restore later is
+  `profiles/claude-models.json`.
 - Claude Code has no primary-mode agents: every agent is a subagent.
 
 ## Skills, references, agents

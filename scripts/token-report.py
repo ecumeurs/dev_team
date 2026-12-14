@@ -25,7 +25,7 @@ PRICES = {
     "claude-opus-5-5": _p(4, 20, 0.20),
     "claude-opus-5": _p(5, 25, 0.50),
     "claude-opus-4": _p(5, 25, 0.50),
-    "claude-sonnet-5-5": _p(2, 10, 0.20),
+    "claude-sonnet-5-5": _p(2, 10, 0.10),
     "claude-sonnet-5": _p(2, 10, 0.20),
     "claude-haiku-5-5": _p(0.10, 0.50, 0.01),
     "claude-haiku-4-5": _p(1, 5, 0.10),
