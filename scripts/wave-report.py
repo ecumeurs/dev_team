@@ -3,7 +3,8 @@
 
     wave-report.py --repo REPO --version v3.1 --sessions PATH [PATH...] [--json out.json]
 
-A wave ends at its merge into the repo's HEAD branch ("Merge <version>-w<n>: ...",
+A wave ends at its merge into the repo's HEAD branch ("Merge <version>-w<n>: ..."
+or "Merge <version> wave <n>: ...",
 first parent) and opens at the previous wave's merge; the version's first wave
 opens at its "<version> wave <n> started" wave-log commit. Calls before that are
 reported as "before", calls after the last merge as the open wave. Per wave: cost
@@ -39,7 +40,7 @@ def waves(repo, version):
     out = []
     for line in git(repo, "log", "--first-parent", "--merges", "--format=%H|%aI|%s").splitlines():
         h, d, s = line.split("|", 2)
-        m = re.match(rf"Merge {re.escape(version)}-w(\d+):", s)
+        m = re.match(rf"Merge {re.escape(version)}(?:-w| wave )(\d+):", s)
         if m:
             out.append(dict(name=f"w{m.group(1)}", merge=h, end=utc(d)))
     out.sort(key=lambda w: w["end"])
