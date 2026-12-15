@@ -58,10 +58,38 @@ known growth needs: no plugin mechanism for systems nobody plans.
 Both paths end in the same output: the target structure, the growth it is
 meant to absorb, and the growth it does not.
 
+### The growth projection
+
+The growth projection is a standing document the architect owns
+(`specs/growth.md`, name to confirm). It is to the structure what the
+`VISION` atom is to the product: the frame every structural decision is
+checked against. It changes rarely, and only with the owner's sign-off.
+It lists:
+
+- **Growth axes:** the directions the system is expected to grow (more
+  systems of the same kind, more kinds of state, more content, more users
+  or load, more platforms or entry points). Each axis gives its source (the
+  roadmap, the owner, the structural survey), its horizon, and how sure it
+  is.
+- **In scope:** the axes the structure must absorb as a local change, with
+  the seam that absorbs each one (the interface a new subsystem
+  implements, the table new content goes into).
+- **Out of scope:** axes deliberately not provided for, and what reaching
+  one would cost (a restructure, a new version of its own).
+
+It is used like `VISION`. At project start the architect drafts it from the
+roadmap, the survey and the owner's answers. Every structural design checks
+itself against it ("which axis does this serve, and does it keep the
+in-scope ones local?"). Each wave-gate review flags a change that closes a
+seam an in-scope axis needs. A roadmap item on an out-of-scope axis goes to
+the owner before its version is specced: either the projection changes
+(and the target structure with it) or the item does.
+
 - Owns: `specs/architecture.md` (current state, rules unchanged from
-  `doc-tree-conventions.md`) and a short target-structure document across
-  versions, tied to the roadmap (where the structure is going; name and
-  home to decide, maybe `specs/architecture-direction.md`).
+  `doc-tree-conventions.md`), the growth projection, and a short
+  target-structure document across versions, tied to the roadmap (where
+  the structure is going; name and home to decide, maybe
+  `specs/architecture-direction.md`).
 - Does not: decide product behaviour (spec-writer), write code, record
   intent (documentalist captures its decisions as architecture atoms /
   entries).
@@ -91,6 +119,15 @@ meant to absorb, and the growth it does not.
 - Overlap with principal-advisor: keep the advisor for one-shot calls
   outside a plan.
 - Fable or Opus pin.
+- Growth projection and intent: does documentalist record it (a
+  `VISION`-like atom or register entry that ARCHITECTURE atoms cite as
+  their frame), or does it stay a spec-tree document that only the
+  architect and spec-writer read? Is it merged with the target-structure
+  document, or kept apart (the projection is the question, the target
+  structure is the answer)?
+- arch_gm: the v0.5.2 design's property 7 and its new-system walkthrough
+  are a first growth projection in all but name; seed `growth.md` from
+  them.
 - The structural survey at project start: does it run for an existing
   project (arch_gm, upsilon) on its next large version, as a check of the
   structure it already has?
