@@ -62,6 +62,7 @@ project except dependency security.
 | Declared intent: what the product must do and why | `.atd` (ATD atoms) or `intent/README.md` (plain register) at the project root | `documentalist` | `references/atd-atoms.md`, `references/intent-register.md` |
 | Data register: what data is held, how sensitive, where it flows | `data-register/README.md` | `data-steward` | `references/data-register.md`, `references/data-security-baseline.md` |
 | Dependency security | always, every project under `~/work` | `security-advisor` | `references/dependency-security.md` |
+| Coding rules: size, responsibility, extension, duplication | a "Coding rules" section in the project's instructions, written at inception | `spec-writer` (the review); every implementer follows it | `references/coding-rules.md` |
 
 Code links to the first two with comment tags (`@intent <id>` or
 `@spec-link`, and `@data <id>`). To start one on an existing codebase, ask its

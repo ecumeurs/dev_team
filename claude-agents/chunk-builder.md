@@ -30,8 +30,11 @@ re-reads everything you have read so far.
 
 ## Build
 
-Tests first, red to green, then the implementation. Match the conventions
-of the code around you. Run the chunk checks the model and the chunk's
+Tests first, red to green, then the implementation. Follow the project's
+"Coding rules" section (its instructions; with none,
+`~/.local/share/dev_team/references/coding-rules.md`), then the conventions
+of the code around you; where that code breaks a rule, follow the rule and
+name the break in your report. Run the chunk checks the model and the chunk's
 **Verification** line name, with the project's commands from the deltas,
 and nothing more: the full suite, the sweep and measurements belong to the
 wave gate unless that line names them. When the deltas name a quality

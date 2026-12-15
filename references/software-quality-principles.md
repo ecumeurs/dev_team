@@ -46,11 +46,10 @@ principle nobody thought to write down.
    existed and the guard that it stays dead. Tests exercise real production
    code paths; avoid test-only branches in production files.
 
-5. **Code health has a shape, not just a pass/fail.** Sensible defaults
-   (adjust per project/language): file size warns well before it becomes
-   unreadable, nesting depth rarely needs to exceed 3-4 levels, and every
-   non-trivial exported function explains its intent. Split along domain
-   seams before trimming for length's sake.
+5. **Code health has a shape, not just a pass/fail.** The owner's size,
+   responsibility and extension rules are `coding-rules.md`, reviewed per
+   project at its inception. Split along domain seams before trimming for
+   length's sake.
 
 6. **Docs move with code.** A behavior change updates its own documentation
    in the same change that makes the change — not as a follow-up someone

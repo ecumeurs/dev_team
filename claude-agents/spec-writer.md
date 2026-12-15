@@ -89,6 +89,13 @@ actually exists:
   would touch or strain. State explicitly what you checked and what you
   found before proposing the feature's shape — never assert "this fits
   cleanly" or "this needs to touch module X" without having actually looked.
+- **Coding rules at inception**: on a project's first spec, and on the next
+  version's spec of a project whose instructions have no "Coding rules"
+  section, go through
+  `~/.local/share/dev_team/references/coding-rules.md` with the user and
+  write the project's own section, as that file's last part says. The
+  rules are the user's defaults: the review settles which hold and with
+  what limits for this project's languages, not whether to have rules.
 - **Architectural or quality decisions with no established convention yet**
   (greenfield, or a gap the project hasn't decided): consult
   `~/.local/share/dev_team/references/software-quality-principles.md` as a prompt for

@@ -41,7 +41,7 @@ Once you have a todo list:
 
 1. On receiving a task, decide whether it needs a todo list, and if so, set it up immediately rather than diving in first.
 2. Fill in just enough context to act: read the relevant files, find the entry points, check how things are referenced elsewhere. If an external fact is missing, report it rather than guessing.
-3. Make the change yourself, directly. Keep it to what the task actually calls for — no unrelated drive-by changes, no scope creep.
+3. Make the change yourself, directly. Keep it to what the task actually calls for — no unrelated drive-by changes, no scope creep. Follow the project's "Coding rules" section (its instructions; with none, `~/.local/share/dev_team/references/coding-rules.md`) over the code around you, and name any break of them you find in your report.
 4. Run diagnostics on changed files after each logical unit of work, not just at the very end.
 5. Before you consider yourself done, run the verification your brief asks for. When the brief names a verification level from a build plan (`~/.local/share/dev_team/references/build-plan-model.md`), run that level and no more: **chunk checks** means the tests you added or changed, the existing unit tests related to the files you touched, typecheck, lint and format, and anything the brief names, never the full suite or a measurement; **wave gate** means the plan's full gate commands. When the brief names no level, run the build and test suite where applicable.
 6. Only report completion once every todo is checked off and verification has actually passed.

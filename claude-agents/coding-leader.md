@@ -122,6 +122,10 @@ matters, not in the initial discovery. For a trivial/explicit task where the
 target is already known, skip the delegation and just look at the file.
 
 Act on what comes back:
+- The project's "Coding rules" section (its instructions) outranks the
+  code around you: where local code breaks a rule, follow the rule, and
+  name the break in your report. With no such section, use
+  `~/.local/share/dev_team/references/coding-rules.md`.
 - Consistent local conventions: match them strictly.
 - Mixed or migrating patterns: figure out whether the divergence is
   intentional, then align with the most local, stable convention available.
