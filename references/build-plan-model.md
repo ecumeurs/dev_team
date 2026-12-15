@@ -9,8 +9,8 @@ restate it.
 Three parties read it: `spec-writer`, who writes and maintains the plan
 (skill `build-plan-authoring`); the **wave driver**, normally the user's
 top-level session, which runs it (skill `wave-execution`); and
-`chunk-builder`, which builds one chunk at a time (a `coding-leader` in
-chunk mode when a chunk needs helper agents).
+a chunk owner, which builds one chunk at a time: a `chunk-builder` by
+default (see "Roles" for the other two).
 
 ## Why waves
 
@@ -45,7 +45,7 @@ chunk into waves.
 |---|---|
 | `spec-writer` | Writes the plan from the master spec and the design set, forms the waves, revises the plan when a ruling, an insertion, a split or a move changes it, and records rulings in `decisions.md`. The plan's only writer, except for its execution state. |
 | Wave driver | Runs each wave per skill `wave-execution`: branches, the wave preflight, chunk dispatch at κ, the wave gate, the sync, the report, the merge on the owner's word. Keeps the wave log and the plan's **execution state** current: each chunk's **Status** and **Record** lines, the waves table's Status column, a gate's status once it clears. Routes every other plan change to `spec-writer`. |
-| `chunk-builder` | Builds one chunk: tests first, implement, chunk checks, documents, one commit, merge into the wave branch. Writes the code itself, with no agents to call: it stops and reports on anything the chunk leaves unsettled. A `coding-leader` in chunk mode builds a chunk instead only when the driver judges it needs helper agents. |
+| Chunk owner | Builds one chunk: tests first, implement, chunk checks, documents, one commit, merge into the wave branch. It stops and reports on anything the chunk leaves unsettled. The chunk's **Owner** line names which agent: `builder`, a `chunk-builder` (the default), which writes the code itself with no agents to call; `senior`, a `senior-executor`, for a chunk its agent description fits (an invariant the existing checks cannot fully confirm); `leader`, a `coding-leader` in chunk mode, for a chunk that needs helper agents (a sweep over many files, a design that needs `principal-advisor`). |
 | `documentalist` | One wave preflight per wave (a verdict per chunk), the architecture captures before any code, one post-task sync over the wave's diff. |
 | `data-steward` | Once per version: a data preflight on the draft plan, a post-task sync at the release gate. See "Data register". |
 | `ux-writer`, `spec-writer` | Clear the design gates and spec gaps that block chunks. |
@@ -89,6 +89,7 @@ A plan holds the **current state** only. History lives elsewhere: rulings in
 
 Status: planned | ready | in progress | built | merged (w<n>, <commit>) | blocked (on <gate or chunk>) | moved (to w<n>) | dropped
 Wave: <n>
+Owner: builder | senior (<the invariant>) | leader (<why>)
 Depends on: <chunk ids, gate names>
 Architecture capture: <what the wave preflight must record, or "none">
 Architecture doc: <the sections of specs/architecture.md this chunk changes, or "none">

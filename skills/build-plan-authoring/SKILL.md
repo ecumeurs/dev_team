@@ -59,7 +59,10 @@ plan) sits next to it and belongs to the wave driver.
    **Architecture capture** for every new or changed API, entity, module or
    flow the chunk decides. **Revisions** for intent the chunk will change.
    **Verification** says "chunk checks", plus only the checks that are
-   this chunk's point.
+   this chunk's point. **Owner** is `builder` unless the chunk fits
+   `senior-executor`'s description (an invariant the existing checks
+   cannot fully confirm: name it in the line) or needs helper agents
+   (`leader`, with why).
 4. **List the gates.** Every non-code step a chunk waits on: owner
    approvals and rulings, design gates for `ux-writer`, contract wording,
    measurements and hand checks. Who clears each, what it blocks.

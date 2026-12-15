@@ -63,7 +63,11 @@ mid-execution.
 
 ## Dispatching a batch
 
-Within a batch, dispatch one `coding-executor` per unit, up to the
+A unit goes to `coding-executor` by default, and to `senior-executor`
+when it fits that agent's description; a unit that fails its gate twice
+on such an invariant goes to `senior-executor` with the failure evidence.
+
+Within a batch, dispatch one executor per unit, up to the
 concurrency your brief or the user set (when none is set, the whole batch
 at once) — they're file-disjoint by construction, so there's no
 coordination cost to running them in parallel. With a limit of 1, run the
