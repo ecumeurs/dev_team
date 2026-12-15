@@ -65,11 +65,18 @@ plan) sits next to it and belongs to the wave driver.
    (`leader`, with why).
 4. **List the gates.** Every non-code step a chunk waits on: owner
    approvals and rulings, design gates for `ux-writer`, contract wording,
-   measurements and hand checks. Who clears each, what it blocks.
+   measurements and hand checks. Who clears each, what it blocks. A call
+   that would be costly to reverse once built (a module boundary, which
+   component owns which state, a format, a public interface) is an owner
+   gate even when you write the plan under delegation; it blocks only the
+   chunks that depend on it.
 5. **Form the waves** with the model's method: earliest layers, fill short
    layers with chunks that have slack, merge small neighbours, allow an
    in-wave dependency only when a capture fixes the interface and the
-   chain is two chunks at most. Count the chunks per wave at the end; a
+   chain is two chunks at most. Risk first: the chunk that tests an
+   assumption the plan rests on (a stop condition, a coupling estimate)
+   keeps its earliest wave, behind a probe chunk that measures it when that
+   needs no code change. Count the chunks per wave at the end; a
    wave under three chunks needs its reason written in the waves table.
    The release gate is not a wave.
 6. **Write the deltas.** The project's commands for each verification
@@ -88,8 +95,9 @@ plan) sits next to it and belongs to the wave driver.
 8. **Measure.** Run `chunk-cost plan --repo <checkout> --plan <plan>`. It
    projects each chunk's peak context, checks every listed path against the
    code (a Changes path must exist, or be created by an earlier chunk), and
-   flags chunks over the split thresholds and parallel chunks in a wave
-   that change the same non-shared file. Fix each flag, or write its reason
+   flags chunks over the split thresholds, parallel chunks in a wave
+   that change the same non-shared file, and parallel chunks that change
+   the same source file declared shared. Fix each flag, or write its reason
    in the chunk's split rule. Re-run it after every revision that changes
    a chunk's files.
 9. **Review and approve.** Run `doc-get lint plan`: every spec anchor,

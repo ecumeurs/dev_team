@@ -824,6 +824,12 @@ def structured_check(chunks, ests, tree, budget, carry=None, ctx=None):
         else:
             fs = set(ests.get(c["id"], {}).get("edited", []))
         return {p for p in fs if p not in c.get("shared", []) and not is_shared(p, shared)}
+
+    def shared_source(c):
+        """Declared-shared source files (tests aside) the chunk changes: shared lists that may hide an order."""
+        fs = set(c["changes"]) | set(c.get("shared", [])) if c["structured"] else set()
+        return {p for p in fs if p.endswith(SOURCE_EXT) and not TEST_RX.search(p)
+                and (p in c.get("shared", []) or is_shared(p, shared))}
     waves = {}
     for c in chunks:
         waves.setdefault(c["wave"], []).append(c)
@@ -841,6 +847,13 @@ def structured_check(chunks, ests, tree, budget, carry=None, ctx=None):
                 if both:
                     issues.append("wave %s: chunks %s and %s change %s in parallel lanes (%s, %s): same lane "
                                   "or a later wave" % (w, a["id"], b["id"], ", ".join(both), la, lb))
+                src = sorted(shared_source(a) & shared_source(b))
+                if src:
+                    issues.append("wave %s: chunks %s and %s both change %s, declared shared, in parallel lanes "
+                                  "(%s, %s): a source file is a shared list only if the chunks just append to it; "
+                                  "where its order matters (phase calls, a build sequence), same lane or a later "
+                                  "wave; otherwise say in the deltas why it is append-only"
+                                  % (w, a["id"], b["id"], ", ".join(src), la, lb))
     lanes = {}
     for c in chunks:
         if c["lane"]:

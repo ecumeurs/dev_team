@@ -49,7 +49,7 @@ chunk into waves.
 | `documentalist` | One wave preflight per wave (a verdict per chunk), the architecture captures before any code, one post-task sync over the wave's diff. |
 | `data-steward` | Once per version: a data preflight on the draft plan, a post-task sync at the release gate. See "Data register". |
 | `ux-writer`, `spec-writer` | Clear the design gates and spec gaps that block chunks. |
-| The owner | Rules on gates, approves the plan, asks for each wave's merge into `main`. |
+| The owner | Rules on gates, approves the plan, asks for each wave's merge into `main`. Rules on every call that would be costly to reverse once built, even when the plan was written under the owner's delegation. |
 
 ## What a plan holds
 
@@ -75,8 +75,9 @@ A plan holds the **current state** only. History lives elsewhere: rulings in
    `Shared lists:` line naming the files several chunks append to (a
    message table, a test-script list, generated schemas, golden outputs;
    paths, `dir/` or globs), whose merge conflicts the chunk owner resolves.
-   A file whose order matters (a section list hashed in order) is not a
-   shared list.
+   A file whose order matters (a section list hashed in order, a loop's
+   phase calls, a build sequence) is not a shared list. `chunk-cost plan`
+   flags a source file declared shared that two parallel chunks change.
 6. **Measurements and hand checks**, each assigned to the chunk or gate
    that runs it.
 7. **Chunks**, in the template below.
@@ -154,7 +155,13 @@ gate for one chunk.
 1. **Graph.** Nodes are chunks and gates; an edge means "needs to be done
    first". A gate expected to clear before its wave starts counts as done.
 2. **Earliest layers.** Give each chunk its earliest wave: one more than the
-   latest wave among its predecessors.
+   latest wave among its predecessors. **Risk first:** a chunk that tests an
+   assumption the plan rests on (a stop condition in the master spec, a
+   coupling or port estimate, a performance budget) keeps its earliest
+   layer, and steps 3 and 4 never move it later. When the assumption can
+   be measured without changing code, a probe chunk that measures it and
+   reports opens the first wave, and every chunk that rests on it depends
+   on the probe.
 3. **Fill short layers.** For each layer under the minimum (default 3
    chunks), first push in chunks from earlier layers that have slack (no
    successor would be delayed by moving them later), then pull in chunks

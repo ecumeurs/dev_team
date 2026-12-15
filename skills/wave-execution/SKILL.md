@@ -148,7 +148,9 @@ owner will resume from it.
 
 Report back: commit(s) and merge commit; Done when, item by item, with
 evidence; checks run and their results; deviations from the spec or design
-and where you reported them; anything left for the wave gate; risks.
+and where you reported them; anything left for the wave gate; every
+dependency between components the chunk added or found (a port, a
+callback, a pointer handed in) and any cycle among them; risks.
 ```
 
 When a chunk owner reports:
@@ -228,6 +230,10 @@ When every chunk still in the wave is merged:
 Give the owner a short report: chunks merged, chunks moved and why, the
 gate's results, the bundle figure, the sync's changes, what needs the
 owner's sign-off, and the wave's cost line (`agent-stats wave <n> --line`).
+Set the dependencies and cycles the chunk owners reported against what the
+plan's later chunks assume (a stop condition, a port estimate, a component
+left whole): one that breaks such an assumption goes to `spec-writer` and
+the owner in this report, not when the later chunk starts.
 Log it, with the wave's figures from `agent-stats wave <n> --md` (cost,
 tokens and largest context, split by role, by chunk and by activity); an
 agent over 350k tokens of context is marked, and worth a line on why. Before the merge, run `doc-ids compare main <wave

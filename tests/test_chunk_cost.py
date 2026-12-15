@@ -111,6 +111,19 @@ class PlanParsing(unittest.TestCase):
         self.assertNotIn("chunks 1 and 4", text)
         self.assertEqual(len(issues), 1, issues)
 
+    def test_check_shared_source_in_parallel(self):
+        plan = PLAN.replace("- Changes: `internal/sim/state.go`, `schema/api.schema.json`",
+                            "- Changes: `internal/sim/state.go`, `schema/api.schema.json`, "
+                            "`internal/content/register.go`")
+        live = [c for c in cc.parse_plan(plan, "p.md") if not c["dropped"]]
+        ctx = cc.plan_context(live, plan, TREE, argparse.Namespace(file_cap=25000))
+        _, issues = cc.structured_check(live, {}, TREE, 280000, None, ctx)
+        text = "\n".join(issues)
+        # a shared source file changed by two parallel chunks is flagged; a shared schema is not
+        self.assertIn("chunks 1 and 2 both change internal/content/register.go, declared shared", text)
+        self.assertNotIn("schema/api.schema.json, declared shared", text)
+        self.assertEqual(len(issues), 2, issues)
+
     def test_check_unordered_creator(self):
         plan = PLAN.replace("Depends on: 1\n\n- Changes: `internal/sim/a.go`", "Depends on: none\n\n- Changes: `internal/sim/a.go`")
         live = [c for c in cc.parse_plan(plan, "p.md") if not c["dropped"]]

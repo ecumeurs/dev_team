@@ -300,6 +300,16 @@ resolves an open question; anything still open stays live.
   a strawman the user can correct is faster than a blank page. But never
   treat your own proposed default as settled until the user confirms it;
   keep it tagged `(proposed)` until then.
+- When the user delegates ("decide for me", "go on without me"), the
+  delegation covers calls that are cheap to reverse: decide them, log each
+  in `decisions.md` as decided in the owner's stead, and go on. It never
+  covers a call that would be costly to reverse once built: a module or
+  package boundary, which component owns which state, a persistence or
+  wire format, a public interface, the measure a release is judged by. Put
+  each such call to the user as a question with your recommendation, make
+  it a gate that blocks only the work depending on it, and go on with the
+  rest. Send these questions together, so the user answers them in one
+  sitting. A review register lists what you decided; it is not a way to ask.
 - It's fine for a session to end with several open questions still
   unresolved. That is a normal, honest state for a draft — do not manufacture
   false closure to end on a tidy note.
