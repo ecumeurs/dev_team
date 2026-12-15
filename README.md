@@ -35,7 +35,7 @@ Teardown leaves the timer running; stop it with
 | `coding-leader` | Default owner of coding work, end to end. |
 | `coordination-leader` | Scopes ambiguous or multi-part requests before handing off. |
 | `spec-writer` | Turns an unscoped idea into a master spec, then writes its build plan. |
-| `architect` | Owns the structure across versions: the architecture document, the growth projection, a version's structural design; reviews build plans and each wave's structural drift. |
+| `architect` | Owns the structure across versions: the architecture document, the growth rules, a version's structural design; reviews build plans and each wave's structural drift. |
 | `coding-executor` | Implements one bounded, already-scoped step. |
 | `senior-executor` | Same, for a scoped step resting on an invariant the existing checks can't fully confirm, or as the escalation when a cheaper owner fails on one (Opus, high effort). |
 | `chunk-builder` | Builds one build-plan chunk from the wave driver's brief, with a minimal toolset. |

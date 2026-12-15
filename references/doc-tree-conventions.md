@@ -41,7 +41,7 @@ specs/
   <concern>/                a group of topic docs, once the root is crowded
   personas.md               standing: who the product is for
   architecture.md           standing: the code's current shape, the architect's (below)
-  growth.md                 standing: the growth projection and target structure, the architect's (below)
+  growth.md                 standing: the rules every component follows to grow the system, the architect's (below)
   versions/
     README.md               versions index
     <version>/
@@ -232,31 +232,49 @@ milestone starts from it instead of exploring the code again. The
   (its `Architecture doc:` line), and at the milestone's close
   `milestone-archive` brings those sections up to date.
 
-## The growth projection
+## The growth rules
 
-`specs/growth.md` says where the structure is expected to grow and how it
-absorbs that growth. It is to the structure what the vision is to the
-product: every structural design is checked against it. The `architect`
-owns it; it changes rarely, and only with the owner's sign-off.
+`specs/growth.md` holds the rules every part of the system follows, so
+that the system can grow by adding parts. It is to the structure what the
+vision is to the product: every structural design is checked against it.
+The `architect` owns it; it changes rarely, and only with the owner's
+sign-off.
 
-- **Growth axes:** the directions the system is expected to grow (more
+It outlives the current set of components. It states rules about a
+component, a message between components, the coordinator, the saved
+state; it doesn't describe today's components, their names or the
+roadmap's versions. A rule that only makes sense with today's list of
+components belongs in `architecture.md`; how a version applies the rules
+belongs in its `design.md`. Name a current component only as an example.
+
+- **What grows:** the directions the system is expected to grow (more
   components of the same kind, more kinds of state, more content, more
-  users or load, more platforms or entry points), each with its source (the
-  roadmap, the owner, a survey of comparable applications), its horizon and
-  how sure it is.
-- **In scope:** the axes the structure absorbs as a local change, each with
-  the seam that absorbs it.
-- **Out of scope:** the axes deliberately not provided for, and what
-  reaching one would cost.
-- **Target structure:** the components and dependency order the structure
-  is heading to across the roadmap, where it differs from
-  `architecture.md`. Short: what is already built is in
-  `architecture.md`.
+  users or load, more platforms or entry points), each with how sure it is.
+- **The unit:** what a component is and owns (its package or module, its
+  state, its part of the saved state, its tests), and what it may never
+  hold (the whole system, another component's state).
+- **How components talk:** which way calls go, how a component tells a
+  higher one something (it returns or reports, the coordinator hands it
+  on), how it asks (a small read-only interface it declares), when an
+  exchange waits for the next step, and what each kind of message may and
+  may not do.
+- **How they run together:** what the coordinator does (the order of the
+  steps, the hand-offs) and may not do (decide on state), and how a
+  component takes its place in the order.
+- **Saved state:** how each component writes and reads its own part, how
+  the parts are ordered, how a new part is added without changing the
+  others' bytes.
+- **Joining:** what a new component does to fit without opening another,
+  and the wiring that changes when it joins (lists, registrations, never
+  logic).
+- **What does not fit:** the growth these rules deliberately don't absorb
+  (a new decision that already has one owner, say), and what reaching it
+  costs.
 
-A roadmap item on an out-of-scope axis goes to the owner before its
-version is specced: the projection changes, or the item does. Like the
-architecture document, it is a spec-tree document and never intent: no
-atom or register entry cites it.
+A roadmap item the rules don't absorb goes to the owner before its version
+is specced: the rules change, or the item does. Like the architecture
+document, it is a spec-tree document and never intent: no atom or register
+entry cites it.
 
 ## The intent record is not a third tree
 

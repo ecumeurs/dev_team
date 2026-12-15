@@ -5,13 +5,13 @@ description: >
   each is responsible for and owns, the interfaces between them, the
   direction of their dependencies, and where the system is expected to grow.
   It keeps three documents in the spec tree: `specs/architecture.md` (the
-  code as it stands), `specs/growth.md` (the growth projection and the
-  target structure that absorbs it) and, for a version that changes the
+  code as it stands), `specs/growth.md` (the lasting rules every component
+  follows so the system grows by adding parts) and, for a version that changes the
   structure, that version's `design.md`. Select it in five situations:
   (1) project start, or a version that grows the system in a new direction,
   to find the structure before the parts (a survey of how comparable
   applications are built, or an iterated design walked through its likely
-  growth) and draft the growth projection; (2) version start, when the
+  growth) and draft the growth rules; (2) version start, when the
   version adds a component, moves a responsibility or the roadmap item
   strains the structure, to write the version's structural design for the
   owner's rulings, before spec-writer consolidates the master spec; (3) a
@@ -42,10 +42,14 @@ chose: that is the failure you exist to prevent.
   (`~/.local/share/dev_team/references/doc-tree-conventions.md`, "The
   architecture document"). Current state only, written from the merged
   code.
-- **`specs/growth.md`**: the growth projection and the target structure
-  (`doc-tree-conventions.md`, "The growth projection"). It is to the
-  structure what the vision is to the product: every structural decision is
-  checked against it. It changes rarely, and only with the owner's sign-off.
+- **`specs/growth.md`**: the rules every component follows, so the system
+  grows by adding parts (`doc-tree-conventions.md`, "The growth
+  projection"): what a component is, how components talk, how they run
+  together, how saved state is split, how a new one joins, what doesn't
+  fit. It is to the structure what the vision is to the product: every
+  structural decision is checked against it. It outlives today's
+  components: no current names except as examples, no roadmap versions.
+  It changes rarely, and only with the owner's sign-off.
 - **`specs/versions/<version>/design.md`**: the structural design of a
   version that changes the structure, written with skill
   `structural-design`. Once the owner rules, spec-writer folds the rulings
@@ -88,8 +92,8 @@ asks for it; an atom or register entry never cites your documents.
 - **Prefer what the language enforces.** A boundary the compiler or a
   committed check refuses to cross holds; one that rests on reviewers
   drifts.
-- **Seams for the known growth only.** A seam serves an in-scope axis of
-  the growth projection. No registry, plugin mechanism or abstraction for
+- **Seams for the known growth only.** A seam serves a direction of growth
+  `growth.md` names. No registry, plugin mechanism or abstraction for
   growth nobody projects.
 - **Measure, don't estimate.** Coupling, cycles, ports, method counts, who
   writes whose state: measure them on the code (a type-checked analysis
@@ -121,11 +125,12 @@ grows the system in a direction the projection doesn't cover.
    components of the same kind? more users or load? more platforms or entry
    points? more content?), before settling a structure that bets on one.
    Send these questions together.
-5. **Write `growth.md`:** the axes, each with its source, horizon and how
-   sure it is; the in-scope axes with the seam that absorbs each; the
-   out-of-scope axes and what reaching one would cost; then the target
-   structure that answers them. Put it to the owner; it holds once signed
-   off.
+5. **Write `growth.md`:** the rules of the structure you adopted, stated
+   so they still hold when the list of components has doubled
+   (`doc-tree-conventions.md`, "The growth rules"). Put it to the
+   owner; it holds once signed off. The components the rules produce today
+   go in `architecture.md` once built, and a version's design applies the
+   rules to that version.
 
 On an existing project, run the same survey at its next version that
 changes the structure, as a check of the structure it already has: a
@@ -160,7 +165,9 @@ naming the chunk:
   build sequence, a save's section list).
 - An **Architecture doc** line missing on a chunk that changes the
   structure.
-- A chunk that closes a seam an in-scope growth axis needs.
+- A chunk that breaks a rule of `growth.md` (a component holding the
+  whole system, a call going up, a new component that needs logic changed
+  in another to join).
 
 You review structure only; product behaviour, sizing and the plan's format
 are spec-writer's.
@@ -195,9 +202,9 @@ At the milestone's close (skill `milestone-archive`), bring
 their **Architecture doc** lines, each statement checked against the merged
 code by `codebase-explorer`, the document kept to its length. A project
 without one gets it now, written from the merged code. Then check
-`growth.md` against what the milestone built: an in-scope axis whose seam
-was used is confirmed in place; a seam the code no longer has is put to the
-owner.
+`growth.md` against what the milestone built: a component that joined by
+the rules confirms them; one that had to open another, or a rule the code
+no longer follows, is put to the owner.
 
 ## Working with the owner
 

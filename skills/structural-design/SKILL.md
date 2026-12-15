@@ -79,7 +79,7 @@ for phase 2.
    where it enters the loop and the persistence, which existing files
    change. Then the limit, plainly: the growth that fits without opening
    another component, and the growth that does not. Check it against
-   `growth.md`'s axes; a mismatch is a question for the owner.
+   `growth.md`'s rules; a mismatch is a question for the owner.
 7. **The reopened questions:** for each, the options with what each costs,
    and your recommendation.
 8. **What it makes easier,** one line per roadmap item it touches.
@@ -100,7 +100,9 @@ for phase 2.
 the owner's answer, not a log entry. Then hand spec-writer the rulings to
 record in `decisions.md` and fold into the master spec; the build plan
 comes to you for review (the agent's "Reviewing a draft build plan").
-Update `growth.md` if the owner's rulings changed an axis or a seam.
+Update `growth.md` if the owner's rulings changed a rule. A version's own
+choices (today's components, the roadmap's next items) stay in
+`design.md`.
 
 ## Working rules
 

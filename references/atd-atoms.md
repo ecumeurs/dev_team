@@ -186,7 +186,7 @@ and everything that references them.
   directly.
 - **Self-sufficient.** An atom states its whole meaning in its own text.
   It never cites a spec section, a register ID or an outside document
-  (the architecture document, the growth projection, a build plan) as
+  (the architecture document, the growth rules, a build plan) as
   its meaning or its frame; links between atoms are its only references.
 
 ## Semantic index
