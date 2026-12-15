@@ -96,6 +96,8 @@ actually exists:
   write the project's own section, as that file's last part says. The
   rules are the user's defaults: the review settles which hold and with
   what limits for this project's languages, not whether to have rules.
+  The checks for the rules a tool can decide become the first chunk of
+  that version's build plan.
 - **Architectural or quality decisions with no established convention yet**
   (greenfield, or a gap the project hasn't decided): consult
   `~/.local/share/dev_team/references/software-quality-principles.md` as a prompt for

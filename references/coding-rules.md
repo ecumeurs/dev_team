@@ -97,8 +97,18 @@ At a project's inception (its first spec), `spec-writer` goes through this
 file with the owner and writes the project's "Coding rules" section into
 its instructions: which rules hold, with what limits, per language, and
 what the language changes (Go: limits on types and packages as well as
-files; a component framework: limits per component). The measurable rules
-(function and file length, nesting, methods per type, package imports) go
-into the project's quality gate, the soft ones as warnings that name the
-offender, the firm ones as failures. A project that predates this file
-gets the same review when its next version's spec starts.
+files; a component framework: limits per component).
+
+Every rule a tool can decide the same way each time gets a check in the
+project's quality gate: function and file length, nesting, methods per
+type, fields per struct, package size, forbidden imports, string
+comparisons on kind names where an enum exists. The section lists each
+rule as checked (the command) or reviewed (by eye). Building the checks
+is the first chunk of the version's build plan, ahead of any feature
+chunk, so every later chunk runs against them. A soft limit warns and
+names the offender; a firm one fails. On a project that already breaks
+them, the check starts from the current offenders as a baseline that may
+only shrink, and the version's refactor work shrinks it.
+
+A project that predates this file gets the same review when its next
+version's spec starts.

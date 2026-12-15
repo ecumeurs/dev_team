@@ -33,7 +33,10 @@ plan) sits next to it and belongs to the wave driver.
    for one directory). Have `codebase-explorer` (or an earlier grounding
    document) give you the behaviour and seams the map can't show. A
    chunk's **Creates** and **Changes** lines are claims about real code;
-   verify them.
+   verify them. When this version adopts the project's coding rules (its
+   first spec, or the first since its "Coding rules" section was written),
+   the chunk that builds their checks (`references/coding-rules.md`,
+   "Adopting the rules") opens the first wave, ahead of every feature chunk.
 2. **Cut chunks.** One feature slice per chunk, ending in one commit that
    leaves the app working. Size: a chunk owner should be able to hold it in
    one session; a chunk of a few related behaviours is right, a chunk of one
