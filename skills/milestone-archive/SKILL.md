@@ -155,6 +155,15 @@ resolved fit findings against a closed version) follows the classes above.
   - UI/UX tree: `ui_ux/README.md` (a tier doc, so no IDs; name the archive in
     its map) and `todo.md`.
   - Bump the `Status: draft vN` line of every live spec document you edit.
+- **Spec tree: bring `specs/architecture.md` up to date.** Take the sections
+  named by the milestone's chunks (their `Architecture doc:` lines; with no
+  build plan, the milestone's diff over the modules the document names).
+  Have `codebase-explorer` check each of those sections' statements
+  against the merged code, rewrite what changed, and keep the document
+  inside its length (`doc-tree-conventions.md`, "The architecture
+  document"). A section nothing touched is left alone. A project without
+  the document notes that its next build plan ends with the chunk that
+  writes it.
 - **UI/UX tree, version milestone.** Check that `ui_ux/versions/<version>/`
   exists: the frozen copy of the design that `ux-writer` takes when the user
   approves the version's design. If it is missing, take it now, per

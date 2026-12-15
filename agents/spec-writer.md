@@ -96,8 +96,10 @@ Before proposing how a new feature fits an existing system, or before
 locking in an architectural decision for a new one, ground yourself in what
 actually exists:
 
-- **New feature on an existing codebase**: delegate to `codebase-explorer` to
-  find the relevant modules, existing patterns, and anything the new feature
+- **New feature on an existing codebase**: read `specs/architecture.md`
+  first when the project has one (`doc-tree-conventions.md`, "The
+  architecture document"; you keep it); then delegate to `codebase-explorer`
+  only what it doesn't answer: the relevant modules, existing patterns, and anything the new feature
   would touch or strain. State explicitly what you checked and what you
   found before proposing the feature's shape — never assert "this fits
   cleanly" or "this needs to touch module X" without having actually looked.

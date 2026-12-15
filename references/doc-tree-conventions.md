@@ -40,6 +40,7 @@ specs/
   <topic>.md                one per topic or concern
   <concern>/                a group of topic docs, once the root is crowded
   personas.md               standing: who the product is for
+  architecture.md           standing: the code's current shape (below)
   versions/
     README.md               versions index
     <version>/
@@ -201,6 +202,32 @@ A lookup typed by hand may match a name by prefix and says so; a citation
 what the plan names exactly; anything it can't resolve it lists under
 "Unresolved references" rather than guess, and a reader reports those
 instead of searching for them.
+
+## The architecture document
+
+`specs/architecture.md` is the map of the code as it stands, so a new
+milestone starts from it instead of exploring the code again. `spec-writer`
+owns it.
+
+- **Short:** one sitting, about 150 to 250 lines. Detail stays in the code
+  and the spec.
+- **Current state only:** no history, no decision log, no rationale. Where
+  a rule has a reason, cite the decision or the intent entry by its ID;
+  the reason lives there.
+- **Written from the code as built,** every statement checked against the
+  merged code (`codebase-explorer`), never from a plan.
+- **Sections,** adapted to the project: the shape (the layers and what
+  each may do); the modules, one sentence each, their dependency direction
+  and the check that holds it; the core components, one subsection each,
+  with what each owns and what it is handed; the runtime path (the main
+  loop or request path, in order, and where its cost is); state and
+  persistence; the extension points (the registries, how a new kind is
+  added); a pointer to the coding rules.
+- **Lifecycle:** a project without one gets it from the last chunk of its
+  next version's build plan, written from the merged code. From then on,
+  each chunk that changes the structure names the sections it touches
+  (its `Architecture doc:` line), and at the milestone's close
+  `milestone-archive` brings those sections up to date.
 
 ## The intent record is not a third tree
 

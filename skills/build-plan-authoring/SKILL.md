@@ -28,7 +28,10 @@ plan) sits next to it and belongs to the wave driver.
 
 ## Writing it
 
-1. **Ground the code facts.** Start from `chunk-cost map --repo <checkout>`
+1. **Ground the code facts.** Read `specs/architecture.md` first
+   (`doc-tree-conventions.md`, "The architecture document"): explore only
+   what it doesn't cover and what this version changes. Without one, the
+   plan's last chunk writes it. Then `chunk-cost map --repo <checkout>`
    (each file's size in tokens, what imports it, the hubs; `--detail <dir>`
    for one directory). Have `codebase-explorer` (or an earlier grounding
    document) give you the behaviour and seams the map can't show. A

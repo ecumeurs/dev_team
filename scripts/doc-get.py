@@ -389,7 +389,7 @@ def resolve_keyword(root: Path, name: str, args) -> Path:
 # The chunk template of references/build-plan-model.md: header lines, then one
 # list item per field, its name plain ("- Goal:") or bold ("- **Goal:**").
 CHUNK_RE = re.compile(r"^(#{2,4})\s+Chunk\s+([0-9]+[a-z]?)\b(?:\s*[—–-]\s*(.*))?", re.I)
-HEADER_FIELDS = ("Status", "Wave", "Depends on", "Architecture capture", "Record")
+HEADER_FIELDS = ("Status", "Wave", "Depends on", "Architecture capture", "Architecture doc", "Record")
 CHUNK_FIELDS = ("Goal", "Scope", "Files", "Creates", "Stubs", "Changes", "Shared", "Interfaces", "Lane",
                 "Spec sections / Design docs", "Spec sections", "Design docs",
                 "Atoms", "Intent entries", "Atoms (or intent entries)", "Data", "Revisions", "Done when",

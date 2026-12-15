@@ -91,6 +91,7 @@ Status: planned | ready | in progress | built | merged (w<n>, <commit>) | blocke
 Wave: <n>
 Depends on: <chunk ids, gate names>
 Architecture capture: <what the wave preflight must record, or "none">
+Architecture doc: <the sections of specs/architecture.md this chunk changes, or "none">
 
 - Goal: one or two sentences.
 - Scope: what is in, what is explicitly out.
