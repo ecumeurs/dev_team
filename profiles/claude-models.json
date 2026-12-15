@@ -2,6 +2,7 @@
   "low_setting": {
     "codebase-explorer": "haiku",
     "coding-executor": "sonnet",
+    "senior-executor": "opus",
     "coding-leader": "opus",
     "coordination-leader": "opus",
     "documentalist": "sonnet",

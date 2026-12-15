@@ -36,6 +36,7 @@ Teardown leaves the timer running; stop it with
 | `coordination-leader` | Scopes ambiguous or multi-part requests before handing off. |
 | `spec-writer` | Turns an unscoped idea into a master spec, then writes its build plan. |
 | `coding-executor` | Implements one bounded, already-scoped step. |
+| `senior-executor` | Same, for a scoped step that needs deep reasoning (Opus, high effort). |
 | `chunk-builder` | Builds one build-plan chunk from the wave driver's brief, with a minimal toolset. |
 | `codebase-explorer` | Read-only: finds code, call chains, patterns. |
 | `web-researcher` | Read-only: external libraries, docs, OSS source. |
