@@ -28,7 +28,7 @@ def load_coeffs(args):
         args.coeffs = INSTALLED_COEFFS
     return json.load(open(args.coeffs)) if args.coeffs else None
 
-DEFAULTS = dict(base=30000, max_new=5, max_listed=8, max_intake=120000, budget=280000, split_peak=250000,
+DEFAULTS = dict(base=30000, max_new=5, max_listed=8, max_intake=120000, budget=380000, split_peak=350000,
                 per_new=6000, per_edited=2000, file_cap=25000)
 # Generated or data files an owner never reads whole: they count 0 toward intake.
 UNREAD = re.compile(r"(\.ndjson|package-lock\.json|\.lock|go\.sum|\.svg|\.png|\.woff2?)$")
@@ -1433,7 +1433,7 @@ def add_est_opts(p):
     p.add_argument("--max-listed", type=int, default=DEFAULTS["max_listed"])
     p.add_argument("--max-intake", type=int, default=DEFAULTS["max_intake"])
     p.add_argument("--split-peak", type=int, default=DEFAULTS["split_peak"],
-                   help="projected chunk peak above which the chunk needs a split rule (250000)")
+                   help="projected chunk peak above which the chunk needs a split rule (350000)")
     p.add_argument("--budget", type=int, default=DEFAULTS["budget"], help="lane peak budget (280000)")
     p.add_argument("--per-new", type=int, default=DEFAULTS["per_new"])
     p.add_argument("--per-edited", type=int, default=DEFAULTS["per_edited"])
@@ -2160,7 +2160,7 @@ def cmd_map(args):
 PROPOSE_MODEL = dict(size_own=dict(S=21000, M=41100, L=94200), size_n=dict(S=7, M=42, L=97),
                      size_bounds=[300, 900], pre_turns=26, pre_ctx_share=0.71, post_t0=4.96, post_t1=0.64,
                      post_r2=0.87, reads_r2=dict(measured=0.91, fixed_start=0.75, size_class=0.21), n=129)
-PROPOSE_DEFAULTS = dict(start=128000, budget=280000, max_new=5, max_listed=8, own_cap=120000, margin=1.25,
+PROPOSE_DEFAULTS = dict(start=128000, budget=380000, max_new=5, max_listed=8, own_cap=120000, margin=1.25,
                         kappa=3, wave_overhead=400000, slot_weight=8000000, alternatives=3, file_cap=25000)
 
 

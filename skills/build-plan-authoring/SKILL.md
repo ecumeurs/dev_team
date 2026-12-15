@@ -39,7 +39,7 @@ plan) sits next to it and belongs to the wave driver.
    one session; a chunk of a few related behaviours is right, a chunk of one
    function is too small (every owner pays the same start-up reading before
    its first edit). When `chunk-cost plan` projects a chunk's peak over
-   about 250k, or it creates more than about five source files (stubs
+   about 350k, or it creates more than about five source files (stubs
    aside), give it a split rule (halves `a`, `b`) rather than cutting it
    smaller by layer: layer-by-layer cutting creates chains, and chains
    create thin waves.

@@ -123,7 +123,7 @@ Architecture capture: <what the wave preflight must record, or "none">
   (a measurement, the area's own suite), and any check it places at the
   wave gate.
 - Split rule: when `chunk-cost plan` projects the chunk's peak over about
-  250k, or it creates more than about five source files (stubs aside), the
+  350k, or it creates more than about five source files (stubs aside), the
   halves (<id>a, <id>b) and what each covers. Each half goes to its own
   owner.
 ```

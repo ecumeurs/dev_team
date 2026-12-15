@@ -69,7 +69,7 @@ PRICES = {
     "claude-haiku-4-5": (1.00, 5.00, 0.10),
 }
 
-CONTEXT_WARN = 300_000   # the size the owner objects to; marked in the agent list
+CONTEXT_WARN = 350_000   # within 50k of the 400k cap (auto-compaction); marked in the agent list
 
 REL = r"v\d+(?:\.\d+)+"             # a release in prose is dotted: v3.3 ("plan v12" is a plan version)
 BREL = r"v\d+(?:\.\d+)*"            # in a branch or worktree name it may not be: v1-w2

@@ -129,7 +129,10 @@ measurement unless that line names it. One commit (one per half if the
 split rule applies). With no merge gate: merge --no-ff into <wave branch>
 in the wave worktree (no owner approval needed); resolve a conflict in a
 shared list (a test-script list, a README table) there, and stop and
-report any other conflict; then remove your worktree. With a merge gate:
+report any other conflict; then remove your worktree. Anything you add
+that a test enumerates (a fixture, a scenario, a route) goes into every
+list that enumerates it, in suites your chunk checks don't run too (the
+e2e lists). With a merge gate:
 don't merge; report the chunk as built, its branch kept.
 
 Stop and report instead of deciding if: an intent entry contradicts the
@@ -221,7 +224,7 @@ gate's results, the bundle figure, the sync's changes, what needs the
 owner's sign-off, and the wave's cost line (`agent-stats wave <n> --line`).
 Log it, with the wave's figures from `agent-stats wave <n> --md` (cost,
 tokens and largest context, split by role, by chunk and by activity); an
-agent over 300k tokens of context is marked, and worth a line on why. Before the merge, run `doc-ids compare main <wave
+agent over 350k tokens of context is marked, and worth a line on why. Before the merge, run `doc-ids compare main <wave
 branch>`. A collision, meaning `main` took a number for a ruling while the wave
 ran, is renumbered on the wave branch first and committed there (the command
 it prints; `doc-tree-conventions.md`, "Numbering").
