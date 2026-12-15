@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] `architect` agent: proposal in `misc/drafts/architect-agent.md`. Write it after arch_gm's v0.5.2 Fable design session, from what that session teaches.
 - [ ] `data-steward` agent: drafted and wired, to review and try.
   - done: agent (Claude and OpenCode), `references/data-register.md`, `references/data-security-baseline.md`, skills `data-cold-start`, `data-preflight`, `data-post-task-sync`, `data-access-model-check`, `data-review`, leaders' skill `data-gating-protocol`; bound into coding-leader, coordination-leader, spec-writer, codebase-explorer, documentalist; README section
   - review the draft: verdict scale (CLEAR / MEASURES-PROPOSED / NEEDS-HUMAN-DECISION), preflight writing nothing, default classes and measures
