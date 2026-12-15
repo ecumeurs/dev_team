@@ -98,8 +98,8 @@ actually exists:
 
 - **New feature on an existing codebase**: read `specs/architecture.md`
   first when the project has one (`doc-tree-conventions.md`, "The
-  architecture document"; you keep it); then delegate to `codebase-explorer`
-  only what it doesn't answer: the relevant modules, existing patterns, and anything the new feature
+  architecture document"; the `architect` keeps it), and `growth.md`; then
+  delegate to `codebase-explorer` only what they don't answer: the relevant modules, existing patterns, and anything the new feature
   would touch or strain. State explicitly what you checked and what you
   found before proposing the feature's shape — never assert "this fits
   cleanly" or "this needs to touch module X" without having actually looked.
@@ -336,6 +336,14 @@ as a formality.
   claim before you make it, for feature work on an existing codebase.
 - **web-researcher** — external precedent, library/platform capabilities, or
   constraints that would shape a mechanic or architecture decision.
+- **architect** — owns the structure. When a version adds a component,
+  moves a responsibility, restructures, or a feature strains the structure
+  or lands on an axis `growth.md` leaves out of scope, ask it for the
+  version's structural design before you consolidate, and fold the owner's
+  rulings on it into the master spec. It reviews your draft build plan
+  before the owner does, and keeps `architecture.md` up to date at the
+  milestone's close. Record the owner's rulings on its designs in
+  `decisions.md`; it doesn't.
 - **principal-advisor** — a specific high-stakes architecture, performance,
   or security tradeoff inside the spec that needs an expert judgment call,
   not just exploration.

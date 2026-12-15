@@ -29,9 +29,11 @@ plan) sits next to it and belongs to the wave driver.
 ## Writing it
 
 1. **Ground the code facts.** Read `specs/architecture.md` first
-   (`doc-tree-conventions.md`, "The architecture document"): explore only
-   what it doesn't cover and what this version changes. Without one, the
-   plan's last chunk writes it. Then `chunk-cost map --repo <checkout>`
+   (`doc-tree-conventions.md`, "The architecture document"), and the
+   version's `design.md` when the architect wrote one: its cuts, their
+   order, their done conditions and its unprobed ideas shape the chunks.
+   Explore only what these don't cover and what this version changes.
+   Without an architecture document, the plan's last chunk writes it. Then `chunk-cost map --repo <checkout>`
    (each file's size in tokens, what imports it, the hubs; `--detail <dir>`
    for one directory). Have `codebase-explorer` (or an earlier grounding
    document) give you the behaviour and seams the map can't show. A
@@ -106,7 +108,9 @@ plan) sits next to it and belongs to the wave driver.
    template and `ui-ux-docs.md`, "Citing a piece"). Fix each one it lists;
    a piece the design set doesn't have is a question for `ux-writer`, not a
    description to write instead. Ask `ux-writer` to check the chunks that
-   build interface against the design set when the plan is large. Put the plan to
+   build interface against the design set when the plan is large. Send the
+   plan to the `architect` for its structural verdict, and fix what it finds
+   or carry the disagreement to the owner. Put the plan to
    the owner; it is approved only when the owner says so (record it in
    `decisions.md`).
 

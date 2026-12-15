@@ -155,7 +155,10 @@ resolved fit findings against a closed version) follows the classes above.
   - UI/UX tree: `ui_ux/README.md` (a tier doc, so no IDs; name the archive in
     its map) and `todo.md`.
   - Bump the `Status: draft vN` line of every live spec document you edit.
-- **Spec tree: bring `specs/architecture.md` up to date.** Take the sections
+- **Spec tree: bring `specs/architecture.md` up to date.** Ask the
+  `architect` to do it (its "Milestone close"), and to check `growth.md`
+  against what the milestone built. A project that has never used the
+  architect does it here: take the sections
   named by the milestone's chunks (their `Architecture doc:` lines; with no
   build plan, the milestone's diff over the modules the document names).
   Have `codebase-explorer` check each of those sections' statements

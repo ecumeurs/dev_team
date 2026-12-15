@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] `architect` agent: proposal in `misc/drafts/architect-agent.md`. Write it after arch_gm's v0.5.2 Fable design session, from what that session teaches.
+- [ ] `architect` agent: built (agent in both ports, skill `structural-design`, wired into spec-writer, the plan model, `build-plan-authoring`, `wave-execution`, `milestone-archive`, `doc-tree-conventions`). Try it on arch_gm v0.5.2: the plan review, then the first wave-gate reviews; seed `specs/growth.md` from `design.md` §8 and §10. Open: whether the version-start design is worth running on Fable.
 - [ ] `data-steward` agent: drafted and wired, to review and try.
   - done: agent (Claude and OpenCode), `references/data-register.md`, `references/data-security-baseline.md`, skills `data-cold-start`, `data-preflight`, `data-post-task-sync`, `data-access-model-check`, `data-review`, leaders' skill `data-gating-protocol`; bound into coding-leader, coordination-leader, spec-writer, codebase-explorer, documentalist; README section
   - review the draft: verdict scale (CLEAR / MEASURES-PROPOSED / NEEDS-HUMAN-DECISION), preflight writing nothing, default classes and measures

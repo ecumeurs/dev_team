@@ -40,11 +40,13 @@ specs/
   <topic>.md                one per topic or concern
   <concern>/                a group of topic docs, once the root is crowded
   personas.md               standing: who the product is for
-  architecture.md           standing: the code's current shape (below)
+  architecture.md           standing: the code's current shape, the architect's (below)
+  growth.md                 standing: the growth projection and target structure, the architect's (below)
   versions/
     README.md               versions index
     <version>/
       README.md             the version's scope and status
+      map.md, design.md     the version's structural map and design, when it changes the structure (the architect's)
       master-spec.md        the consolidated deliverable for that version
       access-model.md       its companion, when there is more than one kind of user
       build-plan.md         the version's build plan (build-plan-<release>.md when it ships as several releases)
@@ -54,7 +56,7 @@ specs/
 A project without versions keeps `master-spec.md` and `access-model.md` at
 the `specs/` root. The build plan's format is `build-plan-model.md` in this
 directory. Standing documents, which describe the product rather than
-one milestone (`personas.md`, a vision), live at the root and are never
+one milestone (`personas.md`, a vision, `architecture.md`, `growth.md`), live at the root and are never
 archived.
 
 ### UI/UX tree only
@@ -206,8 +208,9 @@ instead of searching for them.
 ## The architecture document
 
 `specs/architecture.md` is the map of the code as it stands, so a new
-milestone starts from it instead of exploring the code again. `spec-writer`
-owns it.
+milestone starts from it instead of exploring the code again. The
+`architect` owns it; in a project that has never used the architect,
+`spec-writer` keeps it until the architect's first run.
 
 - **Short:** one sitting, about 150 to 250 lines. Detail stays in the code
   and the spec.
@@ -228,6 +231,32 @@ owns it.
   each chunk that changes the structure names the sections it touches
   (its `Architecture doc:` line), and at the milestone's close
   `milestone-archive` brings those sections up to date.
+
+## The growth projection
+
+`specs/growth.md` says where the structure is expected to grow and how it
+absorbs that growth. It is to the structure what the vision is to the
+product: every structural design is checked against it. The `architect`
+owns it; it changes rarely, and only with the owner's sign-off.
+
+- **Growth axes:** the directions the system is expected to grow (more
+  components of the same kind, more kinds of state, more content, more
+  users or load, more platforms or entry points), each with its source (the
+  roadmap, the owner, a survey of comparable applications), its horizon and
+  how sure it is.
+- **In scope:** the axes the structure absorbs as a local change, each with
+  the seam that absorbs it.
+- **Out of scope:** the axes deliberately not provided for, and what
+  reaching one would cost.
+- **Target structure:** the components and dependency order the structure
+  is heading to across the roadmap, where it differs from
+  `architecture.md`. Short: what is already built is in
+  `architecture.md`.
+
+A roadmap item on an out-of-scope axis goes to the owner before its
+version is specced: the projection changes, or the item does. Like the
+architecture document, it is a spec-tree document and never intent: no
+atom or register entry cites it.
 
 ## The intent record is not a third tree
 

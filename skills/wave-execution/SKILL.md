@@ -216,7 +216,20 @@ When every chunk still in the wave is merged:
    behaviour goes to `spec-writer` or `ux-writer` instead.
 3. Record the figures (bundle, performance, with machine and date) for the
    wave's merge message and the wave log.
-4. **Wave sync.** After the tests are done, dispatch `documentalist` once
+4. **Structural review.** When the wave changed source code, dispatch the
+   `architect` once, on the wave worktree:
+
+   > Wave-gate structural review for <release> wave <n> (build plan
+   > `<path>`, branch `<wave branch>` in `<worktree>`, base `<sha on
+   > main>`). Chunks merged: <ids>. Dependencies and cycles the chunk
+   > owners reported: <pasted, per chunk>. Review the wave's diff against
+   > the version's design and the plan's later chunks; report ON COURSE or
+   > DRIFT with each finding.
+
+   A DRIFT finding a fix chunk can correct goes to `spec-writer` to insert
+   it; one that breaks a later chunk's assumption goes into the report
+   below, for the owner.
+5. **Wave sync.** After the tests are done, dispatch `documentalist` once
    for the post-task sync over the wave's diff (from the wave branch's base
    on `main`), naming every merged chunk's **Revisions** to apply and every
    owner confirmation relayed during the wave. It commits on the wave
@@ -230,10 +243,10 @@ When every chunk still in the wave is merged:
 Give the owner a short report: chunks merged, chunks moved and why, the
 gate's results, the bundle figure, the sync's changes, what needs the
 owner's sign-off, and the wave's cost line (`agent-stats wave <n> --line`).
-Set the dependencies and cycles the chunk owners reported against what the
-plan's later chunks assume (a stop condition, a port estimate, a component
-left whole): one that breaks such an assumption goes to `spec-writer` and
-the owner in this report, not when the later chunk starts.
+Include the architect's verdict and each finding that breaks what a later
+chunk assumes (a stop condition, a port estimate, a component left whole):
+it goes to `spec-writer` and the owner in this report, not when the later
+chunk starts.
 Log it, with the wave's figures from `agent-stats wave <n> --md` (cost,
 tokens and largest context, split by role, by chunk and by activity); an
 agent over 350k tokens of context is marked, and worth a line on why. Before the merge, run `doc-ids compare main <wave

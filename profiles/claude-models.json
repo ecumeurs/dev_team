@@ -1,8 +1,8 @@
 {
   "low_setting": {
+    "architect": "opus",
     "codebase-explorer": "haiku",
     "coding-executor": "sonnet",
-    "senior-executor": "opus",
     "coding-leader": "opus",
     "coordination-leader": "opus",
     "documentalist": "sonnet",
@@ -10,6 +10,7 @@
     "principal-advisor": "opus",
     "reviewer": "opus",
     "security-advisor": "sonnet",
+    "senior-executor": "opus",
     "spec-writer": "opus",
     "ux-critic": "opus",
     "ux-writer": "opus",

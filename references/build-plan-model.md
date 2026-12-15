@@ -33,7 +33,7 @@ chunk into waves.
 | **Wave** | A set of chunks sharing one wave preflight at the start, one wave gate at the end, and one merge into `main`. |
 | **Gate** (in the gates table) | A step that is not code and that some chunk waits on: an owner step (a ruling, an approval, a wording sign-off), a design gate (`ux-writer` deliverable), a spec gap (`spec-writer`), a measurement or hand check, a contract sign-off. Each has a status. |
 | **Chunk checks** | The verification a chunk runs (see "Verification levels"). |
-| **Wave gate** | The full verification at the end of a wave, then the post-task sync. |
+| **Wave gate** | The full verification at the end of a wave, the architect's structural review, then the post-task sync. |
 | **Release gate** | The final check of the whole release against the master spec's definition of done. It runs after the last wave's gate. It is a step, not a wave. |
 | **Wave driver** | Whoever runs the waves: the user's top-level session by default. |
 | **Wave log** | The execution record next to the plan (`wave-log.md`, or `wave-log-<release>.md` beside a `build-plan-<release>.md`): what each preflight found, each gate's results and figures, what was moved and why, each report to the owner, and each chunk's and wave's cost figures (`agent-stats`). |
@@ -46,6 +46,7 @@ chunk into waves.
 | `spec-writer` | Writes the plan from the master spec and the design set, forms the waves, revises the plan when a ruling, an insertion, a split or a move changes it, and records rulings in `decisions.md`. The plan's only writer, except for its execution state. |
 | Wave driver | Runs each wave per skill `wave-execution`: branches, the wave preflight, chunk dispatch at κ, the wave gate, the sync, the report, the merge on the owner's word. Keeps the wave log and the plan's **execution state** current: each chunk's **Status** and **Record** lines, the waves table's Status column, a gate's status once it clears. Routes every other plan change to `spec-writer`. |
 | Chunk owner | Builds one chunk: tests first, implement, chunk checks, documents, one commit, merge into the wave branch. It stops and reports on anything the chunk leaves unsettled. The chunk's **Owner** line names which agent: `builder`, a `chunk-builder` (the default), which writes the code itself with no agents to call; `senior`, a `senior-executor`, for a chunk its agent description fits (an invariant the existing checks cannot fully confirm); `leader`, a `coding-leader` in chunk mode, for a chunk that needs helper agents (a sweep over many files, a design that needs `principal-advisor`). |
+| `architect` | Owns the structure (`architecture.md`, `growth.md`, the version's `design.md`). Reviews the draft plan's structure before the owner approves it (a verdict), and reviews each wave's diff for structural drift at the wave gate. Never writes the plan. |
 | `documentalist` | One wave preflight per wave (a verdict per chunk), the architecture captures before any code, one post-task sync over the wave's diff. |
 | `data-steward` | Once per version: a data preflight on the draft plan, a post-task sync at the release gate. See "Data register". |
 | `ux-writer`, `spec-writer` | Clear the design gates and spec gaps that block chunks. |
@@ -220,7 +221,7 @@ The plan's workflow deltas name the project's commands for each level.
 | Level | Runs | Never runs |
 |---|---|---|
 | **Chunk checks** | The chunk's **Done when**; the tests it adds or changes; the existing unit tests related to the files it touches; typecheck, lint, format; link lint when it changed Markdown; the quality ratchet's chunk form when the project has a ratchet (its static figures against the baseline, and coverage of the packages the chunk touched), with every figure the chunk's own code made worse fixed in the chunk; a debug run showing the behaviour; any check its **Verification** line names. | The full suite, the end-to-end, accessibility or notation suites as a whole, the sweep, bundle or timing measurements, unless its **Verification** line names one. |
-| **Wave gate** | The full quality command; the sweep when a chunk places it there; every check chunks deferred to it; the bundle figure against the previous wave; performance figures, recorded with machine and date (a virtual machine's figure never gates); then the post-task sync. | — |
+| **Wave gate** | The full quality command; the sweep when a chunk places it there; every check chunks deferred to it; the bundle figure against the previous wave; performance figures, recorded with machine and date (a virtual machine's figure never gates); the `architect`'s structural review when the wave changed source code; then the post-task sync. | — |
 | **Release gate** | Every item of the definition of done on the merged code; the release notes. | — |
 
 A failure at the wave gate is traced to the chunk that caused it and fixed
