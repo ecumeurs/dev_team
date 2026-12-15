@@ -26,10 +26,37 @@ the structure itself:
 
 | When | The architect | Replaces |
 |---|---|---|
+| Project start, or a version that grows the system in a new direction | Finds the system's structure before its parts (below). The owner rules on the shape. | Nothing today |
 | Version start | Designs the structural shape: components, responsibilities, interfaces, dependency direction, cut order. The owner rules. | What the v0.5.2 Fable session does by hand |
 | Before plan approval | Checks the build plan against the design: cuts along responsibilities, risk first, no ordered file declared shared. A verdict. | Nothing today |
 | Each wave gate | Structural review of the wave's diff: new cycles and ports, types growing past the rules or drifting from their responsibility. | The driver's coupling check from `2c35623` (better as judgment than a checklist) |
 | Milestone close | Updates `specs/architecture.md`. | Moves from spec-writer (`milestone-archive`) |
+
+### Finding the structure before the parts
+
+Before designing components, the architect asks whether this kind of
+application is common enough to have known structures: a simulation run
+on a fixed tick, a request/response service, an event-sourced ledger, a
+compiler pipeline, an editor with undo, a plugin host. When it is, the
+architect has `web-researcher` survey how comparable applications are
+built: the main components, who owns which state, how the parts talk
+(direct calls, queues, events read on the next step), and where those
+designs break as they grow. It names the structure it adopts, what it
+borrows and what it leaves out and why, and records that in the target
+structure. Matching is by structure, never by product or genre: a game
+economy and a trading backend can share one.
+
+When nothing common enough exists, the architect iterates on its own
+design: it proposes a shape, walks the likely growth through it (a new
+subsystem, a new kind of state, a new entry point, more load), sees which
+existing parts each change reopens, and revises until a likely change
+stays local. Where the direction of growth is unclear (more systems of the
+same kind? more users? more platforms? more content?), it asks the owner
+before settling a structure that bets on one, and keeps to the seams the
+known growth needs: no plugin mechanism for systems nobody plans.
+
+Both paths end in the same output: the target structure, the growth it is
+meant to absorb, and the growth it does not.
 
 - Owns: `specs/architecture.md` (current state, rules unchanged from
   `doc-tree-conventions.md`) and a short target-structure document across
@@ -64,3 +91,6 @@ the structure itself:
 - Overlap with principal-advisor: keep the advisor for one-shot calls
   outside a plan.
 - Fable or Opus pin.
+- The structural survey at project start: does it run for an existing
+  project (arch_gm, upsilon) on its next large version, as a check of the
+  structure it already has?
