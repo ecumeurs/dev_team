@@ -80,7 +80,9 @@ It lists:
 It is used like `VISION`. At project start the architect drafts it from the
 roadmap, the survey and the owner's answers. Every structural design checks
 itself against it ("which axis does this serve, and does it keep the
-in-scope ones local?"). Each wave-gate review flags a change that closes a
+in-scope ones local?"). It is a spec-tree document, never intent:
+documentalist does not record it, and no atom or register entry cites
+it (atoms are self-sufficient). Each wave-gate review flags a change that closes a
 seam an in-scope axis needs. A roadmap item on an out-of-scope axis goes to
 the owner before its version is specced: either the projection changes
 (and the target structure with it) or the item does.
@@ -119,10 +121,7 @@ the owner before its version is specced: either the projection changes
 - Overlap with principal-advisor: keep the advisor for one-shot calls
   outside a plan.
 - Fable or Opus pin.
-- Growth projection and intent: does documentalist record it (a
-  `VISION`-like atom or register entry that ARCHITECTURE atoms cite as
-  their frame), or does it stay a spec-tree document that only the
-  architect and spec-writer read? Is it merged with the target-structure
+- Is the growth projection merged with the target-structure
   document, or kept apart (the projection is the question, the target
   structure is the answer)?
 - arch_gm: the v0.5.2 design's property 7 and its new-system walkthrough

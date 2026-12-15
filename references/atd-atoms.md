@@ -184,6 +184,10 @@ and everything that references them.
 - **No parent, no code.** Every atom except CONTRACT/VISION needs a parent
   that traces back to a BUSINESS-layer atom, never CONTRACT or VISION
   directly.
+- **Self-sufficient.** An atom states its whole meaning in its own text.
+  It never cites a spec section, a register ID or an outside document
+  (the architecture document, the growth projection, a build plan) as
+  its meaning or its frame; links between atoms are its only references.
 
 ## Semantic index
 
