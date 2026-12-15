@@ -1,0 +1,72 @@
+chunk-cost actual  specs/versions/v0.2/build-plan.md (v0.2)  transcripts data/transcripts
+
+chunk agent     kind    turns  1stEdit     peak   cacheRd  output cmp  ex   wall
+--------------------------------------------------------------------------------
+1     no coding-leader transcript for this chunk (not measured)
+      diff 26c232c (status line): +30 files, ~8 modified, -0 deleted, +5363/-29 lines
+      touched, not listed (16): .devcontainer/devcontainer.json, cmd/archgm/main.go, internal/webui/notbuilt/index.html, internal/webui/webui.go, tools/testdata/lockfile/exempted-not-optional.json, tools/testdata/lockfile/exempted-on-linux.json, tools/testdata/lockfile/exempted-other-integrity.json, tools/testdata/lockfile/exempted-other-version.json ...
+2     no coding-leader transcript for this chunk (not measured)
+      diff c410c15 (status line): +2 files, ~4 modified, -0 deleted, +399/-8 lines
+      listed, not touched: internal/httpapi/routes.go, internal/httpapi/guards.go
+      touched, not listed (3): cmd/archgm/main.go, internal/cli/serve_test.go, internal/httpapi/server.go
+3     no coding-leader transcript for this chunk (not measured)
+      diff fdda405 (status line): +1 files, ~32 modified, -0 deleted, +2409/-417 lines
+      listed, not touched: internal/cli/replay_test.go
+      touched, not listed (15): internal/httpapi/routes.go, internal/httpapi/schema_test.go, internal/live/game.go, internal/live/live_test.go, internal/session/session.go, internal/session/session_test.go, internal/stream/live.go, internal/stream/live_test.go ...
+4     no coding-leader transcript for this chunk (not measured)
+      diff 99c5c45 (status line): +4 files, ~15 modified, -0 deleted, +1020/-47 lines
+      listed, not touched: internal/httpapi/m4b_test.go, internal/httpapi/server.go, internal/stream/journal.go
+      touched, not listed (6): internal/cli/author_alert.go, internal/cli/author_test.go, internal/cli/game_alert.go, internal/live/wait.go, internal/session/history_test.go, internal/view/scenario.go
+5     no coding-leader transcript for this chunk (not measured)
+      diff 493b8a2 (status line): +3 files, ~11 modified, -0 deleted, +587/-45 lines
+      touched, not listed (3): internal/httpapi/httpapi_test.go, internal/httpapi/lease_test.go, internal/httpapi/server.go
+6     no coding-leader transcript for this chunk (not measured)
+      diff 79b8ad6 (status line): +17 files, ~4 modified, -0 deleted, +6296/-5 lines
+      touched, not listed (5): .github/workflows/ci.yml, web/eslint.config.js, web/scripts/generate-types.mjs, web/tests/format.test.ts, web/tests/home-store.test.ts
+7     no coding-leader transcript for this chunk (not measured)
+      diff 630f07c (status line): +16 files, ~2 modified, -0 deleted, +2137/-2 lines
+      touched, not listed (7): web/src/components/GlossaryDefinitions.vue, web/src/display.ts, web/src/glossary.ts, web/src/tokens.ts, web/src/views/NotFoundView.vue, web/src/views/WrongAddressView.vue, web/tests/router.test.ts
+8     no coding-leader transcript for this chunk (not measured)
+      diff ca8fcf9 (status line): +7 files, ~5 modified, -0 deleted, +764/-4 lines
+      touched, not listed (3): .gitignore, web/.prettierignore, web/tsconfig.json
+9     no coding-leader transcript for this chunk (not measured)
+      diff 390cf14 (status line): +9 files, ~4 modified, -0 deleted, +2076/-0 lines
+      touched, not listed (4): web/src/api/client.ts, web/src/format.ts, web/src/messages.ts, web/tests/format.test.ts
+10    no coding-leader transcript for this chunk (not measured)
+      diff f843538 (status line): +17 files, ~8 modified, -0 deleted, +2482/-4 lines
+      touched, not listed (19): web/src/components/BriefingBody.vue, web/src/components/ScenarioDates.vue, web/src/components/UnreachableBanner.vue, web/src/components/WordsText.vue, web/src/format.ts, web/src/loading.ts, web/src/messages.ts, web/src/objectives.ts ...
+11    a41111256           169   215.4k   370.4k  36366.4k  153.6k   1   0    30m
+      diff 04fbe98 (status line): +24 files, ~8 modified, -0 deleted, +3809/-15 lines
+      touched, not listed (20): web/src/api/client.ts, web/src/components/ControlTip.vue, web/src/components/GameBanners.vue, web/src/components/rail/AlertsTab.vue, web/src/components/rail/BoxTab.vue, web/src/components/rail/CostsTab.vue, web/src/components/rail/CustomersTab.vue, web/src/format.ts ...
+12    a509d3517           132   177.1k   292.4k  25834.6k  112.5k   0   0    21m
+      diff 1c13cd9 (status line): +9 files, ~6 modified, -0 deleted, +2723/-12 lines
+      touched, not listed (3): web/src/format.ts, web/src/messages.ts, web/src/tokens.ts
+13    ac5411c2f           115   165.7k   259.9k  20586.8k   87.0k   0   0    22m
+      diff 886b731 (status line): +5 files, ~5 modified, -0 deleted, +1991/-6 lines
+      touched, not listed (5): web/src/api/client.ts, web/src/messages.ts, web/src/stores/game.ts, web/src/styles.css, web/tests/box-tab.test.ts
+14    a7cea055c            75   143.9k   195.3k  10335.4k   53.6k   0   0     9m
+      diff 7b86955 (status line): +3 files, ~3 modified, -0 deleted, +1138/-11 lines
+      touched, not listed (3): web/src/components/rail/business.ts, web/src/messages.ts, web/tests/panels.test.ts
+15    af16c1566           121   181.1k   298.1k  24794.2k   99.7k   0   0    19m
+      diff 2184cfd (status line): +6 files, ~10 modified, -0 deleted, +2483/-18 lines
+      touched, not listed (4): web/src/alertsTab.ts, web/src/stores/game.ts, web/tests/conditions.ts, web/tests/game-store.test.ts
+16    a38769f03            70   136.9k   185.6k   9273.1k   49.8k   0   0    10m
+      diff 17b5b2b (status line): +4 files, ~5 modified, -0 deleted, +1026/-0 lines
+      touched, not listed (3): web/src/format.ts, web/src/messages.ts, web/tests/result.test.ts
+17    abdb64ec5            75   107.6k   152.5k   8704.6k   43.1k   0   0    30m
+      diff 8652581 (status line): +1 files, ~10 modified, -0 deleted, +302/-31 lines
+      listed, not touched: tools/check-env.sh
+18    no coding-leader transcript for this chunk (not measured)
+      diff 88d31d0 (status line): +0 files, ~5 modified, -0 deleted, +145/-15 lines
+      touched, not listed (1): tools/playtest/probe_test.go
+
+kind: a/b = split half, R = resumed from WIP; cmp = compactions (max of compact_boundary records and >50% context drops); ex = coding-executors it spawned (their tokens are not counted here).
+first edit = context of the first turn issuing Edit/Write/NotebookEdit or a Bash fedit/cat>/tee into a non-/tmp, non-scratchpad path. Chunk TOTAL: first edit from the earliest agent that edited, peak = max.
+
+coding-leader transcripts not mapped to a chunk (not chunk mode):
+  a0a6b097d: v0.2 release gate — build three settled changes. Branch: create worktree `/home/bastien/wo
+  a139b3553: v0.3 wave 6 — fixes from chunk 23's findings, before the wave gate. Work on branch `v0.3-w
+  a3f761240: v0.3 release gate (branch `v0.3-rg`, worktree `/home/bastien/work/arch_gm-wt/v0.3-rg`, cut
+  a3f8b0304: v0.2 release gate — fixes from ux-critic's critique (MS v0.2 §14 item 8). Branch: create w
+  a9fe9128b: v0.2 wave 4 — follow-up fix on the game screen (wave branch `v0.2-w4`, wave worktree `/hom
+  ab13fa929: v0.2 release gate — the automated items. Branch `v0.2-rg`, worktree `/home/bastien/work/ar

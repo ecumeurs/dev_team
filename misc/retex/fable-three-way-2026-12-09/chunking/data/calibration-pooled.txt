@@ -1,0 +1,253 @@
+chunk-cost calibrate  projects: arch_gm, db_audit_gm, infinite_flow  base 30.0k
+fixed = context at the first owner's first edit; variable = sum over the chunk's owners of (peak - first edit).
+estimate taken at the chunk's first merge's first parent. Sample: chunks with an owner and a merge.
+
+plan (arch_gm)                                   chunks  owner  merge   both owners not matched to a chunk
+specs/versions/v0.1/build-plan.md                    32     31     31     31 -
+specs/versions/v0.2/build-plan.md                    18     18     18     18 -
+specs/versions/v0.3/build-plan.md                    22     22     22     22 -
+plan (db_audit_gm)                               chunks  owner  merge   both owners not matched to a chunk
+specs/versions/v1.1/build-plan.md                    13     13     11     11 -
+specs/versions/v1.2/build-plan.md                    18     18     18     18 -
+specs/versions/v1.3/build-plan.md                    11     11     11     11 -
+plan (infinite_flow)                             chunks  owner  merge   both owners not matched to a chunk
+specs/versions/v2/build-plan.md                      36      0      0      0 -
+specs/versions/v3/build-plan.md                      32      0     23      0 -
+specs/versions/v3/build-plan-v3.1.md                 22      0     21      0 -
+specs/versions/v3/build-plan-v3.2.md                 35      0     34      0 -
+specs/versions/v3/build-plan-v3.3.md                 23     19     21     19 -
+specs/versions/v3/build-plan-v3.4.md                  7      7      7      7 -
+specs/versions/v4/build-plan.md                      12     11     10     10 -
+specs/archive/v4/build-plan-v4.1.md                  14     14     14     14 -
+
+## Fixed cost (context at the first edit)
+project           n     mean   median       sd      min      max
+arch_gm          71   121.5k   117.1k    34.2k    52.2k   215.4k
+db_audit_gm      40   136.8k   143.4k    36.2k    58.1k   196.1k
+infinite_flow    44   117.9k   114.8k    35.1k    58.8k   185.3k
+pooled          155   124.4k   122.9k    35.7k    52.2k   215.4k
+per plan: arch_gm v0.1 105.2k (n=31); arch_gm v0.2 132.0k (n=18); arch_gm v0.3 135.8k (n=22); db_audit_gm v1.1 138.2k (n=11); db_audit_gm v1.2 139.5k (n=18); db_audit_gm v1.3 130.9k (n=11); infinite_flow v3.3 142.7k (n=16); infinite_flow v3.4 105.8k (n=7); infinite_flow v4.0 122.6k (n=7); infinite_flow v4.1 93.3k (n=14)
+first edit ~= a*intake estimate:
+  arch_gm        a=0.96 R2=-2.51 (n=71; R2<0 = worse than the mean)
+  db_audit_gm    a=0.47 R2=-4.45 (n=40; R2<0 = worse than the mean)
+  infinite_flow  a=0.26 R2=-5.55 (n=44; R2<0 = worse than the mean)
+  pooled         a=0.40 R2=-5.70 (n=155; R2<0 = worse than the mean)
+
+## Variable part (peak - first edit), chunks without compaction
+left out of the variable fits as mass changes (> 150 files or > 15000 lines added): db_audit_gm v1.1 3 (193 files, +1211 lines); db_audit_gm v1.3 2 (228 files, +889 lines); db_audit_gm v1.3 4 (163 files, +859 lines); infinite_flow v4.1 12 (606 files, +40308 lines)
+diff-based fit: var ~= v0 + v1*lines_added/1000 + v2*new_files + v3*files_touched + v4*tests_added
+project           n       v0 lines/1k      new  touched   tests+     R2  pooled R2
+arch_gm          70    21974     3142    -1947     2636     5443   0.66       0.47
+db_audit_gm      35    68657    38095    -1370      747     -625   0.40      -0.03
+infinite_flow    41    22798     4577     2099      -69     5585   0.48      -0.07
+pooled          146    39634     7275       35     1218       57   0.36       0.36
+pooled R2 = the pooled coefficients applied to that project's chunks.
+plan-time fit (what `plan` uses: the project's own when n >= 30, else pooled): var ~= w0 + w_new*new_listed + w_edited*edited_listed
+  arch_gm        n= 70 mean var   74.3k  w0=18220 w_new=5762 w_edited=5229 R2=0.41  pooled R2 0.22
+  db_audit_gm    n= 35 mean var  135.8k  w0=112779 w_new=2126 w_edited=1147 R2=0.19  pooled R2 -0.25
+  infinite_flow  n= 41 mean var   52.6k  w0=10004 w_new=16572 w_edited=3905 R2=0.49  pooled R2 0.14
+  pooled         n=146 mean var   83.0k  w0=51810 w_new=4754 w_edited=2019 R2=0.25  pooled R2 0.25
+
+## Peak = fixed + variable (plan-time projection vs actual)
+  arch_gm        n= 71 R2=0.12  mean |error| 49.9k
+  db_audit_gm    n= 37 R2=-0.18  mean |error| 63.7k
+  infinite_flow  n= 43 R2=0.16  mean |error| 53.9k
+  pooled         n=151 R2=0.22  mean |error| 54.4k
+  (fixed = the project's mean; compacted chunks included, their peak is capped near 370k)
+
+## Scope accuracy: files in the diff vs files listed
+project        plan      n   listed  touched    ratio listed hit
+arch_gm        v0.1     31      9.2     14.7     1.22        91%
+arch_gm        v0.2     18     10.3     16.8     1.47        96%
+arch_gm        v0.3     22     14.4     31.0     2.37        82%
+db_audit_gm    v1.1     11     22.3     48.0     1.97        68%
+db_audit_gm    v1.2     15     35.9     46.7     1.25        58%
+db_audit_gm    v1.3     11      6.7     62.5    11.00        91%
+infinite_flow  v3.3     16     10.8     25.2     1.58        92%
+infinite_flow  v3.4      7     11.6     25.6     1.80        95%
+infinite_flow  v4.0      7      5.9     19.6     4.33        76%
+infinite_flow  v4.1     14     16.0     65.0     2.33        88%
+ratio = median of touched/listed per chunk; listed hit = share of listed files the diff touched.
+widest misses: db_audit_gm v1.3 2: 228 touched / 5 listed; db_audit_gm v1.3 10: 41 touched / 1 listed; db_audit_gm v1.3 9: 28 touched / 1 listed; arch_gm v0.3 23: 35 touched / 2 listed; db_audit_gm v1.3 7: 29 touched / 2 listed
+
+## Carry-over between chunks in one context
+  same owner, two halves in one context (n=55): after half a's commit, 100%-104% (median 101%) of its variable part is still in context; no owner compacted between halves.
+  half b then added a median 10.2k (half a's variable: median 63.1k).
+  resumed owners (n=20): fixed cost paid again, median 70% of the first owner's
+  carry used for lanes: 1.01 (measured, median of 55 same-owner halves)
+
+## Worst outliers, peak vs fixed(project) + plan-time variable
+  db_audit_gm v1.2 3: -145k (fixed 157.4k, var 252.3k, +2134 lines, 142 touched / 110 listed, 2 agents)
+  arch_gm v0.2 11: +140k (fixed 215.4k, var 155.1k, +3809 lines, 32 touched / 12 listed, 1 agents, compacted)
+  infinite_flow v3.3 4: +135k (fixed 185.3k, var 155.8k, +1895 lines, 26 touched / 11 listed, 1 agents)
+  db_audit_gm v1.3 5: +127k (fixed 152.1k, var 189.8k, +1244 lines, 143 touched / 13 listed, 1 agents)
+  db_audit_gm v1.3 11: -127k (fixed 58.1k, var 11.6k, +76 lines, 4 touched / 4 listed, 1 agents)
+  db_audit_gm v1.3 9: +126k (fixed 160.3k, var 159.2k, +2181 lines, 28 touched / 1 listed, 1 agents)
+
+## Per chunk
+project       plan   chunk ag  intake   fixed     var    peak +lines  new  tch  lst  cmp
+arch_gm       v0.1   1      1   37.0k   87.6k   23.1k  110.7k    496   11   13   12     
+arch_gm       v0.1   2      1   38.5k   79.3k   71.9k  151.2k   1404   22   23   11     
+arch_gm       v0.1   4      1   33.8k   91.7k   41.7k  133.4k   1584    5    5    4     
+arch_gm       v0.1   5      1   33.7k   77.3k   62.9k  140.2k   1002   12   13   13     
+arch_gm       v0.1   6      1   51.6k  127.5k  143.6k  271.1k   8231   62   69   26     
+arch_gm       v0.1   7      1   34.6k   81.0k   35.8k  116.8k    994    5    6    5     
+arch_gm       v0.1   8      1   36.6k   87.8k   39.2k  127.0k    971    6    7    6     
+arch_gm       v0.1   9      1   34.9k   85.4k   24.7k  110.1k    915    6    7    5     
+arch_gm       v0.1   10     1   87.7k  145.9k   74.9k  220.8k   1671    9   16   11     
+arch_gm       v0.1   11     1   45.3k  157.0k   75.6k  232.6k   2781    9   10    9     
+arch_gm       v0.1   12     1   68.2k  102.4k   40.1k  142.5k   1441    4    8    7     
+arch_gm       v0.1   13     1  107.5k  120.9k   43.7k  164.5k    665    1   10    9     
+arch_gm       v0.1   14     2   37.8k  104.4k   29.8k  134.2k   1271    5    5    5     
+arch_gm       v0.1   15     2   82.9k   96.4k  159.3k  208.8k   4140   31   39   15     
+arch_gm       v0.1   16     1   33.2k   76.4k   20.3k   96.6k    416    3    5    4     
+arch_gm       v0.1   17     1  139.7k  124.5k   49.4k  173.9k    278    0    1    8     
+arch_gm       v0.1   18     1  102.9k  101.4k   39.3k  140.8k   2911   25   29    6     
+arch_gm       v0.1   19     1   99.6k  122.9k   60.1k  183.0k   1674    7   10    6     
+arch_gm       v0.1   20     1  157.4k  159.4k   73.1k  232.5k   3241   14   22   13     
+arch_gm       v0.1   21     1   42.7k  137.5k   74.5k  212.0k   3033   10   10   10     
+arch_gm       v0.1   22     2  147.0k  143.0k  132.8k  181.7k   2144   17   25   26     
+arch_gm       v0.1   23     1  131.4k  112.6k   57.5k  170.1k    623    5   19    9     
+arch_gm       v0.1   24     1  154.9k  105.9k  147.5k  253.4k   5752   13   35   17     
+arch_gm       v0.1   25     1  123.2k   95.1k  106.8k  201.9k   1915    6   18    7     
+arch_gm       v0.1   26     1   40.1k  107.5k   68.2k  175.7k   1789    6    7    7     
+arch_gm       v0.1   27     1   39.6k  100.7k   36.5k  137.1k   1199    5   11    9     
+arch_gm       v0.1   28     1   33.6k  102.8k   30.5k  133.3k    617    5    5    5     
+arch_gm       v0.1   29     1  101.7k   76.3k   60.7k  137.0k    462    5    9    6     
+arch_gm       v0.1   30     1   34.3k   52.2k   19.2k   71.4k    314    3    3    3     
+arch_gm       v0.1   31     1   37.1k  122.2k    2.0k  124.1k   4438   12   12    6     
+arch_gm       v0.1   32     1   41.6k   76.7k   23.0k   99.7k    254    3    5    5     
+arch_gm       v0.2   1      2   36.8k   86.3k   71.1k  139.2k   5363   30   38   22     
+arch_gm       v0.2   2      1  128.7k   82.1k   28.8k  111.0k    399    2    6    5     
+arch_gm       v0.2   3      1  195.6k  186.8k   71.5k  258.4k   2409    1   33   19     
+arch_gm       v0.2   4      1  207.0k  113.2k   94.8k  208.0k   1020    4   19   16     
+arch_gm       v0.2   5      1  159.7k  107.9k   39.9k  147.8k    587    3   14   11     
+arch_gm       v0.2   6      1   41.9k  117.1k  101.3k  218.5k   6296   17   21   11     
+arch_gm       v0.2   7      1   40.9k  113.5k   53.6k  167.1k   2137   16   18   11     
+arch_gm       v0.2   8      1   36.3k   87.3k   42.3k  129.5k    764    7   12    9     
+arch_gm       v0.2   9      1   35.6k  127.5k   60.5k  188.0k   2076    9   13    9     
+arch_gm       v0.2   10     1   41.8k  147.0k   79.2k  226.2k   2482   17   25    6     
+arch_gm       v0.2   11     1   47.0k  215.4k  155.1k  370.4k   3809   24   32   12    C
+arch_gm       v0.2   12     1   46.6k  177.1k  115.2k  292.4k   2723    9   15   12     
+arch_gm       v0.2   13     1   43.6k  165.7k   94.2k  259.9k   1991    5   10    5     
+arch_gm       v0.2   14     1   41.0k  143.9k   51.4k  195.3k   1138    3    6    3     
+arch_gm       v0.2   15     1  132.0k  181.1k  116.9k  298.1k   2483    6   16   12     
+arch_gm       v0.2   16     1   99.3k  136.9k   48.7k  185.6k   1026    4    9    6     
+arch_gm       v0.2   17     1   45.9k  107.6k   44.9k  152.5k    302    1   11   12     
+arch_gm       v0.2   18     1  155.5k   79.9k    9.6k   89.5k    145    0    5    4     
+arch_gm       v0.3   1      1  112.2k   86.7k   18.5k  105.3k    375    3    7    4     
+arch_gm       v0.3   2      1   64.3k   94.2k   39.0k  133.2k    738    0    5    5     
+arch_gm       v0.3   3      2   72.9k  148.9k  100.2k  231.5k   1637    7   33   15     
+arch_gm       v0.3   4      1  129.5k  165.4k  138.4k  303.9k   3071   15   58   15     
+arch_gm       v0.3   5      1  125.5k  123.4k  144.6k  267.9k   2185    9   45   12     
+arch_gm       v0.3   6      1  114.2k  148.4k   93.9k  242.3k   1961   12   41   12     
+arch_gm       v0.3   7      1  113.3k  183.7k  102.6k  286.3k   3912   12   38   14     
+arch_gm       v0.3   8      1   99.1k  130.7k   66.7k  197.4k   1323    7   21    7     
+arch_gm       v0.3   9      1  131.8k  155.9k   67.7k  223.6k   1910    5   33   13     
+arch_gm       v0.3   10     1  112.8k  162.1k   97.5k  259.6k   2082    9   34   11     
+arch_gm       v0.3   11     1   95.6k  136.3k  100.5k  236.8k   2046   12   41   12     
+arch_gm       v0.3   12     3  189.4k  182.6k  356.3k  284.0k   7608   23   81   27     
+arch_gm       v0.3   14     1  243.7k  151.2k  106.1k  257.3k   2412   14   35    8     
+arch_gm       v0.3   15     1  271.1k  167.1k  131.7k  298.8k   4301    2   50   28     
+arch_gm       v0.3   16     1  136.0k  158.1k   56.8k  214.9k   1314    1   14   11     
+arch_gm       v0.3   17     1  149.0k  140.6k   76.5k  217.0k   1637    4   12   12     
+arch_gm       v0.3   18     1  140.6k  126.0k   57.3k  183.3k    699    1   10    9     
+arch_gm       v0.3   19     1  113.2k  141.9k   97.6k  239.5k   1432    2   10    7     
+arch_gm       v0.3   20     1  138.1k  112.8k  148.8k  261.6k   1501    1   26   17     
+arch_gm       v0.3   21     1  246.3k  102.5k   72.0k  174.5k   4817   38   44   64     
+arch_gm       v0.3   22     1  217.4k  102.2k   90.6k  192.9k    634    1   10   11     
+arch_gm       v0.3   23     1   36.4k   66.2k   45.8k  112.0k  12954   33   35    2     
+db_audit_gm   v1.1   1      1  144.3k  175.5k   89.4k  264.8k   2126   33   39    5     
+db_audit_gm   v1.1   2      1   31.1k   79.4k   35.8k  115.2k    857    2    2    2     
+db_audit_gm   v1.1   3      1  205.2k  159.0k  175.4k  334.4k   1211    0  193   98     
+db_audit_gm   v1.1   4      1  296.8k  186.6k   99.5k  286.1k    857    0   26   12     
+db_audit_gm   v1.1   5      3  242.6k  181.2k  202.4k  307.7k   4060    5   16   11     
+db_audit_gm   v1.1   6      2  153.2k  174.5k  188.9k  265.3k   2095   10  141   61     
+db_audit_gm   v1.1   9      3  233.4k  145.8k  247.2k  237.9k   2236   26   33   12    C
+db_audit_gm   v1.1   10     1   99.9k   79.4k  141.3k  220.7k    579    0   11    9     
+db_audit_gm   v1.1   11     1   34.5k  149.4k  103.7k  253.1k   2205   21   28    2     
+db_audit_gm   v1.1   12     2  358.3k  100.1k  197.7k  204.2k    917    1   22   16     
+db_audit_gm   v1.1   13     1  465.0k   89.3k  122.5k  211.8k    630    0   17   17     
+db_audit_gm   v1.2   1      1  244.2k  136.2k  199.2k  335.4k   6572   96  107   12     
+db_audit_gm   v1.2   2      1  388.6k   93.8k   83.0k  176.8k    660    3   20   16     
+db_audit_gm   v1.2   3      2  304.1k  157.4k  252.3k  274.2k   2134    3  142  110     
+db_audit_gm   v1.2   4      1  219.4k  178.1k  190.7k  368.8k    933    0  125  112    C
+db_audit_gm   v1.2   5      2  331.2k  143.1k  254.9k  342.9k   1597    1   21   14     
+db_audit_gm   v1.2   6      1  159.1k  196.1k  170.5k  366.7k   1923   12   79   69     
+db_audit_gm   v1.2   7      1  121.2k  121.1k   43.7k  164.8k   1179    5   10    6     
+db_audit_gm   v1.2   8      2  326.3k  136.9k  340.5k  313.8k   1340   15   50   24     
+db_audit_gm   v1.2   9      1  325.2k  109.8k  112.7k  222.6k    349    0   10   10     
+db_audit_gm   v1.2   10     1  314.4k  184.9k  163.3k  348.2k   1019    2   20   17     
+db_audit_gm   v1.2   11     1  402.6k  148.0k  131.3k  279.3k   1752   11   16   10     
+db_audit_gm   v1.2   12     1  396.9k  113.2k   56.8k  170.0k   1449    3   11   11     
+db_audit_gm   v1.2   13     1  373.4k  113.4k  195.7k  309.1k   1283    1   62  106     
+db_audit_gm   v1.2   14     1   30.3k  138.1k   89.5k  227.6k   1537   23   26    0     
+db_audit_gm   v1.2   15     1   30.9k  189.1k  111.4k  300.5k   2329   38   39    0     
+db_audit_gm   v1.2   16     1   31.2k  143.6k  114.4k  258.1k   2516   41   41    0     
+db_audit_gm   v1.2   17     1  117.0k   75.9k   66.1k  142.0k    241    5   16   13     
+db_audit_gm   v1.2   18     1   60.7k  132.8k   83.3k  216.1k    446    1   12    9     
+db_audit_gm   v1.3   1      1  159.9k  130.9k   63.5k  194.4k    844    0    7    5     
+db_audit_gm   v1.3   2      1  101.0k  167.5k   81.2k  248.8k    889    0  228    5     
+db_audit_gm   v1.3   3      1  249.3k  144.7k  105.6k  250.3k   1481    0    7    7     
+db_audit_gm   v1.3   4      1  220.7k   73.7k  180.9k  254.6k    859    0  163   14     
+db_audit_gm   v1.3   5      1  273.8k  152.1k  189.8k  341.9k   1244    0  143   13     
+db_audit_gm   v1.3   6      1  298.3k  131.1k  113.3k  244.4k   1655   11   15    7     
+db_audit_gm   v1.3   7      1   36.5k  156.6k   60.4k  217.0k   1182   26   29    2     
+db_audit_gm   v1.3   8      1  175.5k   94.0k  150.1k  244.1k    710    0   22   15     
+db_audit_gm   v1.3   9      1   31.0k  160.3k  159.2k  319.5k   2181   28   28    1     
+db_audit_gm   v1.3   10     3   31.5k  170.8k  251.0k  269.6k   3567   41   41    1     
+db_audit_gm   v1.3   11     1   92.7k   58.1k   11.6k   69.7k     76    0    4    4     
+infinite_flow v3.3   4      1  178.6k  185.3k  155.8k  341.1k   1895    9   26   11     
+infinite_flow v3.3   5      1  224.5k  153.9k   99.2k  253.2k    848    3   14   14     
+infinite_flow v3.3   6      1   89.3k  141.1k   37.8k  178.9k    282    0    9    8     
+infinite_flow v3.3   7      1   87.4k  103.9k   53.0k  156.9k    336    1    5    4     
+infinite_flow v3.3   8      2  107.0k  129.2k    1.2k  130.4k    879    2   16    9     
+infinite_flow v3.3   9      1   96.9k  123.6k    1.6k  125.2k    299    0    5    4     
+infinite_flow v3.3   10     1  103.9k  114.1k   24.0k  138.1k    351    0   11    8     
+infinite_flow v3.3   11     1  102.2k  137.6k    3.9k  141.5k    380    0   29    8     
+infinite_flow v3.3   12     1  267.6k  178.0k  108.1k  286.1k   1591    7   15   13     
+infinite_flow v3.3   13     1   91.7k   96.3k   18.6k  115.0k    478    1    7    6     
+infinite_flow v3.3   14     1  130.0k  134.3k  131.8k  266.0k   7150   11   26    9     
+infinite_flow v3.3   15     1  251.7k  153.5k  133.4k  286.9k   1097    2   37   14     
+infinite_flow v3.3   16     2  932.1k  146.6k  274.7k  271.5k   1593    8   85   24    C
+infinite_flow v3.3   17     1  355.1k  172.6k   66.5k  239.1k   4312    8   58   15     
+infinite_flow v3.3   18     1  222.9k  180.9k   83.5k  264.4k   1398    4   21   16     
+infinite_flow v3.3   19     1  142.3k  132.8k   99.2k  232.0k    895    3   40   10     
+infinite_flow v3.4   1      1   89.5k  114.3k  108.2k  222.5k   1700   17   27   15     
+infinite_flow v3.4   2      2  655.0k  168.1k  217.3k  314.0k   4633   27   37   18     
+infinite_flow v3.4   3      1   76.9k   80.9k   35.2k  116.1k    691    4    6    7     
+infinite_flow v3.4   4      1   47.8k   71.2k    8.6k   79.8k     89    0    5    4     
+infinite_flow v3.4   5      1   89.6k   97.7k   38.8k  136.4k    501   10   16    6     
+infinite_flow v3.4   6      1  985.2k  101.4k  109.1k  210.5k    933   12   83   26     
+infinite_flow v3.4   7      1  863.8k  107.1k   62.1k  169.2k    640    2    5    5     
+infinite_flow v4.0   2      1   48.6k  145.3k   70.0k  215.2k   1554   16   19   10    C
+infinite_flow v4.0   3      1   43.7k  100.6k   48.7k  149.3k   1821    4   10    3     
+infinite_flow v4.0   4      1   42.8k  156.9k    4.6k  161.5k   1559    4   13    3     
+infinite_flow v4.0   5      1   84.0k  122.7k   57.5k  180.2k    533    1   23    4     
+infinite_flow v4.0   8      1  177.4k  165.1k    7.0k  172.1k   1859    8   44   10     
+infinite_flow v4.0   10     1  117.8k   90.5k   12.9k  103.3k    334    2   24    4     
+infinite_flow v4.0   11a    1   99.5k   77.4k   21.0k   98.4k    107    0    4    7     
+infinite_flow v4.1   1      1   32.9k   62.9k   16.0k   78.9k    671    0    3    3     
+infinite_flow v4.1   2      2  639.0k   86.1k    8.5k   96.3k    955    4   93   10     
+infinite_flow v4.1   3      1  137.4k   96.6k   54.6k  151.2k    413    1   11    5     
+infinite_flow v4.1   4      1   62.9k   79.4k   56.6k  135.9k    312    1   29   11     
+infinite_flow v4.1   5      1  174.5k  116.8k   17.8k  134.6k    512    1    8    6     
+infinite_flow v4.1   6      1  153.4k   85.9k   67.4k  153.3k    835    2   38    5     
+infinite_flow v4.1   7      1  148.7k   81.0k   27.8k  108.8k    340    4    7    3     
+infinite_flow v4.1   8      2  154.0k   74.2k   34.1k  108.3k   1832   13   31    5     
+infinite_flow v4.1   9      1  115.2k  116.3k    5.4k  121.6k    778    4   19    6     
+infinite_flow v4.1   10     1  291.8k  166.0k   27.4k  193.3k   1193    5   30   20     
+infinite_flow v4.1   11     1  363.1k   62.8k   68.9k  131.7k    390    3   12    7     
+infinite_flow v4.1   12     1  553.0k  104.5k   10.0k  114.5k  40308  224  606  131     
+infinite_flow v4.1   13     1  100.9k  115.3k    2.0k  117.3k    528    2   21    9     
+infinite_flow v4.1   14     1   59.9k   58.8k   21.0k   79.8k    221    1    2    3     
+
+## For propose: own work by item size, turns and cache reads
+  size S (< 300 changed lines): n=  7  own work median 21.0k, p25 9.6k, p75 49.4k
+  size M (300-900 changed lines): n= 42  own work median 41.1k, p25 21.0k, p75 62.1k
+  size L (> 900 changed lines): n= 97  own work median 94.2k, p25 56.8k, p75 131.8k
+  owner turns: 26 before the first edit (median), then 5.0 + 0.64 per 1k own work (R2=0.87, n=129 single-owner chunks)
+  context before the first edit averages 71% of the first-edit context
+  cache reads ~= pre_turns*share*start + turns(own)*(start + own/2): R2=0.91 with measured start and own work, 0.75 with the mean start, 0.21 with own work from the size class
+
+coefficients written to data/coeffs-v2.json

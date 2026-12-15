@@ -1,0 +1,101 @@
+chunk-cost actual  specs/versions/v0.3/build-plan.md (v0.3)  transcripts data/transcripts
+
+chunk agent     kind    turns  1stEdit     peak   cacheRd  output cmp  ex   wall
+--------------------------------------------------------------------------------
+1     aeac8d055            27    86.7k   105.3k   2272.5k   21.7k   0   0     4m
+      diff 5ca7985 (status line): +3 files, ~4 modified, -0 deleted, +375/-5 lines
+      touched, not listed (3): internal/sim/export_test.go, internal/sim/sections_snapshot_test.go, internal/sim/sections_test.go
+2     a42fc43e5            40    94.2k   133.2k   4033.5k   53.5k   0   0     8m
+      diff 1a1632a (status line): +0 files, ~5 modified, -0 deleted, +738/-178 lines
+      listed, not touched: internal/flow/integrals.go, internal/flow/erlang.go
+      touched, not listed (2): internal/flow/exact_test.go, internal/sim/state.go
+3     a68843190           109   148.9k   231.5k  16898.5k   90.9k   0   0    15m
+3     a78870db0 3bR        26    61.1k    78.8k   1670.7k   14.0k   0   0     3m
+3     TOTAL               135   148.9k   231.5k  18569.2k  104.9k   0        18m
+      diff 7126224,ad19d8d (status line): +7 files, ~27 modified, -0 deleted, +1637/-89 lines
+      listed, not touched: internal/content/monthly_calendar.go, internal/scenario/semantics.go
+      touched, not listed (20): .claude/skills/scenario-catalog/catalog.md, internal/content/content_test.go, internal/content/self_serve.go, internal/ledger/batch_test.go, internal/ledger/groups_test.go, internal/registry/engine.go, internal/scenario/canonical.go, internal/scenario/decode.go ...
+4     a651a3459           131   165.4k   303.9k  26573.6k  110.6k   0   0    20m
+      diff 990da89 (status line): +15 files, ~43 modified, -0 deleted, +3071/-407 lines
+      touched, not listed (43): .claude/skills/scenario-catalog/catalog.md, docs/lexicon.md, internal/cli/cli_test.go, internal/content/content_test.go, internal/content/no_signals.go, internal/registry/engine_test.go, internal/registry/params.go, internal/registry/registry_test.go ...
+5     a5289ff17           157   123.4k   267.9k  28455.6k  103.0k   0   0    24m
+      diff 09ebf95 (status line): +9 files, ~36 modified, -0 deleted, +2185/-113 lines
+      touched, not listed (33): .claude/skills/scenario-catalog/catalog.md, internal/content/background_test.go, internal/content/content_test.go, internal/registry/registry_test.go, internal/rng/rng.go, internal/rng/rng_test.go, internal/scenario/canonical.go, internal/scenario/decode.go ...
+6     ae4bc507e           116   148.4k   242.3k  19292.6k   82.5k   0   0    18m
+      diff 947afee (status line): +12 files, ~29 modified, -0 deleted, +1961/-38 lines
+      touched, not listed (29): .claude/skills/scenario-catalog/catalog.md, internal/content/content_test.go, internal/content/self_serve.go, internal/customers/bass_test.go, internal/customers/calibration_test.go, internal/customers/customers_test.go, internal/customers/peak_end_test.go, internal/customers/segment.go ...
+7     a64e299b6           116   183.7k   286.3k  22907.5k   91.8k   0   0    16m
+      diff ad89a73 (status line): +12 files, ~26 modified, -0 deleted, +3912/-38 lines
+      listed, not touched: internal/scenario/types.go
+      touched, not listed (25): .claude/skills/player-cli/reference.md, .claude/skills/scenario-catalog/catalog.md, internal/content/content_test.go, internal/content/contract_test.go, internal/customers/contract_test.go, internal/registry/engine.go, internal/registry/registry_test.go, internal/scenario/contract_test.go ...
+8     a3cedae6d            77   130.7k   197.4k  10852.2k   71.4k   0   0    13m
+      diff c4c2648 (status line): +7 files, ~14 modified, -0 deleted, +1323/-29 lines
+      listed, not touched: internal/sim/queue.go
+      touched, not listed (15): .claude/skills/scenario-catalog/catalog.md, internal/content/content_test.go, internal/content/contract.go, internal/content/register.go, internal/ledger/invoices_test.go, internal/ledger/journal.go, internal/ledger/upcoming_test.go, internal/scenario/types.go ...
+9     a410abcec            96   155.9k   223.6k  15346.4k   64.4k   0   0    12m
+      diff 463da23 (status line): +5 files, ~28 modified, -0 deleted, +1910/-26 lines
+      listed, not touched: internal/content/no_signals.go, internal/sim/conditions.go, internal/session/conditions.go, internal/sim/tick.go, internal/customers/reputation.go
+      touched, not listed (25): .claude/skills/player-cli/reference.md, .claude/skills/scenario-catalog/catalog.md, internal/content/content_test.go, internal/content/self_serve.go, internal/registry/engine.go, internal/scenario/fixtures_test.go, internal/scenario/load_test.go, internal/scenario/semantics.go ...
+10    ad2a4f253           106   162.1k   259.6k  18707.9k   81.2k   0   0    14m
+      diff 1906ef8 (status line): +9 files, ~25 modified, -0 deleted, +2082/-76 lines
+      touched, not listed (23): .claude/skills/player-cli/reference.md, .claude/skills/scenario-catalog/catalog.md, internal/cli/cli_test.go, internal/content/content_test.go, internal/registry/engine.go, internal/scenario/fixtures_test.go, internal/scenario/push_test.go, internal/scenario/standins_test.go ...
+11    ac74a6b75           127   136.3k   236.8k  19945.2k   90.7k   0   0    17m
+      diff deb2d0d (status line): +12 files, ~29 modified, -0 deleted, +2046/-204 lines
+      listed, not touched: internal/ledger/billing.go
+      touched, not listed (30): .claude/skills/scenario-catalog/catalog.md, internal/content/content_test.go, internal/content/register.go, internal/registry/catalog.go, internal/registry/engine_test.go, internal/registry/params.go, internal/registry/registry.go, internal/scenario/canonical.go ...
+12    a83e2b8ba           109   182.6k   284.0k  22240.4k   75.0k   0   0    13m
+12    aa67c1210 12bR      110   139.2k   283.7k  20374.7k   96.8k   0   1    16m
+12    aff3bdadc 12bR      121   124.1k   234.5k  20045.9k   73.4k   0   0    14m
+12    TOTAL               340   182.6k   284.0k  62661.0k  245.2k   0        43m
+      diff eda0107 (status line): +23 files, ~58 modified, -0 deleted, +7608/-368 lines
+      listed, not touched: internal/sim/alerts.go, internal/sim/segments.go
+      touched, not listed (56): .claude/skills/player-cli/reference.md, .claude/skills/scenario-catalog/catalog.md, internal/avail/avail_test.go, internal/cli/author_test.go, internal/cli/catalog.go, internal/cli/cli_test.go, internal/content/content_test.go, internal/content/contract.go ...
+14    a1c1b0edf           120   151.2k   257.3k  21484.5k   92.1k   0   0    19m
+      diff bd5f31f (status line): +14 files, ~21 modified, -0 deleted, +2412/-119 lines
+      listed, not touched: internal/scenario/semantics.go
+      touched, not listed (15): docs/lexicon.md, internal/scenario/effects.go, internal/scenario/fixtures_test.go, internal/scenario/standins_test.go, internal/scenario/testdata/standins.schema.json, internal/sim/accounts.go, internal/sim/encode.go, internal/sim/offers_test.go ...
+15    a79e42f35           157   167.1k   298.8k  31724.7k   97.2k   0   0    19m
+      diff e84abc9 (status line): +2 files, ~48 modified, -0 deleted, +4301/-945 lines
+      listed, not touched: internal/httpapi/documents.go, internal/cli/game.go, internal/cli/author_result.go
+      touched, not listed (25): internal/cli/game_test.go, internal/cli/replay.go, internal/httpapi/listings_test.go, internal/httpapi/schema_test.go, internal/sim/accounts.go, internal/sim/alerts_test.go, internal/sim/effects.go, internal/sim/result.go ...
+16    a3a2de9ba            81   158.1k   214.9k  12600.2k   56.3k   0   0     9m
+      diff e782477 (status line): +1 files, ~13 modified, -0 deleted, +1314/-51 lines
+      touched, not listed (3): web/src/actions.ts, web/src/components/NoticesStrip.vue, web/tests/format.test.ts
+17    a45f1abdf            87   140.6k   217.0k  12869.0k   71.5k   0   0    13m
+      diff 07aab2c (status line): +4 files, ~8 modified, -0 deleted, +1637/-31 lines
+      listed, not touched: web/src/components/SpeedControl.vue
+      touched, not listed (1): web/src/messages.ts
+18    a8afb1944            72   126.0k   183.3k   9455.5k   47.1k   0   0     9m
+      diff 80f008c (status line): +1 files, ~9 modified, -0 deleted, +699/-66 lines
+      listed, not touched: web/src/components/map/Box.vue, web/src/components/map/MapKey.vue
+      touched, not listed (3): web/src/components/Clock.vue, web/src/components/map/Line.vue, web/src/messages.ts
+19    af9d8767e           130   141.9k   239.5k  21201.2k   77.9k   0   0    15m
+      diff 1bcb7db (status line): +2 files, ~8 modified, -0 deleted, +1432/-42 lines
+      listed, not touched: web/src/components/HistoryChart.vue
+      touched, not listed (4): web/src/format.ts, web/src/messages.ts, web/tests/e2e/panels.spec.ts, web/tests/format.test.ts
+20    a07218f3b           133   112.8k   261.6k  22874.8k   81.5k   0   0    23m
+      diff 8640ac5 (status line): +1 files, ~25 modified, -0 deleted, +1501/-154 lines
+      listed, not touched: web/src/stores/home.ts
+      touched, not listed (10): web/src/components/BriefingDrawer.vue, web/src/components/NoticesStrip.vue, web/src/format.ts, web/src/glossary.json, web/src/messages.ts, web/src/notices.ts, web/src/views/HomeView.vue, web/tests/briefing-text.test.ts ...
+21    ab9119ece            72   102.5k   174.5k   8610.0k   46.0k   0   0    12m
+      diff f0906e5 (status line): +38 files, ~6 modified, -0 deleted, +4817/-16 lines
+      listed, not touched: internal/cli/bench.go, internal/save/golden_test.go, testdata/golden/alert-lifecycle/actions.json, testdata/golden/alert-lifecycle/game.save.json, testdata/golden/alert-lifecycle/result.json, testdata/golden/alert-lifecycle/scenario.yaml, testdata/golden/alert-lifecycle/stream.ndjson, testdata/golden/arbitrary-ticks/game.save.json, testdata/golden/arbitrary-ticks/result.json, testdata/golden/arbitrary-ticks/stream.ndjson, testdata/golden/bankruptcy/actions.json, testdata/golden/bankruptcy/game.save.json, testdata/golden/bankruptcy/result.json, testdata/golden/bankruptcy/scenario.yaml, testdata/golden/bankruptcy/stream.ndjson, testdata/golden/out-of-memory/actions.json, testdata/golden/out-of-memory/game.save.json, testdata/golden/out-of-memory/result.json, testdata/golden/out-of-memory/scenario.yaml, testdata/golden/out-of-memory/stream.ndjson, testdata/golden/resize/actions.json, testdata/golden/resize/game.save.json, testdata/golden/resize/result.json, testdata/golden/resize/scenario.yaml, testdata/golden/resize/stream.ndjson, testdata/golden/saturation/actions.json, testdata/golden/saturation/game.save.json, testdata/golden/saturation/result.json, testdata/golden/saturation/scenario.yaml, testdata/golden/saturation/stream.ndjson
+      touched, not listed (10): internal/validate/report_test.go, testdata/scenarios/valid/v03-reference/validation.json, web/tests/game-store.test.ts, web/tests/golden/anniversary-invoices.ndjson, web/tests/golden/background-event.ndjson, web/tests/golden/marketing-push.ndjson, web/tests/golden/offers.ndjson, web/tests/golden/renewals.ndjson ...
+22    af036bd12            74   102.2k   192.9k   9475.8k   48.1k   0   0     9m
+      diff c33e4a3 (status line): +1 files, ~9 modified, -0 deleted, +634/-40 lines
+      listed, not touched: .claude/skills/scenario-catalog/catalog.md
+23    a7a4218ba            44    66.2k   112.0k   3444.7k   20.9k   0   0   119m
+      diff 6c334e8 (status line): +33 files, ~2 modified, -0 deleted, +12954/-0 lines
+      listed, not touched: playtest/, testdata/wholegame/<id>-solution/
+      touched, not listed (35): docs/lexicon.md, issues/ISS-002_20261210_validator_ablation_misses_renewal_tick.md, issues/ISS-003_20261210_validator_healthy_apdex_none_multi_segment.md, issues/README.md, scenarios/big-deal/brief.md, scenarios/big-deal/playtest/games/1.save.json, scenarios/big-deal/playtest/report.md, scenarios/big-deal/playtest/solution.save.json ...
+
+kind: a/b = split half, R = resumed from WIP; cmp = compactions (max of compact_boundary records and >50% context drops); ex = coding-executors it spawned (their tokens are not counted here).
+first edit = context of the first turn issuing Edit/Write/NotebookEdit or a Bash fedit/cat>/tee into a non-/tmp, non-scratchpad path. Chunk TOTAL: first edit from the earliest agent that edited, peak = max.
+
+coding-leader transcripts not mapped to a chunk (not chunk mode):
+  a0a6b097d: v0.2 release gate — build three settled changes. Branch: create worktree `/home/bastien/wo
+  a139b3553: v0.3 wave 6 — fixes from chunk 23's findings, before the wave gate. Work on branch `v0.3-w
+  a3f761240: v0.3 release gate (branch `v0.3-rg`, worktree `/home/bastien/work/arch_gm-wt/v0.3-rg`, cut
+  a3f8b0304: v0.2 release gate — fixes from ux-critic's critique (MS v0.2 §14 item 8). Branch: create w
+  a9fe9128b: v0.2 wave 4 — follow-up fix on the game screen (wave branch `v0.2-w4`, wave worktree `/hom
+  ab13fa929: v0.2 release gate — the automated items. Branch `v0.2-rg`, worktree `/home/bastien/work/ar

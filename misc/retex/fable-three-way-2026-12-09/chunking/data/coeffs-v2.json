@@ -1,0 +1,723 @@
+{
+ "version": 2,
+ "base": 30000,
+ "fixed": {
+  "pooled": 124427.06451612903,
+  "per_project": {
+   "arch_gm": 121479.47887323944,
+   "db_audit_gm": 136789.5,
+   "infinite_flow": 117944.81818181818
+  }
+ },
+ "var_plan": {
+  "w0": 51810.031656049454,
+  "w_new": 4754.126900358649,
+  "w_edited": 2018.934678092502,
+  "r2": 0.2508026761748471,
+  "n": 146
+ },
+ "var_plan_per_project": {
+  "arch_gm": {
+   "w0": 18220.473841104453,
+   "w_new": 5762.143473546239,
+   "w_edited": 5228.778117233295,
+   "r2": 0.41498821097396066,
+   "n": 70
+  },
+  "db_audit_gm": {
+   "w0": 112779.12759754657,
+   "w_new": 2125.75407462856,
+   "w_edited": 1147.0510965254423,
+   "r2": 0.19337703385416383,
+   "n": 35
+  },
+  "infinite_flow": {
+   "w0": 10004.332255677102,
+   "w_new": 16571.678012903434,
+   "w_edited": 3904.634923280985,
+   "r2": 0.49014814072236246,
+   "n": 41
+  }
+ },
+ "var_diff": {
+  "v0": 39634.02551051707,
+  "lines/1k": 7274.565686224389,
+  "new": 35.23732801838971,
+  "touched": 1218.4997985657317,
+  "tests+": 57.4838166968249,
+  "r2": 0.3558475783373476,
+  "n": 146
+ },
+ "carry": {
+  "used": 1.0118124472658605,
+  "measured": 1.0118124472658605,
+  "source": "measured, median of 55 same-owner halves",
+  "same_owner": [
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "6",
+    "agent": "afc63bf44906b927b",
+    "var_a": 89090,
+    "carry": 1.0082164103715343,
+    "rest": 54486
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "8",
+    "agent": "a9fd31155c8661e05",
+    "var_a": 36627,
+    "carry": 1.0191388866137003,
+    "rest": 2546
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "10",
+    "agent": "a53ca0ad582f5f657",
+    "var_a": 40965,
+    "carry": 1.0184547784694251,
+    "rest": 33957
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "11",
+    "agent": "a985d9b70ce3324e1",
+    "var_a": 34124,
+    "carry": 1.0196342749970695,
+    "rest": 41477
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "15",
+    "agent": "a3a1c1e4ebdada33c",
+    "var_a": 98704,
+    "carry": 1.0067069217053006,
+    "rest": 13657
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "15",
+    "agent": "afb29374ea4c60f34",
+    "var_a": 43582,
+    "carry": 1.0174842825019503,
+    "rest": 3346
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "17",
+    "agent": "a382d01966c827b4b",
+    "var_a": 40642,
+    "carry": 1.0225874710890213,
+    "rest": 8795
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "20",
+    "agent": "ac6186ef4e2f4cdd5",
+    "var_a": 70897,
+    "carry": 1.0112134504986106,
+    "rest": 2206
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "21",
+    "agent": "aa382085eebc67b9a",
+    "var_a": 72104,
+    "carry": 1.0196660379451903,
+    "rest": 2381
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "24",
+    "agent": "a34325d9c70421b06",
+    "var_a": 145433,
+    "carry": 1.0047994609201487,
+    "rest": 2111
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "25",
+    "agent": "ae7e2e46576d787a0",
+    "var_a": 73192,
+    "carry": 1.0080473275767843,
+    "rest": 33644
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "26",
+    "agent": "aae9673a6f4189af6",
+    "var_a": 25292,
+    "carry": 1.0260952079708998,
+    "rest": 42921
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "5",
+    "agent": "a767a0ea79714309f",
+    "var_a": 38136,
+    "carry": 1.0178046989721,
+    "rest": 1767
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "6",
+    "agent": "aa9fbf6607a6b9829",
+    "var_a": 94704,
+    "carry": 1.0078032606859266,
+    "rest": 6622
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "7",
+    "agent": "a2848aba590770c53",
+    "var_a": 22280,
+    "carry": 1.036624775583483,
+    "rest": 31306
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "9",
+    "agent": "a83a03adf9424e50f",
+    "var_a": 58266,
+    "carry": 1.0184155425119281,
+    "rest": 2250
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "15",
+    "agent": "af16c1566c5b09e40",
+    "var_a": 63115,
+    "carry": 1.0123900815970848,
+    "rest": 53798
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "17",
+    "agent": "abdb64ec56f874ac6",
+    "var_a": 36734,
+    "carry": 1.0209615070506888,
+    "rest": 8164
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "3",
+    "agent": "a68843190ae390cae",
+    "var_a": 46836,
+    "carry": 1.0126825518831668,
+    "rest": 35710
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "4",
+    "agent": "a651a34599f552649",
+    "var_a": 66032,
+    "carry": 1.008904773443179,
+    "rest": 72407
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "5",
+    "agent": "a5289ff174d613e78",
+    "var_a": 78130,
+    "carry": 1.0064891846921797,
+    "rest": 66426
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "6",
+    "agent": "ae4bc507e2a31d602",
+    "var_a": 57388,
+    "carry": 1.0115877883878164,
+    "rest": 36552
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "7",
+    "agent": "a64e299b68ad52ea0",
+    "var_a": 58753,
+    "carry": 1.0126631831566049,
+    "rest": 43825
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "9",
+    "agent": "a410abcecb762baf0",
+    "var_a": 50714,
+    "carry": 1.0096423078439878,
+    "rest": 17001
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "11",
+    "agent": "ac74a6b754de57fe7",
+    "var_a": 53172,
+    "carry": 1.0101181072745054,
+    "rest": 47331
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "12",
+    "agent": "aff3bdadcff0d78a8",
+    "var_a": 106647,
+    "carry": 1.018462779074892,
+    "rest": 3749
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "15",
+    "agent": "a79e42f359c17b543",
+    "var_a": 68351,
+    "carry": 1.0084856110371465,
+    "rest": 63326
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "20",
+    "agent": "a07218f3baf5c6d2f",
+    "var_a": 143369,
+    "carry": 1.0039548298446666,
+    "rest": 5446
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "23",
+    "agent": "a7a4218ba76ab0295",
+    "var_a": 40287,
+    "carry": 1.0286196539826744,
+    "rest": 5561
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "3",
+    "agent": "a0bbb3481616ea1a6",
+    "var_a": 165199,
+    "carry": 1.0113378410280933,
+    "rest": 10190
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "4",
+    "agent": "a6666890751fb5f4f",
+    "var_a": 50661,
+    "carry": 1.0184560115276051,
+    "rest": 48882
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "5",
+    "agent": "a70ad01e5f5d3cb61",
+    "var_a": 112514,
+    "carry": 1.0079723412197594,
+    "rest": 2612
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "6",
+    "agent": "a61e03eea924bab03",
+    "var_a": 114900,
+    "carry": 1.0083463881636205,
+    "rest": 10035
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "7",
+    "agent": "a5208e4f105ec33b2",
+    "var_a": 63644,
+    "carry": 1.0218716611149519,
+    "rest": 4123
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "7",
+    "agent": "a9ae6c5cd848e8085",
+    "var_a": 86621,
+    "carry": 1.010274644716639,
+    "rest": 4363
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "10",
+    "agent": "a8c8cc2123216544b",
+    "var_a": 139325,
+    "carry": 1.007493271128656,
+    "rest": 2020
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "11",
+    "agent": "a7057d654497d0647",
+    "var_a": 46413,
+    "carry": 1.01665481653847,
+    "rest": 57317
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "13",
+    "agent": "a07daf1de7692319d",
+    "var_a": 34950,
+    "carry": 1.0186838340486408,
+    "rest": 87547
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "3",
+    "agent": "aa1dbaf5fc7217a73",
+    "var_a": 153779,
+    "carry": 1.0084601928741896,
+    "rest": 2021
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "5",
+    "agent": "a5281c548d47aac48",
+    "var_a": 164132,
+    "carry": 1.002321302366388,
+    "rest": 2785
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "8",
+    "agent": "a996550fc4792f906",
+    "var_a": 167975,
+    "carry": 1.0059651733888972,
+    "rest": 8940
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "11",
+    "agent": "a6017107030e12a86",
+    "var_a": 128891,
+    "carry": 1.0055007719701143,
+    "rest": 2394
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "13",
+    "agent": "a829053bdde6c1042",
+    "var_a": 190993,
+    "carry": 1.0047331577597085,
+    "rest": 4681
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.3",
+    "id": "1",
+    "agent": "a291bab785f4f0f5e",
+    "var_a": 56726,
+    "carry": 1.011229418608751,
+    "rest": 6782
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.3",
+    "id": "3",
+    "agent": "affe723951c1ffecf",
+    "var_a": 80964,
+    "carry": 1.0083617410207006,
+    "rest": 24666
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.3",
+    "id": "6",
+    "agent": "af2dc129070a1d247",
+    "var_a": 106730,
+    "carry": 1.0050594959242949,
+    "rest": 6556
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.3",
+    "id": "12",
+    "agent": "a23dc66b0175cf871",
+    "var_a": 42195,
+    "carry": 1.0172295295651144,
+    "rest": 65883
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.3",
+    "id": "15",
+    "agent": "ae2fa05866d55aa03",
+    "var_a": 130515,
+    "carry": 1.010573497299161,
+    "rest": 2920
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.3",
+    "id": "16",
+    "agent": "acdda6e0b15495d94",
+    "var_a": 49714,
+    "carry": 1.0124311059258961,
+    "rest": 59773
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.3",
+    "id": "16",
+    "agent": "ac9bc386951f42063",
+    "var_a": 27131,
+    "carry": 1.027680513066234,
+    "rest": 138123
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.3",
+    "id": "17",
+    "agent": "a750d52cd9d83e6b2",
+    "var_a": 30317,
+    "carry": 1.027410363822278,
+    "rest": 36175
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.4",
+    "id": "1",
+    "agent": "a24733d8eef45592d",
+    "var_a": 25663,
+    "carry": 1.0189767369364455,
+    "rest": 82510
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.4",
+    "id": "2",
+    "agent": "ac593dff000ba558d",
+    "var_a": 66683,
+    "carry": 1.0209498672825157,
+    "rest": 4599
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.4",
+    "id": "6",
+    "agent": "ade612ec8a078997f",
+    "var_a": 49778,
+    "carry": 1.0118124472658605,
+    "rest": 59366
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v4.1",
+    "id": "4",
+    "agent": "a64774c6282e0e5c1",
+    "var_a": 27271,
+    "carry": 1.0235048219720582,
+    "rest": 29294
+   }
+  ],
+  "resumes": [
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "15",
+    "first_fixed": 96435,
+    "resume_fixed": 114027
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.1",
+    "id": "22",
+    "first_fixed": 142986,
+    "resume_fixed": 85344
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.2",
+    "id": "1",
+    "first_fixed": 86328,
+    "resume_fixed": 47646
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "3",
+    "first_fixed": 148919,
+    "resume_fixed": 61147
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "12",
+    "first_fixed": 182552,
+    "resume_fixed": 139195
+   },
+   {
+    "project": "arch_gm",
+    "release": "v0.3",
+    "id": "12",
+    "first_fixed": 182552,
+    "resume_fixed": 124141
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "5",
+    "first_fixed": 181194,
+    "resume_fixed": 192621
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "5",
+    "first_fixed": 181194,
+    "resume_fixed": 57176
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "6",
+    "first_fixed": 174540,
+    "resume_fixed": 140406
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "7",
+    "first_fixed": 266701,
+    "resume_fixed": 90973
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "9",
+    "first_fixed": 145794,
+    "resume_fixed": 133063
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "9",
+    "first_fixed": 145794,
+    "resume_fixed": 120503
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.1",
+    "id": "12",
+    "first_fixed": 100102,
+    "resume_fixed": 94836
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "3",
+    "first_fixed": 157426,
+    "resume_fixed": 118389
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "5",
+    "first_fixed": 143124,
+    "resume_fixed": 175936
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.2",
+    "id": "8",
+    "first_fixed": 136869,
+    "resume_fixed": 84516
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.3",
+    "id": "10",
+    "first_fixed": 170844,
+    "resume_fixed": 86933
+   },
+   {
+    "project": "db_audit_gm",
+    "release": "v1.3",
+    "id": "10",
+    "first_fixed": 170844,
+    "resume_fixed": 84063
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.3",
+    "id": "16",
+    "first_fixed": 146626,
+    "resume_fixed": 106233
+   },
+   {
+    "project": "infinite_flow",
+    "release": "v3.4",
+    "id": "2",
+    "first_fixed": 168078,
+    "resume_fixed": 68409
+   }
+  ]
+ },
+ "n": 155,
+ "propose": {
+  "pre_turns": 26,
+  "pre_ctx_share": 0.7124673447164154,
+  "post_t0": 4.962939193677351,
+  "post_t1": 0.6403637068817064,
+  "size_own": {
+   "S": 20994,
+   "M": 41078,
+   "L": 94222
+  },
+  "size_n": {
+   "S": 7,
+   "M": 42,
+   "L": 97
+  },
+  "size_bounds": [
+   300,
+   900
+  ],
+  "post_r2": 0.8686972839261594,
+  "reads_r2": {
+   "measured": 0.9103703711086676,
+   "fixed_start": 0.7517104933725447,
+   "size_class": 0.21068061704257868
+  },
+  "n": 129
+ }
+}

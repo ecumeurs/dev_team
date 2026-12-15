@@ -1,0 +1,13 @@
+ecea816 2026-12-09T16:42:03+01:00 v0.2: the UX critique's fixes on the built screens; the whole-game UI step's own output folder
+47b0bf5 2026-12-09T16:42:03+01:00 v0.3 chunk 1: the compatibility guard
+2df9f32 2026-12-09T16:36:51+01:00 ATD: wave 1 preflight and captures
+e9c8d31 2026-12-09T16:25:21+01:00 v0.2 chunk 17: the image's web stage, the whole-game UI step, the docs; the run's report
+1f7d858 2026-12-09T16:15:10+01:00 v0.2 waves 3 and 4 (chunks 11-16): the game screen, the rail's tabs, alerts, the result
+53418f6 2026-12-09T16:05:51+01:00 v0.3 design: round 3 fixes, frozen in ui_ux/versions/v0.3 (D112, D113)
+d1a3774 2026-12-09T16:04:01+01:00 v0.3 design: ux-critic round 2 fixes (D111)
+f7acb5d 2026-12-09T16:01:21+01:00 v0.3 design: ux-critic round 1 fixes (D110, Q29)
+7751a9b 2026-12-09T15:56:30+01:00 v0.3 design: offers, segments and journeys, signals, cash-flow timing (D92-D109, Q23-Q28)
+7cae31b 2026-12-09T15:50:12+01:00 ATD: v0.3 spec ingestion (customers and business, in depth)
+4a81015 2026-12-09T15:39:36+01:00 v0.3: build plan v1, lexicon terms, index and draft pointers
+0a3ff17 2026-12-09T15:33:23+01:00 v0.3: master spec, access model delta, review register, decisions D186-D209, O20-O22
+b0b711d 2026-12-09T15:23:06+01:00 ATD: waves 3 and 4 preflight and captures

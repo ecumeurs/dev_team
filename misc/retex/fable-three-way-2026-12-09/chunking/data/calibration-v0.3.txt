@@ -1,0 +1,47 @@
+chunk-cost calibrate  plans: data/arch_gm/specs/versions/v0.3/build-plan.md  base 30.0k
+estimate taken at each chunk's first merge's first parent; actual = coding-leader transcripts.
+
+plan  chunk ag new  ed    pack  edited    nbrs  intake | 1stE est 1stE act | peak fit peak act | +lines cmp
+-----------------------------------------------------------------------------------------------------------
+v0.3  1      1   0   4    2.8k    9.8k   69.6k  112.2k |    95.3k    86.7k |   190.4k   105.3k |    375   0
+v0.3  2      1   0   5    1.9k    8.7k   23.8k   64.3k |    54.7k    94.2k |   169.1k   133.2k |    738   0
+v0.3  3      2   2  13    3.3k   15.2k   24.4k   72.9k |    61.9k   148.9k |   202.8k   231.5k |   1637   0
+v0.3  4      1   2  13    3.9k   30.0k   65.6k  129.5k |   110.0k   165.4k |   221.9k   303.9k |   3071   0
+v0.3  5      1   0  12    4.1k   26.7k   64.7k  125.5k |   106.6k   123.4k |   190.0k   267.9k |   2185   0
+v0.3  6      1   4   8    4.6k   11.9k   67.6k  114.2k |    97.0k   148.4k |   252.1k   242.3k |   1961   0
+v0.3  7      1   4  10    3.4k   25.8k   54.2k  113.3k |    96.3k   183.7k |   245.4k   286.3k |   3912   0
+v0.3  8      1   3   4    1.5k    8.8k   58.8k   99.1k |    84.1k   130.7k |   231.4k   197.4k |   1323   0
+v0.3  9      1   2  11    2.8k   19.6k   79.4k  131.8k |   111.9k   155.9k |   226.6k   223.6k |   1910   0
+v0.3  10     1   2   9    2.2k   21.7k   58.8k  112.8k |    95.8k   162.1k |   218.1k   259.6k |   2082   0
+v0.3  11     1   3   9    2.6k   20.9k   42.1k   95.6k |    81.2k   136.3k |   227.5k   236.8k |   2046   0
+v0.3  12     3   5  22    7.7k   60.0k   91.7k  189.4k |   160.9k   182.6k |   281.8k   284.0k |   7608   0
+v0.3  14     1   0   8    3.8k   94.6k  115.3k  243.7k |   207.0k   151.2k |   238.8k   257.3k |   2412   0
+v0.3  15     1   0  28    6.4k   44.2k  190.5k  271.1k |   230.2k   167.1k |   244.2k   298.8k |   4301   0
+v0.3  16     1   1  10   13.8k   37.5k   54.6k  136.0k |   115.5k   158.1k |   213.8k   214.9k |   1314   0
+v0.3  17     1   4   8    9.3k   17.7k   91.9k  149.0k |   126.5k   140.6k |   267.8k   217.0k |   1637   0
+v0.3  18     1   1   8    7.9k   30.7k   72.0k  140.6k |   119.4k   126.0k |   217.7k   183.3k |    699   0
+v0.3  19     1   2   5    9.8k   15.2k   58.1k  113.2k |    96.1k   141.9k |   220.4k   239.5k |   1432   0
+v0.3  20     1   1  16   13.9k   34.0k   60.2k  138.1k |   117.3k   112.8k |   214.1k   261.6k |   1501   0
+v0.3  21     1   1  33    2.7k   23.6k  190.1k  246.3k |   209.2k   102.5k |   248.7k   174.5k |   4817   0
+v0.3  22     1   1  10    3.7k   39.4k  144.3k  217.4k |   184.6k   102.2k |   250.1k   192.9k |    634   0
+v0.3  23     1   2   1    4.8k    1.6k    0.0k   36.4k |    30.9k    66.2k |   150.7k   112.0k |  12954   0
+
+first edit ~= a*intake            a=0.849   R2=-2.18  (n=22; R2<0 = worse than the mean)
+   actual first edit: mean 135.8k, sd 30.6k, range 66.2k-183.7k
+   diagnostic (not used): first edit ~= 119358 + 0.27*pack + 0.70*edited + -0.05*neighbours  R2=0.18
+peak ~= b + c*intake + d*lines_added + e*new_files
+   b=144579 c=0.419 d=-3.25 e=16523   R2=0.30  (n=22, 4 terms)
+   for comparison, peak ~= b' + c'*intake alone: R2=0.12
+lines_added (for plan-time projection) ~= 1031 + 514*new + 70*edited   R2=0.10
+note: a peak includes compaction preTokens; a chunk that compacted had its peak capped by the auto-compact threshold (~370k), so the peak model underfits those.
+
+worst outliers, peak (actual - fitted):
+  v0.3 1: -85k (intake 112.2k, +375 lines, 0 new, 1 agents, 0 compactions)
+  v0.3 4: +82k (intake 129.5k, +3071 lines, 2 new, 1 agents, 0 compactions)
+  v0.3 5: +78k (intake 125.5k, +2185 lines, 0 new, 1 agents, 0 compactions)
+  v0.3 21: -74k (intake 246.3k, +4817 lines, 1 new, 1 agents, 0 compactions)
+worst outliers, first edit (actual - fitted):
+  v0.3 21: -107k (intake 246.3k, pack 2.7k, neighbours 190.1k)
+  v0.3 7: +87k (intake 113.3k, pack 3.4k, neighbours 54.2k)
+  v0.3 3: +87k (intake 72.9k, pack 3.3k, neighbours 24.4k)
+  v0.3 22: -82k (intake 217.4k, pack 3.7k, neighbours 144.3k)

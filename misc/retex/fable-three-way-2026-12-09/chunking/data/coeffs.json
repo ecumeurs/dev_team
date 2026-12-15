@@ -1,0 +1,319 @@
+{
+ "a": 0.9279031523470721,
+ "b": 142154.0297542747,
+ "c": 0.41934581518934533,
+ "d": -2.8974597368530945,
+ "e": 17553.384612991686,
+ "lines_model": {
+  "f0": 1016.9698405492658,
+  "f1": 268.41673961006,
+  "f2": 89.69467597427948
+ },
+ "r2": {
+  "first_edit": -3.866556345420628,
+  "peak": 0.4952318362983553,
+  "peak_intake_only": 0.020755657056100274,
+  "lines": 0.103698619376139
+ },
+ "n": {
+  "first_edit": 29,
+  "peak": 29
+ },
+ "base": 30000,
+ "plans": [
+  "data/arch_gm/specs/versions/v0.2/build-plan.md",
+  "data/arch_gm/specs/versions/v0.3/build-plan.md"
+ ],
+ "points": [
+  {
+   "version": "v0.2",
+   "id": "11",
+   "intake": 46983,
+   "first_edit": 215368,
+   "peak": 370445,
+   "lines_added": 3809,
+   "new": 12,
+   "edited": 0
+  },
+  {
+   "version": "v0.2",
+   "id": "12",
+   "intake": 46604,
+   "first_edit": 177103,
+   "peak": 292351,
+   "lines_added": 2723,
+   "new": 9,
+   "edited": 3
+  },
+  {
+   "version": "v0.2",
+   "id": "13",
+   "intake": 43569,
+   "first_edit": 165704,
+   "peak": 259926,
+   "lines_added": 1991,
+   "new": 4,
+   "edited": 1
+  },
+  {
+   "version": "v0.2",
+   "id": "14",
+   "intake": 40967,
+   "first_edit": 143943,
+   "peak": 195340,
+   "lines_added": 1138,
+   "new": 1,
+   "edited": 2
+  },
+  {
+   "version": "v0.2",
+   "id": "15",
+   "intake": 131994,
+   "first_edit": 181140,
+   "peak": 298053,
+   "lines_added": 2483,
+   "new": 4,
+   "edited": 8
+  },
+  {
+   "version": "v0.2",
+   "id": "16",
+   "intake": 99324,
+   "first_edit": 136926,
+   "peak": 185642,
+   "lines_added": 1026,
+   "new": 3,
+   "edited": 3
+  },
+  {
+   "version": "v0.2",
+   "id": "17",
+   "intake": 45872,
+   "first_edit": 107578,
+   "peak": 152476,
+   "lines_added": 302,
+   "new": 1,
+   "edited": 11
+  },
+  {
+   "version": "v0.3",
+   "id": "1",
+   "intake": 112219,
+   "first_edit": 86707,
+   "peak": 105252,
+   "lines_added": 375,
+   "new": 0,
+   "edited": 4
+  },
+  {
+   "version": "v0.3",
+   "id": "2",
+   "intake": 64348,
+   "first_edit": 94199,
+   "peak": 133172,
+   "lines_added": 738,
+   "new": 0,
+   "edited": 5
+  },
+  {
+   "version": "v0.3",
+   "id": "3",
+   "intake": 72894,
+   "first_edit": 148919,
+   "peak": 231465,
+   "lines_added": 1637,
+   "new": 2,
+   "edited": 13
+  },
+  {
+   "version": "v0.3",
+   "id": "4",
+   "intake": 129520,
+   "first_edit": 165442,
+   "peak": 303881,
+   "lines_added": 3071,
+   "new": 2,
+   "edited": 13
+  },
+  {
+   "version": "v0.3",
+   "id": "5",
+   "intake": 125475,
+   "first_edit": 123362,
+   "peak": 267918,
+   "lines_added": 2185,
+   "new": 0,
+   "edited": 12
+  },
+  {
+   "version": "v0.3",
+   "id": "6",
+   "intake": 114162,
+   "first_edit": 148381,
+   "peak": 242321,
+   "lines_added": 1961,
+   "new": 4,
+   "edited": 8
+  },
+  {
+   "version": "v0.3",
+   "id": "7",
+   "intake": 113347,
+   "first_edit": 183707,
+   "peak": 286285,
+   "lines_added": 3912,
+   "new": 4,
+   "edited": 10
+  },
+  {
+   "version": "v0.3",
+   "id": "8",
+   "intake": 99059,
+   "first_edit": 130667,
+   "peak": 197408,
+   "lines_added": 1323,
+   "new": 3,
+   "edited": 4
+  },
+  {
+   "version": "v0.3",
+   "id": "9",
+   "intake": 131762,
+   "first_edit": 155930,
+   "peak": 223645,
+   "lines_added": 1910,
+   "new": 2,
+   "edited": 11
+  },
+  {
+   "version": "v0.3",
+   "id": "10",
+   "intake": 112786,
+   "first_edit": 162109,
+   "peak": 259607,
+   "lines_added": 2082,
+   "new": 2,
+   "edited": 9
+  },
+  {
+   "version": "v0.3",
+   "id": "11",
+   "intake": 95561,
+   "first_edit": 136333,
+   "peak": 236836,
+   "lines_added": 2046,
+   "new": 3,
+   "edited": 9
+  },
+  {
+   "version": "v0.3",
+   "id": "12",
+   "intake": 189408,
+   "first_edit": 182552,
+   "peak": 283976,
+   "lines_added": 7608,
+   "new": 5,
+   "edited": 22
+  },
+  {
+   "version": "v0.3",
+   "id": "14",
+   "intake": 243685,
+   "first_edit": 151205,
+   "peak": 257310,
+   "lines_added": 2412,
+   "new": 0,
+   "edited": 8
+  },
+  {
+   "version": "v0.3",
+   "id": "15",
+   "intake": 271085,
+   "first_edit": 167101,
+   "peak": 298778,
+   "lines_added": 4301,
+   "new": 0,
+   "edited": 28
+  },
+  {
+   "version": "v0.3",
+   "id": "16",
+   "intake": 135955,
+   "first_edit": 158064,
+   "peak": 214905,
+   "lines_added": 1314,
+   "new": 1,
+   "edited": 10
+  },
+  {
+   "version": "v0.3",
+   "id": "17",
+   "intake": 148980,
+   "first_edit": 140575,
+   "peak": 217041,
+   "lines_added": 1637,
+   "new": 4,
+   "edited": 8
+  },
+  {
+   "version": "v0.3",
+   "id": "18",
+   "intake": 140601,
+   "first_edit": 126015,
+   "peak": 183337,
+   "lines_added": 699,
+   "new": 1,
+   "edited": 8
+  },
+  {
+   "version": "v0.3",
+   "id": "19",
+   "intake": 113177,
+   "first_edit": 141875,
+   "peak": 239462,
+   "lines_added": 1432,
+   "new": 2,
+   "edited": 5
+  },
+  {
+   "version": "v0.3",
+   "id": "20",
+   "intake": 138101,
+   "first_edit": 112791,
+   "peak": 261606,
+   "lines_added": 1501,
+   "new": 1,
+   "edited": 16
+  },
+  {
+   "version": "v0.3",
+   "id": "21",
+   "intake": 246345,
+   "first_edit": 102501,
+   "peak": 174505,
+   "lines_added": 4817,
+   "new": 1,
+   "edited": 33
+  },
+  {
+   "version": "v0.3",
+   "id": "22",
+   "intake": 217398,
+   "first_edit": 102228,
+   "peak": 192862,
+   "lines_added": 634,
+   "new": 1,
+   "edited": 10
+  },
+  {
+   "version": "v0.3",
+   "id": "23",
+   "intake": 36386,
+   "first_edit": 66175,
+   "peak": 112023,
+   "lines_added": 12954,
+   "new": 2,
+   "edited": 1
+  }
+ ]
+}

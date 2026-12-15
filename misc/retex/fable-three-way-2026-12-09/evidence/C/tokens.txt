@@ -1,0 +1,5 @@
+files 10
+span 2026-12-09T14:17:27.511Z 2026-12-09T15:46:21.155Z
+main turns 604 input 1218 cache_read 118124202 cache_write 2299885 output 659549
+sub turns 438 input 892 cache_read 56267566 cache_write 3694052 output 892380
+main context peak 366866

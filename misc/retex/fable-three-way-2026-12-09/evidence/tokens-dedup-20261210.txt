@@ -1,0 +1,16 @@
+== A-all
+main turns 427 input 1158 cache_read 94480160 cache_write 1122106 output 275788
+sub turns 7787 input 15830 cache_read 1002303487 cache_write 24360355 output 5356439
+main context peak 366825
+== A-seg1
+main turns 164 input 444 cache_read 34340878 cache_write 336915 output 93175
+sub turns 2562 input 5210 cache_read 275910151 cache_write 6686607 output 1590902
+main context peak 358571
+== B-all
+main turns 269 input 552 cache_read 59039004 cache_write 1103888 output 331758
+sub turns 550 input 1110 cache_read 107608801 cache_write 2355522 output 636615
+main context peak 366595
+== C-all
+main turns 313 input 630 cache_read 61193487 cache_write 1043191 output 313137
+sub turns 216 input 438 cache_read 30268080 cache_write 1672425 output 425882
+main context peak 366866

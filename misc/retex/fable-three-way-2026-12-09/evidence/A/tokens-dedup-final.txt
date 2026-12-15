@@ -1,0 +1,20 @@
+== all
+span 2026-12-09T17:21:29.392Z 2026-12-10T10:22:15.780Z
+main turns 470 input 1270 cache_read 100914886 cache_write 1299691 output 309898
+sub turns 8286 input 16842 cache_read 1058017394 cache_write 25826329 output 5622258
+main context peak 366825
+== seg1-v0.2
+span 2026-12-09T17:21:29.392Z 2026-12-09T21:48:44.424Z
+main turns 164 input 444 cache_read 34340878 cache_write 336915 output 93175
+sub turns 2562 input 5210 cache_read 275910151 cache_write 6686607 output 1590902
+main context peak 358571
+== v0.3-prep
+span 2026-12-09T21:49:01.159Z 2026-12-09T23:03:59.716Z
+main turns 39 input 106 cache_read 6336731 cache_write 174265 output 24086
+sub turns 915 input 1886 cache_read 113351827 cache_write 3737277 output 870067
+main context peak 366825
+== v0.3-build
+span 2026-12-09T23:04:00.908Z 2026-12-10T10:22:15.780Z
+main turns 267 input 720 cache_read 60237277 cache_write 788511 output 192637
+sub turns 4810 input 9748 cache_read 668800614 cache_write 15403702 output 3161683
+main context peak 366337

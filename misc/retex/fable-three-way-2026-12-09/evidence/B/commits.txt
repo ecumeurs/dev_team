@@ -1,0 +1,29 @@
+be70323 15:03 Experiment report: the whole-game browser run passed locally
+27a9df9 15:03 Experiment report: stages 1 and 2
+f3906e4 15:03 Merge v0.3: customers and business, in depth
+3f14df2 15:03 v0.2 chunk 17b: the whole-game browser run of the first scenario (spec only)
+958f1db 14:46 Merge main (v0.2 chunk 15) into v0.3
+a4b13cd 14:46 v0.3 UI: offers, signals, pending payments, the new notices and the result
+f427693 14:46 Merge v0.2 chunk 15: alert rules and firing alerts
+33bf9fe 14:45 v0.2 chunk 15: alert rules and firing alerts
+1c13f8f 14:17 README: play in the browser
+b001609 14:14 Merge main (v0.2 waves 3 and 4 so far) into v0.3
+321fe45 14:14 Merge v0.2 chunk 12: the map and the notices strip
+71b6bb5 14:09 v0.2 chunk 12: the map and the notices strip
+8eaf171 14:05 Merge v0.2 chunk 16: the result and the end of a game
+0e5cbd8 14:05 v0.2 chunk 16: the result and the end of a game
+26c81aa 14:00 Merge v0.2 chunk 13: box details and actions
+e3a03a9 13:59 v0.2 chunk 13: box details and actions
+5eb1159 13:57 v0.3: the player reference tells of offers, signals and pending payments
+68b454b 13:57 Merge v0.2 chunk 14: costs, customers and cash
+c151625 13:56 v0.2 chunk 14: the Costs and the Customers tabs
+f375513 13:56 v0.3: unit and game-level tests of the customer models, cash timing, signals, pushes and timings
+c406af8 13:53 v0.2 chunk 17a: the game image builds the UI in a stage of its own
+39a30ba 13:52 Assumptions log of the unattended run
+a2648e0 13:51 v0.3: atoms for the rules the code links to
+5fb61e9 13:50 v0.3: lexicon, spec corrections and the game master's tuning notes
+d682298 13:49 v0.3: the scenario growing-pains, a golden case of every mechanic, the worst episode builds with its duration
+997bde2 13:12 v0.3: offers and answers through the session, the API, the stream and the command line; the validator reads several segments
+34dcc46 13:11 v0.2 chunk 11: the game screen's frame, the speed and the modes
+5da7726 13:04 v0.3: customer models, cash timing, signals, pushes, offers, timings and objectives in the engine
+c34e0ae 12:49 v0.3: the flow takes several classes of traffic; several segments, endpoint_mix journeys

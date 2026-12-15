@@ -1,0 +1,70 @@
+chunk-cost plan  specs/versions/v0.3/build-plan.md  at b6d2e9c6a0  base 30.0k  budget 280.0k  peak model: calibrated (data/coeffs.json)
+calibration fit quality: first edit R2=-3.87, peak R2=0.50, lines-added projection R2=0.10 (n=29); treat projections as rough.
+tokens = bytes/4, each edited/neighbour file capped at 25.0k, data files (.ndjson, lockfiles) not counted.
+intake = base + pack + edited + neighbours (Interfaces instead, when declared: whole files, an upper bound).
+
+chunk w  new  ed  edited  nbrs  nbrTok    pack sec  dd   dp  at   intake  1stEdit     peak  flags
+-------------------------------------------------------------------------------------------------
+1     1    0   4    9.8k    43   69.6k    2.8k   1   0    0   4   112.2k   104.1k   185.2k  
+2     1    0   5    8.7k    22   23.8k    1.9k   1   0    0   3    64.3k    59.7k   164.9k  
+3     1    2  13   15.2k    20   23.3k    3.3k   4   0    0   7    71.8k    66.7k   199.5k  listed>8
+4     2    2  13   27.7k    45   62.3k    3.9k   4   0    0  11   123.8k   114.9k   221.3k  listed>8 intake>120.0k
+5     2    0  12   23.2k    34   52.2k    4.1k   2   0    0   6   109.5k   101.6k   182.0k  listed>8
+6     2    5   7    8.3k    24   36.9k    4.6k   3   0    0   9    79.8k    74.0k   254.7k  listed>8
+7     3    5   9   15.7k    32   44.2k    3.0k   1   0    0   6    92.8k    86.2k   259.7k  listed>8
+8     3    4   3    2.9k     7   13.6k    1.3k   2   0    0   2    47.8k    44.3k   225.6k  
+9     3    5   8   11.4k    35   44.4k    2.6k   1   0    0   7    88.4k    82.0k   258.1k  listed>8
+10    3    3   8   12.2k    24   26.3k    2.2k   2   0    0   4    70.6k    65.5k   217.1k  listed>8
+11    3    3   9   13.5k    12   15.7k    2.4k   1   0    0   7    61.6k    57.1k   213.0k  listed>8
+12    4    8  19   34.0k    47   68.9k    6.6k   2   0    0  12   139.6k   129.5k   327.0k  new>5 listed>8 intake>120.0k peak>budget
+14    4    0   8   55.2k    28   54.7k    3.7k   1   0    0  10   143.7k   133.3k   197.4k  intake>120.0k
+15    4    0  28   42.6k    84  120.8k    5.1k   4   0    0   7   198.4k   184.1k   215.1k  listed>8 intake>120.0k
+16    5    1  10   37.4k    15   47.2k   12.2k   2   2    6   2   126.8k   117.7k   206.6k  listed>8 intake>120.0k
+17    5    5   7   17.4k    28   79.8k    8.7k   2   2   10   3   136.0k   126.1k   278.3k  listed>8 intake>120.0k
+18    5    1   8   30.6k    23   61.7k    7.8k   2   3    4   2   130.1k   120.8k   208.5k  listed>8 intake>120.0k
+19    5    2   5   15.2k    14   46.1k    8.3k   3   2    6   3    99.7k    92.5k   213.2k  
+20    5    1  16   33.9k    22   48.6k   12.0k   3   3    9   4   124.5k   115.5k   204.0k  listed>8 intake>120.0k
+21    6    1  33   22.5k    70  106.3k    2.7k   2   0    0   4   161.5k   149.8k   215.1k  listed>8 intake>120.0k
+22    6    1  10   26.9k    47   92.2k    3.6k   1   0    0   6   152.7k   141.7k   217.4k  listed>8 intake>120.0k
+23    6    2   1    1.6k     0    0.0k    4.6k   1   0    0  10    36.1k    33.5k   187.6k  
+
+columns: new/ed = new/edited listed files; nbrs = one-hop imports of edited files (^ = Interfaces, upper bound); sec = spec sections; dd/dp = design docs/pieces; at = atoms.
+
+parsing notes:
+  17: SpeedControl.vue -> web/src/components/SpeedControl.vue
+  23: brief.md -> scenarios/first-server/brief.md
+  23: dropped bare name validation.json (11 matches)
+
+lane candidates (per wave; greedy on shared files/sections/design docs; sum of projected peaks <= 280.0k):
+  wave 1:
+    alone: 1, 2, 3
+    over budget: 2+3 (score 27, peak sum 364.4k): 1 shared files, 24 shared reads, 0 sections, 0 design docs
+    over budget: 1+3 (score 26, peak sum 384.7k): 0 shared files, 26 shared reads, 0 sections, 0 design docs
+    over budget: 1+2 (score 22, peak sum 350.1k): 0 shared files, 22 shared reads, 0 sections, 0 design docs
+  wave 2:
+    alone: 4, 5, 6
+    over budget: 4+5 (score 41, peak sum 403.3k): 4 shared files, 29 shared reads, 0 sections, 0 design docs
+    over budget: 4+6 (score 30, peak sum 476.0k): 4 shared files, 18 shared reads, 0 sections, 0 design docs
+    over budget: 5+6 (score 30, peak sum 436.7k): 2 shared files, 24 shared reads, 0 sections, 0 design docs
+  wave 3:
+    alone: 7, 8, 9, 10, 11
+    over budget: 7+10 (score 48, peak sum 476.8k): 8 shared files, 24 shared reads, 0 sections, 0 design docs
+    over budget: 7+9 (score 44, peak sum 517.8k): 6 shared files, 26 shared reads, 0 sections, 0 design docs
+    over budget: 9+10 (score 44, peak sum 475.1k): 6 shared files, 26 shared reads, 0 sections, 0 design docs
+  wave 4:
+    alone: 12, 14, 15
+    over budget: 12+15 (score 56, peak sum 542.1k): 1 shared files, 51 shared reads, 1 sections, 0 design docs
+    over budget: 12+14 (score 30, peak sum 524.4k): 1 shared files, 27 shared reads, 0 sections, 0 design docs
+    over budget: 14+15 (score 28, peak sum 412.5k): 0 shared files, 28 shared reads, 0 sections, 0 design docs
+  wave 5:
+    alone: 16, 17, 18, 19, 20
+    over budget: 16+17 (score 24, peak sum 484.8k): 2 shared files, 16 shared reads, 1 sections, 0 design docs
+    over budget: 17+18 (score 18, peak sum 486.8k): 0 shared files, 16 shared reads, 1 sections, 0 design docs
+    over budget: 17+20 (score 16, peak sum 482.3k): 0 shared files, 14 shared reads, 1 sections, 0 design docs
+  wave 6:
+    alone: 21, 22, 23
+    over budget: 21+22 (score 29, peak sum 432.5k): 0 shared files, 29 shared reads, 0 sections, 0 design docs
+    over budget: 22+23 (score 2, peak sum 405.1k): 0 shared files, 0 shared reads, 1 sections, 0 design docs
+
+check (structured fields Creates/Changes/Interfaces/Lane):
+  no structured fields in this plan; nothing to check.

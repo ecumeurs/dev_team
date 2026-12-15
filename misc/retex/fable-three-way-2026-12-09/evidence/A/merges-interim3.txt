@@ -1,0 +1,10 @@
+2026-12-10 07:29:05 +0100 59be526 Merge v0.3 wave 5: the UI for v0.3
+2026-12-10 05:20:35 +0100 72ab6dc Merge v0.3 wave 4: offers, the validator and the view for v0.3
+2026-12-10 03:49:07 +0100 d10df0f Merge v0.3 wave 3: contracts, invoices, signals, pushes, objectives over a period
+2026-12-10 02:35:14 +0100 c6e3376 Merge v0.3 wave 2: segments and journeys, event timings, remembered satisfaction
+2026-12-10 00:51:01 +0100 21e6046 Merge v0.3 wave 1: state sections, call classes, the daily batch
+2026-12-10 00:03:26 +0100 d8cc3b9 Merge v0.3 preparation: master spec, design set, build plan v4
+2026-12-09 22:48:20 +0100 cce07bd Experiment report: stage 1, v0.2
+2026-12-09 22:47:50 +0100 108fb81 Merge v0.2 release gate: automated items passed; owner items open
+2026-12-09 21:17:24 +0100 dac4d2d Merge v0.2 wave 4: alert rules and firing alerts, the result, the game image and the whole-game UI step
+2026-12-09 20:11:26 +0100 d642130 Merge v0.2 wave 3: game screen frame, map and notices, box details, costs and customers

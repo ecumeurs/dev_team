@@ -1,0 +1,45 @@
+chunk-cost calibrate  plans: data/arch_gm/specs/versions/v0.2/build-plan.md  base 30.0k
+estimate taken at each chunk's first merge's first parent; actual = coding-leader transcripts.
+not in the fit:
+  v0.2 1: skipped (no transcript)
+  v0.2 2: skipped (no transcript)
+  v0.2 3: skipped (no transcript)
+  v0.2 4: skipped (no transcript)
+  v0.2 5: skipped (no transcript)
+  v0.2 6: skipped (no transcript)
+  v0.2 7: skipped (no transcript)
+  v0.2 8: skipped (no transcript)
+  v0.2 9: skipped (no transcript)
+  v0.2 10: skipped (no transcript)
+  v0.2 18: skipped (no transcript)
+
+plan  chunk ag new  ed    pack  edited    nbrs  intake | 1stE est 1stE act | peak fit peak act | +lines cmp
+-----------------------------------------------------------------------------------------------------------
+v0.2  11     1  12   0   17.0k    0.0k    0.0k   47.0k |    93.0k   215.4k |   367.6k   370.4k |   3809   1
+v0.2  12     1   9   3    7.9k    1.8k    6.9k   46.6k |    92.3k   177.1k |   297.1k   292.4k |   2723   0
+v0.2  13     1   4   1   12.4k    0.1k    1.1k   43.6k |    86.2k   165.7k |   256.9k   259.9k |   1991   0
+v0.2  14     1   1   2    9.7k    0.2k    1.1k   41.0k |    81.1k   143.9k |   203.1k   195.3k |   1138   0
+v0.2  15     1   4   8   16.8k   24.6k   60.6k  132.0k |   261.3k   181.1k |   294.7k   298.1k |   2483   0
+v0.2  16     1   3   3    7.5k    5.1k   56.7k   99.3k |   196.6k   136.9k |   191.7k   185.6k |   1026   0
+v0.2  17     1   1  11    3.9k   12.0k    0.0k   45.9k |    90.8k   107.6k |   143.2k   152.5k |    302   0
+
+first edit ~= a*intake            a=1.980   R2=-4.80  (n=7; R2<0 = worse than the mean)
+   actual first edit: mean 161.1k, sd 32.4k, range 107.6k-215.4k
+   diagnostic (not used): first edit ~= 98384 + 6.47*pack + -1.03*edited + -0.02*neighbours  R2=0.81
+peak ~= b + c*intake + d*lines_added + e*new_files
+   b=122723 c=0.028 d=71.78 e=-2483   R2=0.99  (n=7, 4 terms)
+   for comparison, peak ~= b' + c'*intake alone: R2=0.00
+lines_added (for plan-time projection) ~= 795 + 252*new + -24*edited   R2=0.84
+WARNING: 7 points for a 4-term fit; coefficients are unstable (rule of thumb: >= 15).
+note: a peak includes compaction preTokens; a chunk that compacted had its peak capped by the auto-compact threshold (~370k), so the peak model underfits those.
+
+worst outliers, peak (actual - fitted):
+  v0.2 17: +9k (intake 45.9k, +302 lines, 1 new, 1 agents, 0 compactions)
+  v0.2 14: -8k (intake 41.0k, +1138 lines, 1 new, 1 agents, 0 compactions)
+  v0.2 16: -6k (intake 99.3k, +1026 lines, 3 new, 1 agents, 0 compactions)
+  v0.2 12: -5k (intake 46.6k, +2723 lines, 9 new, 1 agents, 0 compactions)
+worst outliers, first edit (actual - fitted):
+  v0.2 11: +122k (intake 47.0k, pack 17.0k, neighbours 0.0k)
+  v0.2 12: +85k (intake 46.6k, pack 7.9k, neighbours 6.9k)
+  v0.2 15: -80k (intake 132.0k, pack 16.8k, neighbours 60.6k)
+  v0.2 13: +79k (intake 43.6k, pack 12.4k, neighbours 1.1k)

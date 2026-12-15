@@ -1,0 +1,50 @@
+adc684d 2026-12-09 20:23:19 +0100 v0.2 wave 4: a failed part's Try again waits only for a connection on its way (ux D101)
+a60d501 2026-12-09 20:17:59 +0100 v0.2 wave 4: started, preflight and plan v15 logged
+c057536 2026-12-09 20:17:33 +0100 v0.2 wave 4: plan v15 (preflight corrections), spec D190–D191, review B14–B15
+7bd5e14 2026-12-09 20:15:49 +0100 ATD: wave 4 preflight and captures
+d642130 2026-12-09 20:11:26 +0100 Merge v0.2 wave 3: game screen frame, map and notices, box details, costs and customers
+26162dc 2026-12-09 20:11:26 +0100 v0.2 wave 3: note on the figures' mixing
+b1ca6c9 2026-12-09 20:11:05 +0100 v0.2 wave 3: report and figures
+47bb0f3 2026-12-09 20:10:27 +0100 v0.2 wave 3: unit tests for the game store's rules
+b9bb86e 2026-12-09 20:08:24 +0100 v0.2 wave 3: rail tabs read connection liveness from the screen
+0b4145a 2026-12-09 20:05:58 +0100 ATD: wave 3 sync follow-up, delegated revisions
+901a51e 2026-12-09 20:04:39 +0100 ATD: wave 3 post-task sync
+024b3ec 2026-12-09 20:01:22 +0100 v0.2 wave 3: delegated calls recorded (spec D186–D189, B11–B13, X16)
+748050c 2026-12-09 19:59:32 +0100 ux D100: a chart's head is its figure's figcaption
+3ab1c58 2026-12-09 19:57:50 +0100 v0.2 wave 3 gate: the chart's figcaption is a child of its figure
+3a042c6 2026-12-09 19:55:58 +0100 v0.2 wave 3 gate: a map segment's focus follows its activation (D99)
+a45fba7 2026-12-09 19:54:04 +0100 ux D99: focus after a map segment opens the Customers tab
+9405005 2026-12-09 19:51:23 +0100 v0.2 wave 3: gate results logged
+9fbb4b4 2026-12-09 19:50:47 +0100 v0.2 wave 3 gate: M2's measurement, an opt-in Playwright run
+9ae9461 2026-12-09 19:35:50 +0100 v0.2 wave 3 gate: speed.spec's run-until clock check tolerates x1's next seconds
+af5c3ee 2026-12-09 19:35:38 +0100 v0.2 wave 3 gate: home.spec's Back leaves the game, per leave-and-watch
+4faa263 2026-12-09 19:35:34 +0100 v0.2 wave 3 gate: home.spec lists chunk 12's ui-crash scenario
+c9e8004 2026-12-09 19:28:29 +0100 v0.2 wave 3: BoxTab fix logged, gate started
+f7c4105 2026-12-09 19:28:09 +0100 Merge v0.2 wave 3 Box tab fix: focus follows a refusal whose control left
+b470d91 2026-12-09 19:28:07 +0100 v0.2 wave 3: Box tab focus follows a refusal whose control left (ux D98)
+927456a 2026-12-09 19:27:37 +0100 v0.2 wave 3: chunk 14 merged
+7b86955 2026-12-09 19:26:33 +0100 Merge v0.2 chunk 14: costs, customers and cash
+1a80ee2 2026-12-09 19:26:31 +0100 v0.2 chunk 14: costs, customers and cash
+c3d3c6c 2026-12-09 19:23:41 +0100 ux D97, D98: map node words beside the button; a refusal whose control left
+6cfc86a 2026-12-09 19:19:29 +0100 v0.2 wave 3: chunk 13 merged
+886b731 2026-12-09 19:18:50 +0100 Merge v0.2 chunk 13: box details and actions
+791acc8 2026-12-09 19:09:13 +0100 v0.2 chunk 13: box details and actions
+f3582b1 2026-12-09 19:18:47 +0100 v0.2 plan v13: chunk 12's ui-crash test scenario written in
+72f4343 2026-12-09 19:18:14 +0100 v0.2 wave 3: chunk 12 merged; 14 started
+1c13cd9 2026-12-09 19:17:03 +0100 Merge v0.2 chunk 12: the map and the notices strip
+2558e28 2026-12-09 19:17:01 +0100 v0.2 chunk 12: the map and the notices strip
+9f29b3a 2026-12-09 19:06:03 +0100 v0.2 wave 3: ux D94-D95 and the clock fix logged
+600fd6a 2026-12-09 19:05:46 +0100 Merge v0.2 wave 3 clock fix: the +n button and the top bar's fit at wide (ux D94)
+8bb557d 2026-12-09 19:05:43 +0100 v0.2 wave 3: the clock's +n button and the top bar's fit at wide (ux D94)
+4479677 2026-12-09 19:03:08 +0100 ux D94, D95: top bar holds the clock at wide; a firing alert re-reads the state
+1d4a48b 2026-12-09 18:57:03 +0100 v0.2 wave 3: chunk 11 merged; 12, 13 started
+04fbe98 2026-12-09 18:56:04 +0100 Merge v0.2 chunk 11: the game screen's frame, the speed and the modes
+6e38156 2026-12-09 18:56:00 +0100 v0.2 chunk 11b: banners, rail frame, modes, leaving and watching
+3d638d5 2026-12-09 18:50:15 +0100 v0.2 chunk 11a: the game screen's top bar, clock and speed control
+581ea2d 2026-12-09 18:34:05 +0100 v0.2 wave 3: design pass and home follow-up logged
+595b6a2 2026-12-09 18:33:41 +0100 Merge v0.2-w3-home-fix: home's games message per ux D92, D93
+10791a5 2026-12-09 18:33:37 +0100 v0.2 wave 3: home's games message per ux D92, D93
+8d41e73 2026-12-09 18:28:16 +0100 UX D92, D93: home's games message when nothing clears it, and with Refresh failed
+ef099ea 2026-12-09 18:26:10 +0100 v0.2 wave 3: started, preflight and plan v12 logged
+df612d2 2026-12-09 18:25:55 +0100 v0.2 build plan v12: wave 3 preflight written in
+c2e6d09 2026-12-09 18:25:00 +0100 ATD: wave 3 preflight and captures
