@@ -351,8 +351,8 @@ don't search for it. Then it changes your workflow like this:
 
 Everything else in this file still holds: conventions, the ban on faked
 passes, failure recovery, never leaving the branch broken. The chunk's own
-stops (a contradiction, an uncaptured decision, a deviation, a merge
-conflict outside a shared list) come on top of the stop conditions below:
+stops (a contradiction, an uncaptured decision, a deviation, work a later
+chunk assumes done, a merge conflict outside a shared list) come on top of the stop conditions below:
 they are not yours to push through. Make a WIP commit, then report.
 
 ## Intent gating (repos with declared intent)

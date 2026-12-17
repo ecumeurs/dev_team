@@ -122,7 +122,9 @@ Architecture doc: <the sections of specs/architecture.md this chunk changes, or 
 - Data: `@data` IDs and adopted measures, when the project has a data register.
 - Revisions: intent changes the wave sync applies once this chunk is merged
   (pre-authorized by the plan's approval; anything else is drift).
-- Done when: testable statements.
+- Done when: testable statements of the end state in the code (which type
+  or package holds which logic, what is gone), never only "passes check
+  X" where the check could pass without that state.
 - Verification: "chunk checks", plus any check that is this chunk's point
   (a measurement, the area's own suite), and any check it places at the
   wave gate.
