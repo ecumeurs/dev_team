@@ -86,7 +86,10 @@ edit with `sed -i`, `perl -pi` or a python `.replace()`. Create a file with
 
 - an intent entry contradicts the chunk;
 - the chunk needs an architectural decision nobody captured;
-- the code must differ from the spec or the design.
+- the code must differ from the spec or the design;
+- the chunk would leave work a later chunk assumes done: its Done when met
+  to the letter while the Scope, Interfaces or Depends on of a chunk that
+  depends on it expects more.
 
 Make a WIP commit on your branch first, then report, with the decision you
 would propose. If your context gets heavy (about 100 tool calls), reach a

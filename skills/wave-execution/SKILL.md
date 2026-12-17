@@ -137,8 +137,10 @@ don't merge; report the chunk as built, its branch kept.
 
 Stop and report instead of deciding if: an intent entry contradicts the
 chunk; the chunk needs an architectural decision nobody captured; the code
-must differ from the spec or the design. Make a WIP commit on your branch
-first. Report it; never fix it silently.
+must differ from the spec or the design; the chunk would leave work a later
+chunk assumes done (its Done when met to the letter while the Scope,
+Interfaces or Depends on of a chunk that depends on it expects more). Make
+a WIP commit on your branch first. Report it; never fix it silently.
 
 If your context gets heavy before you finish (after about 100 tool calls,
 counted since you started): reach a point where the
@@ -156,8 +158,11 @@ callback, a pointer handed in) and any cycle among them; risks.
 When a chunk owner reports:
 
 - **Merged.** Check the report against the chunk's **Done when** (not the
-  diff). Set **Status** to `merged (w<n>, <commit>)` and add the **Record**
-  line. In the wave log, add the chunk's figures: the output of
+  diff) and against what the later chunks that depend on it assume of it.
+  A report item (a deviation, a choice for review, a risk) that touches a
+  later chunk goes to the `architect` and `spec-writer` before the next
+  chunk starts, not to the wave gate. Set **Status** to
+  `merged (w<n>, <commit>)` and add the **Record** line. In the wave log, add the chunk's figures: the output of
   `agent-stats chunk <id> --line`, run in the repo (agents, tool calls,
   tokens, largest context, cost). They go in the log, not the plan, which
   chunk owners read. Start the next chunk.
@@ -168,7 +173,8 @@ When a chunk owner reports:
   with another chunk of the wave if one is ready. Route the question: an
   intent contradiction or a spec gap to `spec-writer` and the owner, a
   design gap to `ux-writer`, an uncaptured architectural decision to the
-  owner or `spec-writer` to decide (the chunk owner's report proposes one).
+  owner or `spec-writer` to decide (the chunk owner's report proposes one),
+  work a later chunk assumes done to the `architect` and `spec-writer`.
   Once it is settled, `documentalist` records it (a capture, or the entry's
   revision, with the owner's sign-off where it needs one) on the wave
   branch; log it; then a fresh owner of the same kind resumes from the

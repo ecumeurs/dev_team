@@ -60,7 +60,10 @@ plan) sits next to it and belongs to the wave driver.
    the intent record (documentalist's wave preflight refines it).
    **Architecture capture** for every new or changed API, entity, module or
    flow the chunk decides. **Revisions** for intent the chunk will change.
-   **Verification** says "chunk checks", plus only the checks that are
+   **Done when** states the end state in the code (what holds which logic,
+   what is gone), never only "passes check X" where the check could pass
+   without that state; a later chunk's **Scope** and **Interfaces** rest
+   on it. **Verification** says "chunk checks", plus only the checks that are
    this chunk's point. **Owner** is `builder` unless the chunk fits
    `senior-executor`'s description (an invariant the existing checks
    cannot fully confirm: name it in the line) or needs helper agents
