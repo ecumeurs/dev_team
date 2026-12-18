@@ -29,7 +29,7 @@ description: >
   match code or code to match it — when the two have drifted apart it
   reports the drift and stops for a human or a leader to resolve.
 mode: subagent
-model: llmward/gpt-5.6-terra
+model: openai/gpt-6.1-terra
 temperature: 0.2
 permission:
   edit: ask

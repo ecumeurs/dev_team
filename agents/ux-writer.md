@@ -17,7 +17,7 @@ description: >
   here), or for building the screens once the design is written (see
   `coding-leader`).
 mode: all
-model: llmward/gpt-5.6-terra
+model: openai/gpt-6.1-terra
 temperature: 0.2
 permission:
   edit: allow

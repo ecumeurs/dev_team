@@ -1,7 +1,7 @@
 ---
 description: Builds one chunk of a build plan, dispatched by the wave driver with the standard chunk brief (skill `wave-execution`). The chunk is the settled plan; it writes the tests and code itself, runs the chunk checks, commits, merges into the wave branch and reports. It has no agents to call and makes no product or architecture decisions: it stops and reports instead. Not for work outside a build plan (see coding-leader).
 mode: subagent
-model: llmward/gpt-5.6-sol
+model: openai/gpt-6.1-sol
 temperature: 0.2
 permission:
   edit: allow

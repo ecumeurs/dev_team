@@ -17,7 +17,7 @@ description: >
   behavior or permissions (see `spec-writer`), or for general code review (see
   `reviewer`).
 mode: all
-model: llmward/gpt-5.6-sol
+model: openai/gpt-6.1-sol
 temperature: 0.2
 permission:
   edit: deny

@@ -21,7 +21,7 @@ description: >
   work; and (4) a lookup, when someone needs the latest advisories for a
   technology or whether a given version is affected and fixed.
 mode: subagent
-model: llmward/gpt-5.6-terra
+model: openai/gpt-6.1-terra
 temperature: 0.2
 permission:
   edit: ask

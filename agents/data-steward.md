@@ -25,7 +25,7 @@ description: >
   resolves a disagreement between the register and the code by rewriting
   either side.
 mode: subagent
-model: llmward/gpt-5.6-terra
+model: openai/gpt-6.1-terra
 temperature: 0.2
 permission:
   edit: ask

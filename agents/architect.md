@@ -22,7 +22,7 @@ description: >
   costly-to-reverse structural call for the owner. Not for a one-shot
   judgment call outside a version's work: that is principal-advisor.
 mode: all
-model: llmward/gpt-5.6-sol
+model: openai/gpt-6.1-sol
 temperature: 0.2
 permission:
   edit: allow

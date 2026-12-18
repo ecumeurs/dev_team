@@ -14,7 +14,7 @@ description: >
   chunk is the settled plan, gating is per wave, it runs chunk checks only and
   merges into the wave branch.
 mode: primary
-model: llmward/gpt-5.6-sol
+model: openai/gpt-6.1-sol
 temperature: 0.2
 permission:
   edit: allow

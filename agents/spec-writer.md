@@ -18,7 +18,7 @@ description: >
   really "just answer this one question," which principal-advisor covers in
   one shot without the standing document trail.
 mode: all
-model: llmward/gpt-5.6-terra
+model: openai/gpt-6.1-terra
 temperature: 0.2
 permission:
   edit: allow

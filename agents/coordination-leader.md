@@ -1,7 +1,7 @@
 ---
 description: Use this agent as the opening owner when a request is highly ambiguous, bundles multiple constraints, or spans several sub-tasks that need clarifying, scoping, and planning before any single execution path is handed off. Good fit when it's unclear what should be built first, which parts need research versus delegation versus a direct answer, or when a mid-to-large task needs a coordinated plan, a verification strategy, and a clean handoff before coding-executor (or another specialist) takes over. Not a fit once the task is already scoped down to a single bounded implementation step — that belongs with coding-executor directly — and not a fit for purely trivial, single-file changes with an obvious target and no real planning or coordination need. It can also drive a build plan's waves when asked to (skill `wave-execution`), though it never writes or re-plans the build plan itself — that is spec-writer's.
 mode: all
-model: llmward/gpt-5.6-sol
+model: openai/gpt-6.1-sol
 temperature: 0.2
 permission:
   edit: allow
