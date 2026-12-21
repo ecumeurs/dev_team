@@ -57,14 +57,16 @@ $15.59–$39.07).
 - Contexts over 300k: 3 (senior 15 is 301k, senior 14 313k, builder 23 314k).
 - Open when wave 10 merged: the bench is past 5 % over M0 (first-server 347 →
   378 ns, v04-reference 1108 → 1261), measured on a loaded machine; the idle
-  re-measure is pending. Settle it before wave 11's code lands, or a 5.6 chunk
-  will be blamed for a 5.5 slowdown.
+  re-measure was dropped by the owner for a new batch of measurements after
+  wave 11. Measure f31bf677 (wave 10's merge, the last all-5.5 code) beside
+  wave 11's head there, or a 5.6 chunk can be blamed for a 5.5 slowdown.
 
 ## Comparing 5.6
 
 - **Wave 11 is mixed.** Its preflight, plan corrections, reviews and architect
-  estimate ran on 5.5; agents started from 19:52 UTC on 2026-12-21 run on 5.6.
-  A session keeps the model it started with, so check the driver's too.
+  estimate ran on 5.5, and so does its driver (session a586fd0e, started 19:43
+  UTC on 2026-12-21). Agents started from 19:52 UTC run on 5.6, every chunk
+  builder included.
   Compare wave 11 by role and by chunk, never by its total.
 - `agent-stats` doesn't show the model: read `message.model` in the transcripts.
 - Compare its builder chunks with the "waves 7–10 only" row. The range is
