@@ -15,16 +15,19 @@ import argparse, glob, json, os, re, sys
 from collections import defaultdict
 
 # $ per 1M tokens: input, output, cache read, cache write 5m, cache write 1h.
-# Source: claude-api skill model table (cached 2026-10-06); writes are 1.25x / 2x input.
+# Source: claude-api skill model table (cached 2026-12-10); writes are 1.25x / 2x input.
 def _p(i, o, r):
     return dict(input=i, output=o, read=r, w5=i * 1.25, w1=i * 2.0)
 
 PRICES = {
     "claude-fable-5": _p(10, 50, 1.0),
     "claude-fable-5-1": _p(10, 50, 0.25),
+    "claude-fable-5-2": _p(8, 40, 0.20),
+    "claude-opus-5-6": _p(4, 20, 0.20),
     "claude-opus-5-5": _p(4, 20, 0.20),
     "claude-opus-5": _p(5, 25, 0.50),
     "claude-opus-4": _p(5, 25, 0.50),
+    "claude-sonnet-5-6": _p(2, 10, 0.10),
     "claude-sonnet-5-5": _p(2, 10, 0.10),
     "claude-sonnet-5": _p(2, 10, 0.20),
     "claude-haiku-5-5": _p(0.10, 0.50, 0.01),

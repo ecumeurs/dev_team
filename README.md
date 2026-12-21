@@ -50,7 +50,8 @@ Teardown leaves the timer running; stop it with
 | `security-advisor` | Owns `.tech` and the vulnerability check on dependency changes. |
 
 In Claude Code every agent is a subagent: ask your session to use one by
-name. All currently run on Opus; the intended cheaper tiers are in
+name. The mechanical roles run on Sonnet, the judgment roles on Opus (each
+agent's `model:` line); the intended tiers are in
 `profiles/claude-models.json`.
 
 ## Guardrails

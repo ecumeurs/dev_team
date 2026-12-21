@@ -22,7 +22,7 @@ description: >
   application code, records no intent (documentalist), and never decides a
   costly-to-reverse structural call for the owner. Not for a one-shot
   judgment call outside a version's work: that is principal-advisor.
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools: Read, Edit, Write, Bash, Agent, Skill, TaskCreate, TaskGet, TaskList, TaskUpdate, AskUserQuestion
 ---
 

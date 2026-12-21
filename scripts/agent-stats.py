@@ -48,8 +48,8 @@ from datetime import datetime
 
 # $ per million tokens: input, output, cache read. Cache writes are 1.25x input
 # (5-minute) and 2x input (1-hour). Fast mode doubles the rates.
-# Checked 2026-11-12 against the Claude API pricing (models cached 2026-11-03).
-PRICES_CHECKED = "2026-11-12"
+# Checked 2026-12-21 against the Claude API pricing (models cached 2026-12-10).
+PRICES_CHECKED = "2026-12-21"
 PRICES = {
     "claude-fable-5-2": (8.00, 40.00, 0.20),
     "claude-mythos-5-2": (8.00, 40.00, 0.20),
@@ -57,11 +57,13 @@ PRICES = {
     "claude-mythos-5-1": (10.00, 50.00, 0.25),
     "claude-fable-5": (10.00, 50.00, 1.00),
     "claude-mythos-5": (10.00, 50.00, 1.00),
+    "claude-opus-5-6": (4.00, 20.00, 0.20),
     "claude-opus-5-5": (4.00, 20.00, 0.20),
     "claude-opus-5": (5.00, 25.00, 0.50),
     "claude-opus-4-8": (5.00, 25.00, 0.50),
     "claude-opus-4-7": (5.00, 25.00, 0.50),
     "claude-opus-4-6": (5.00, 25.00, 0.50),
+    "claude-sonnet-5-6": (2.00, 10.00, 0.10),
     "claude-sonnet-5-5": (2.00, 10.00, 0.10),
     "claude-sonnet-5": (2.00, 10.00, 0.20),
     "claude-sonnet-4-6": (3.00, 15.00, 0.30),

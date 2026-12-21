@@ -21,7 +21,7 @@ description: >
   now, upgrade path, dev-only, not reachable, accept risk) and propose the
   work; and (4) a lookup, when someone needs the latest advisories for a
   technology or whether a given version is affected and fixed.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 tools: Read, Edit, Write, Bash, WebFetch, WebSearch, Skill, TaskCreate, TaskGet, TaskList, TaskUpdate
 ---
 

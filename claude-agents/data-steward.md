@@ -25,7 +25,7 @@ description: >
   edits application logic, never edits the access model, and never
   resolves a disagreement between the register and the code by rewriting
   either side.
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools: Read, Edit, Write, Bash, Skill, TaskCreate, TaskGet, TaskList, TaskUpdate
 ---
 
