@@ -12,13 +12,10 @@ The ground truth is the real ATD project: the `atd` CLI built from
 subcommand's `--help` disagrees with a flag named here, the CLI's own
 `--help` output is authoritative. Check it before guessing.
 
-## MCP first, CLI fallback
+## Use the CLI
 
-Every atom operation goes through the real `atd` tooling. Prefer the `atd`
-MCP server's tools when it's connected, and fall back to the `atd` CLI via
-bash when it isn't; don't block or stall waiting on MCP. The operations and
-their semantics are the same either way, so everything below applies to
-both.
+Every change to an atom goes through the `atd` CLI. To read one atom or one
+of its sections, use `doc-get` (`doc-get -h`) rather than `sed` or `cat`.
 
 ## ATD principles
 
@@ -241,8 +238,6 @@ delete it when you're done.
 
 ## CLI quick reference
 
-When the `atd` MCP server is connected, prefer its tools: same operations,
-one tool call per row.
 
 | Need | Command |
 |---|---|
@@ -255,7 +250,7 @@ one tool call per row.
 | Search atoms by field | `atd query --field <field> --search <value> [--paths-only]` |
 | Semantic/keyword search | `atd search --query "<text>" \| --grep "<text>" [--scope code\|docs\|all]` |
 | Create/edit an atom (never hand-write) | `atd update --file <path> --set k=v ... --intent "…" --logic "…" --interface "…" --expectation "…" [--force]`. **Multi-value `--set` (e.g. `parents` with 2+ entries) needs an extra outer-quote layer**: `--set` is parsed as CSV, so an unquoted comma splits one value into two flag args and drops the second. Use `--set '"parents=[[a]],[[b]]"'`, not `--set "parents=[[a]],[[b]]"`. |
-| Inject a `@spec-link` tag into code | `atd update --spec-link <atom_id> <source_file>` |
+| Inject a `@spec-link` tag into code | `atd update --spec-link <atom_id>,<source_file>` (comma, no space; it doesn't check that the ID exists) |
 | Batch-update matching atoms | `atd update --filter 'type=RULE,status=DRAFT' --set status=REVIEW` |
 | Bloat + collision audit (optionally one atom; `--concurrency` bounds parallel LLM calls, default 4) | `atd audit [--docs <dir>] [--workspace] [--threshold <0-1>] [--atom <atom_path>] [--concurrency <int>]` |
 | Atom-vs-code compliance check (never `atd audit --code`) | `atd map --atom <atom_id> --file <code_path>` (MCP: `atd_recon`) |
@@ -263,7 +258,7 @@ one tool call per row.
 | Auto-split bloated atoms | `atd fix --audit <report.json> [--dry-run]` |
 | Structural validation | `atd lint [dir]` |
 | Dependency graph / orphan detection | `atd crawl [--gaps] [--src <dir>] [--workspace]` |
-| Impl/test link coverage (diff-driven by default) | `atd check [--full] [--atom <id>] [--file <path>] [--semantic] [--out <path>]` |
+| Impl/test link coverage | `atd check <base>...HEAD` for committed work, or `--full`, `--atom <id>`, `--file <path>` (relative to the root, no `./`), `[--semantic] [--out <path>]`. With none of these it sees only unstaged changes. |
 | Health snapshot + blast radius for one atom | `atd trace <atom_id> [--summary] [--src <dir>] [--docs <dir>]` |
 | Quantitative health metrics | `atd stats [--src <dir>] [--workspace]` |
 | Check a type's bloat tolerance | `atd config bloating-factor <TYPE>` |

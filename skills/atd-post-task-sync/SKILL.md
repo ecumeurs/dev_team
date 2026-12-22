@@ -11,9 +11,12 @@ evidence supports it.
 
 1. **Scope the change.** Use `git diff`/`git log` (via bash) or whatever
    file list the handoff gives you to know what code actually moved.
-2. **Bidirectional coverage check.** `atd check` in its default diff mode is
-   git-diff driven and checks code changes and atom changes *in both
-   directions* — this is the primary tool for this workflow. Add
+2. **Bidirectional coverage check.** Run `atd check <base>...HEAD`, where
+   `<base>` is the commit the task or wave started from. Plain `atd check`
+   sees only unstaged changes: after a commit it prints "No atoms found" and
+   exits 0, which is not a pass. A range leaves out uncommitted work, and
+   atoms linked only from changed test files: look those up from their
+   `@test-link` tags. Add
    `--semantic` for an LLM compliance verdict per `@spec-link` (slower, use
    it before promoting an atom to STABLE, not on every routine sync).
 3. **For every atom the diff touches:** `atd trace <atom_id> --summary`
@@ -28,7 +31,7 @@ evidence supports it.
      `~/.local/share/dev_team/references/atd-atoms.md`).
    - **Missing link** — code clearly implements an atom but carries no
      `@spec-link`/`@test-link`. Confirm via `atd map --file <path> --atom
-     <id>`, then add the tag with `atd update --spec-link <id> <file>`.
+     <id>`, then add the tag with `atd update --spec-link <id>,<file>`.
    - **No atom exists at all** — new code with no plausible parent. If the
      leader ran the atd-architecture-capture skill during planning, this
      should be the exception (an emergent decision made mid-implementation,
@@ -43,12 +46,9 @@ evidence supports it.
      side.** Report the exact atom (id, path, section) versus the exact code
      (file, line, what it does instead) and let coding-leader/human decide
      which side is wrong.
-5. **Close the loop.** After any atom edits: `atd weave`, `atd lint`,
-   `atd audit` — scope it to just the atoms this task touched with
-   `atd audit --atom <atom_path>` (repeat per atom) rather than defaulting
-   to a full-directory sweep, since a routine sync only needs bloat/collision
-   evidence for what changed — and a final `atd check` on the touched
-   files/atoms.
+5. **Close the loop.** After any atom edits: `atd weave`, `atd lint`, and
+   `atd check --atom <id>` for each atom you changed. Don't run `atd audit`
+   in a sync: it is slow and flags most sound atoms as bloated.
 6. **Report** status changes, links added, and — most importantly — every
    drift you flagged and did not resolve yourself. The report, not the
    atom, carries the provenance: whose sign-off, which chunk or merge. Atoms

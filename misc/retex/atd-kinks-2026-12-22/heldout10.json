@@ -1,0 +1,98 @@
+[
+ {
+  "file": "internal/customers/signals.go",
+  "atom": "rule_social_spike",
+  "decls": [
+   "(*Social).Spike",
+   "(*Signals).Baseline15"
+  ],
+  "confidence": "high",
+  "why": "Spike applies the >=3, >=3x baseline and 6-hour gap test; Baseline15 is a segment's n*baseline/4 share."
+ },
+ {
+  "file": "internal/ledger/journal.go",
+  "atom": "rule_money_exact_micro_units",
+  "decls": [
+   "(*Journal).Append"
+  ],
+  "confidence": "low",
+  "why": "Exact money lives in package money; the journal only books integer Amounts and Append's overflow guard leans on the rule's ranges."
+ },
+ {
+  "file": "internal/ledger/meters.go",
+  "atom": "rule_hosting_prorated_to_the_second",
+  "decls": [
+   "(*Meters).Add"
+  ],
+  "confidence": "high",
+  "why": "Add counts one second per tick at the billed size and nothing for a site box; the proration at billing is elsewhere."
+ },
+ {
+  "file": "internal/live/wait.go",
+  "atom": "specification_offer_speed_wait_and_strides",
+  "decls": [
+   "(*Game).waitReason"
+  ],
+  "confidence": "high",
+  "why": "waitReason returns offer after alert and before the other reasons via OfferOpenedSince."
+ },
+ {
+  "file": "internal/scenario/reader.go",
+  "atom": "api_strict_yaml_reader",
+  "decls": [
+   "Read",
+   "ReadFrom"
+  ],
+  "confidence": "medium",
+  "why": "Read and ReadFrom are the exported entry points of the strict reader (the checks are in read and walker.walk)."
+ },
+ {
+  "file": "internal/sim/queue.go",
+  "atom": "specification_contract_renewal_step",
+  "decls": [
+   "(*Game).due",
+   "type entry"
+  ],
+  "confidence": "high",
+  "why": "due queues the contract step in the billing class at sequence -1 before the billing; entry documents that order."
+ },
+ {
+  "file": "internal/sim/upcoming.go",
+  "atom": "rule_cash_timing_in_view",
+  "decls": [
+   "(*Game).Upcoming"
+  ],
+  "confidence": "high",
+  "why": "Upcoming builds the next 30 days' cash movements from the state."
+ },
+ {
+  "file": "internal/sim/upcoming.go",
+  "atom": "rule_hardware_ledger_entry_kinds",
+  "decls": [
+   "(*Game).Upcoming"
+  ],
+  "confidence": "medium",
+  "why": "Upcoming passes the service fees into the upcoming list, the rule's last clause."
+ },
+ {
+  "file": "internal/stream/messages.go",
+  "atom": "specification_v04_view_documents",
+  "decls": [
+   "type Frame",
+   "type Action"
+  ],
+  "confidence": "medium",
+  "why": "Frame carries hardware_rev and Action carries a rebuild's up_at, the stream's v0.4 parts."
+ },
+ {
+  "file": "internal/view/scenario.go",
+  "atom": "specification_v03_view_documents",
+  "decls": [
+   "ScenarioSegments",
+   "ScenarioObjectives",
+   "scenarioMode"
+  ],
+  "confidence": "medium",
+  "why": "They build the scenarios listing's v0.3 segments, accounts and objectives with their mode as written."
+ }
+]
