@@ -1,6 +1,7 @@
 # TODO
 
 - [ ] `refactor-version` skill: a first version, from arch_gm v0.5.1 and v0.5.2. Try it on the next refactor; its part for projects without exact reference outputs has never been run.
+- [ ] Shrink merged chunks in a build plan (they were 82 % of arch_gm v0.5.2's 23,000 words). Drafted in commit df072d8, branch `refactor-version-skill`, and held back: it needs a `doc-get shrink` command, and `chunk-cost actual`/`calibrate` must read the full chunks from git.
 - [ ] `architect` agent: built (agent in both ports, skill `structural-design`, wired into spec-writer, the plan model, `build-plan-authoring`, `wave-execution`, `milestone-archive`, `doc-tree-conventions`). Try it on arch_gm v0.5.2: the plan review, then the first wave-gate reviews; seed `specs/growth.md` from `design.md` §8 and §10. Open: whether the version-start design is worth running on Fable.
 - [ ] `data-steward` agent: drafted and wired, to review and try.
   - done: agent (Claude and OpenCode), `references/data-register.md`, `references/data-security-baseline.md`, skills `data-cold-start`, `data-preflight`, `data-post-task-sync`, `data-access-model-check`, `data-review`, leaders' skill `data-gating-protocol`; bound into coding-leader, coordination-leader, spec-writer, codebase-explorer, documentalist; README section

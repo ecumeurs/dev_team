@@ -305,7 +305,9 @@ resolves an open question; anything still open stays live.
   in `decisions.md` as decided in the owner's stead, and go on. It never
   covers a call that would be costly to reverse once built: a module or
   package boundary, which component owns which state, a persistence or
-  wire format, a public interface, the measure a release is judged by. Put
+  wire format, a public interface, the measure a release is judged by. Nor
+  does it cover a change to an acceptance item the user approved, however
+  small: its wording, its limit or how it is measured. Put
   each such call to the user as a question with your recommendation, make
   it a gate that blocks only the work depending on it, and go on with the
   rest. Send these questions together, so the user answers them in one

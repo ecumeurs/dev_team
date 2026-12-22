@@ -50,7 +50,7 @@ chunk into waves.
 | `documentalist` | One wave preflight per wave (a verdict per chunk), the architecture captures before any code, one post-task sync over the wave's diff. |
 | `data-steward` | Once per version: a data preflight on the draft plan, a post-task sync at the release gate. See "Data register". |
 | `ux-writer`, `spec-writer` | Clear the design gates and spec gaps that block chunks. |
-| The owner | Rules on gates, approves the plan, asks for each wave's merge into `main`. Rules on every call that would be costly to reverse once built, even when the plan was written under the owner's delegation. |
+| The owner | Rules on gates, approves the plan, asks for each wave's merge into `main`. Rules on every call that would be costly to reverse once built, and on every change to an acceptance item they approved (its wording, limit or method of measure included), even when the plan was written or is run under the owner's delegation. |
 
 ## What a plan holds
 
