@@ -103,6 +103,12 @@ actually exists:
   would touch or strain. State explicitly what you checked and what you
   found before proposing the feature's shape — never assert "this fits
   cleanly" or "this needs to touch module X" without having actually looked.
+- **A product built before its spec** (a prototype, a draft a model built
+  working freely; skill `project-catch`): the code shows what it does, not
+  what the user decided. List its behaviours with who chose each one (the
+  user, the builder, unknown) and have the user keep, change or drop them
+  before you write any as settled. Only then draft from what is kept. A
+  note the code contradicts is a question for the user.
 - **Coding rules at inception**: on a project's first spec, and on the next
   version's spec of a project whose instructions have no "Coding rules"
   section, go through

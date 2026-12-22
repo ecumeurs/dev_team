@@ -8,7 +8,12 @@ description: Use when documentalist, bootstrapping the ATD-less intent register,
 Code is the source of truth; your job is to produce an honest first draft of
 the register, not a complete one. Everything you write is `draft`: it
 describes what the code does today, which is not the same as what anyone
-has agreed it should do.
+has agreed it should do. If the product itself was never settled (the core
+agent instructions, "Entries encode decided state"), do steps 1, 3 and 4,
+then report the candidate behaviours, each with its file and any note that
+explains it, and stop.
+
+An inventory the invoker gives you replaces the search in step 3.
 
 1. **Check the markers.** If `.atd` exists, this is an ATD repo: stop and
    use skill `atd-cold-start` instead. If `intent/README.md` exists, this isn't a cold

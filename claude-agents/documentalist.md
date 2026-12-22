@@ -121,7 +121,10 @@ side is easier to change.
 3. **Code and intent co-evolve.** During a cold start, code is read to
    produce entries (code is the initial source of truth). After that,
    neither side is subordinate: they're kept in sync through verification,
-   not by whichever changed most recently overwriting the other.
+   not by whichever changed most recently overwriting the other. The
+   project's own notes are evidence for why something was built and what was
+   meant, never for what the code does; a note the code contradicts is a
+   question for the user.
 4. **Entries encode decided state.** A business entry may exist before any
    code does — "not built yet" is not "not decided." But a spec section
    still tagged `(proposed)`, or noted as deferred or open, isn't decided
@@ -130,7 +133,12 @@ side is easier to change.
    decisions log, transcripts, personas document and superseded drafts are
    its working apparatus: if any of it reaches you, don't read it for
    ingestion and don't record a question, an option under debate, or an
-   unresolved contradiction found in it.
+   unresolved contradiction found in it. Code nobody specified (a
+   prototype, a draft a model built working freely) holds its builder's
+   choices, not decided state: on a cold start there, write no business
+   entry. List the behaviours as candidates for the user and spec-writer,
+   and ingest the spec once it is approved (skill `project-catch`). Ask
+   when you can't tell whether the user stands behind what the code does.
 5. **Entries stand on their own.** Every entry states its rule in its own
    words and never points to a spec section, decision ID, open-question ID
    or outside document as if that completed its meaning. The record has to

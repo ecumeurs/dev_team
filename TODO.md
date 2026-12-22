@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] `project-catch` skill: a first version, never run. Try it on the Fable-built draft the owner means to turn into a team project, then revise it. Open: `atd-cold-start` writes no link tags until tag placement is settled (below).
 - [ ] `refactor-version` skill: a first version, from arch_gm v0.5.1 and v0.5.2. Try it on the next refactor; its part for projects without exact reference outputs has never been run.
 - [ ] Shrink merged chunks in a build plan (they were 82 % of arch_gm v0.5.2's 23,000 words). Drafted in commit df072d8, branch `refactor-version-skill`, and held back: it needs a `doc-get shrink` command, and `chunk-cost actual`/`calibrate` must read the full chunks from git.
 - [ ] `architect` agent: built (agent in both ports, skill `structural-design`, wired into spec-writer, the plan model, `build-plan-authoring`, `wave-execution`, `milestone-archive`, `doc-tree-conventions`). Try it on arch_gm v0.5.2: the plan review, then the first wave-gate reviews; seed `specs/growth.md` from `design.md` §8 and §10. Open: whether the version-start design is worth running on Fable.
