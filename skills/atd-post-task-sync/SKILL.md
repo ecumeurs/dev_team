@@ -11,12 +11,13 @@ evidence supports it.
 
 1. **Scope the change.** Use `git diff`/`git log` (via bash) or whatever
    file list the handoff gives you to know what code actually moved.
-2. **Bidirectional coverage check.** Run `atd check <base>...HEAD`, where
-   `<base>` is the commit the task or wave started from. Plain `atd check`
-   sees only unstaged changes: after a commit it prints "No atoms found" and
-   exits 0, which is not a pass. A range leaves out uncommitted work, and
-   atoms linked only from changed test files: look those up from their
-   `@test-link` tags. Add
+2. **Coverage check.** Run `atd check --since <base>`, where `<base>` is the
+   commit the task or wave started from. It lists the atoms whose tagged
+   declarations or atom files changed, the links the change removed, and the
+   bad tags it added. Exit 3 means nothing was checked: wrong base, or no
+   linked code in the change. Say which; it is not a pass. Exit 2 means a tag
+   this change added is wrong: fix it (step 4). Quote the "Scope:" line in
+   your report. Add
    `--semantic` for an LLM compliance verdict per `@spec-link` (slower, use
    it before promoting an atom to STABLE, not on every routine sync).
 3. **For every atom the diff touches:** `atd trace <atom_id> --summary`
@@ -30,8 +31,18 @@ evidence supports it.
      (see Lifecycle in the ATD manual,
      `~/.local/share/dev_team/references/atd-atoms.md`).
    - **Missing link** — code clearly implements an atom but carries no
-     `@spec-link`/`@test-link`. Confirm via `atd map --file <path> --atom
-     <id>`, then add the tag with `atd update --spec-link <id>,<file>`.
+     `@spec-link`/`@test-link`. Add it with `atd links add <id>
+     <file>:<declaration>` (`--test` for a test), once per declaration.
+   - **Bad tag** — `atd check` names a tag this change added that is
+     file-wide, names no atom, or links a type code never links. Read the
+     code. Move a file-wide tag with `atd links move <file> --atom <id> --to
+     <declaration>`; fix a mistyped ID; replace a REQUIREMENT, USER_STORY,
+     VISION or CONTRACT tag with one to the rule or architecture atom the
+     code serves. When you can't tell which declaration or atom is meant,
+     report it. Leave tags that predate the change alone.
+   - **Removed link** — the change deleted a tag or its declaration. If the
+     atom has none left, either the behaviour is gone, which is drift, or
+     the code moved without its tag, which is a missing link.
    - **No atom exists at all** — new code with no plausible parent. If the
      leader ran the atd-architecture-capture skill during planning, this
      should be the exception (an emergent decision made mid-implementation,

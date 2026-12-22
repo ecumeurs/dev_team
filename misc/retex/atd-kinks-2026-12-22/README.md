@@ -60,3 +60,46 @@ an excluded type and an unknown ID; edit two passages of one atom, then a
 missing and a repeated one; run the old and new `check --full` on both
 fixtures; score any tag mover on the held-out labels; read its notes against
 its code. Then `project-catch`.
+
+## Result (2026-12-22)
+
+Fable built it in two rounds, nine commits (94c6461 to 2b058cf), now on
+atd's local `main`. The second round closed two gaps found here: the first
+declaration of a file could not be tagged, and `check --since` ignored
+removed links. At the owner's request it also wrote readers for TS/JS, PHP
+and C/C++. Its own notes: `FABLE_NOTES.md` in atd.
+
+Checked independently, with no network where it matters:
+
+- **Tags:** right declaration in the eight languages tried; moves, renames and
+  header comments give no false result; the hook refuses all three kinds of
+  bad tag.
+- **Check:** on the 26 replayed syncs, from their real base, `--whole-files`
+  finds every valid linked atom (3,623; the one left over is a tag naming no
+  atom). The default finds 3,173, since it goes by changed declaration.
+- **Edits:** 150 of 150 on real atoms byte-exact; missing, repeated and
+  half-wrong edits write nothing.
+- **Readers against tree-sitter:** own PHP 3,973 of 3,973, PHP libraries 1,388
+  of 1,407, TypeScript 2,238 of 2,241, JavaScript 650 of 670, C 1,874 of
+  1,875, own C++ 98 of 98, library C++ at least 1,257 of 1,600. No inserted
+  tag was found on a wrong declaration; the misses fall back to the
+  enclosing one, or to file-wide.
+- **Regressions:** no atom lost coverage on arch_gm, retro-hamsters-ds,
+  infinite_flow and startup_2.
+- **Moving old tags:** 2 of 20 labels, none of the 10 held out, none wrong. It
+  moves a tag only when the file has one candidate.
+
+Open: `typedef struct ui_list { … }` with function-pointer members is shown
+under a member's name; `--set` still cuts a list at its first comma.
+
+## Switching over
+
+Do these together, between two arch_gm waves:
+
+1. Build and install atd from its `main`.
+2. Merge the prompt changes (branch `atd-new-commands`).
+3. `atd init --upgrade` in each active project, for the new pre-commit hook.
+   Look at the existing hook first: it is overwritten.
+4. Plain `atd check` now exits 3 on a clean tree, so change its callers:
+   `atd:check` in infinite_flow and infinite-flow-lib `package.json`, and
+   `make check` in writer. `atd check --full` keeps the old exit 0.

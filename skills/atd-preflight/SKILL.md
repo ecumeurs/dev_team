@@ -72,9 +72,9 @@ what existing code will be modified/removed). Re-run the check against
 reality, not just the task description.
 
 1. **Map the actual targets.** For every file the leader identified as
-   in-scope, `atd map --file <path>` (no `--atom`) to surface existing
-   `@spec-link` candidates already tied to that file, and `atd map --file
-   <path> --new` for files with no plausible existing match.
+   in-scope, `atd links <path>` lists its declarations and the atoms each
+   one links, and marks file-wide tags. For a file with no tags, `atd map
+   --file <path>` proposes matching atoms.
 2. **Trace blast radius on anything that matched.** For every atom found
    linked to an in-scope file, `atd trace <atom_id> --summary` — this is
    ATD's own mandatory pre-change step, not optional diligence. Read the
@@ -103,7 +103,7 @@ the full D1/D2 pair, but it must still give you a peek before proceeding —
 skipping ATD entirely on the fast path is exactly the kind of unchecked blast
 radius your role exists to catch. Collapse D1+D2 into one lightweight call:
 
-1. `atd map --file <path>` (the file is already known — the leader's whole
+1. `atd links <path>` (the file is already known — the leader's whole
    premise on this path is that the target is obvious) plus one `atd search
    --query "<short task description>"`, after `atd index --mode all`, as a
    cheap cross-check.

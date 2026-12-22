@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] `project-catch` skill: a first version, never run. Try it on the Fable-built draft the owner means to turn into a team project, then revise it; atd itself comes first, after the Fable run (`misc/retex/atd-kinks-2026-12-22/`). Open: `atd-cold-start` writes no link tags until tag placement is settled (below).
+- [ ] `project-catch` skill: a first version, never run. Try it on the Fable-built draft the owner means to turn into a team project, then revise it; atd itself comes first, after the Fable run (`misc/retex/atd-kinks-2026-12-22/`).
 - [ ] `refactor-version` skill: a first version, from arch_gm v0.5.1 and v0.5.2. Try it on the next refactor; its part for projects without exact reference outputs has never been run.
 - [ ] Shrink merged chunks in a build plan (they were 82 % of arch_gm v0.5.2's 23,000 words). Drafted in commit df072d8, branch `refactor-version-skill`, and held back: it needs a `doc-get shrink` command, and `chunk-cost actual`/`calibrate` must read the full chunks from git.
 - [ ] `architect` agent: built (agent in both ports, skill `structural-design`, wired into spec-writer, the plan model, `build-plan-authoring`, `wave-execution`, `milestone-archive`, `doc-tree-conventions`). Try it on arch_gm v0.5.2: the plan review, then the first wave-gate reviews; seed `specs/growth.md` from `design.md` §8 and §10. Open: whether the version-start design is worth running on Fable.
@@ -60,4 +60,5 @@
   - wired into the wave gate and the release gate (wave-execution, build-plan model), and run by coding-leader before closing outside waves; the reviewer pass reads its report instead of re-deriving the numbers
   - pilot first: run the tool set on the three-way run's checkpoints (A, B, C) to calibrate rules and noise before any project adopts it
   - after run A ends
-- [ ] Link-tag placement and atd's place in the team (owner, 2026-12-14, paused): no file-wide `@spec-link`/`@test-link`, placement by deterministic tooling, not prompts. `atd place` was built (`~/work/atd` branch `feat/atd-place`) and pulled for rework. Retex, measurements and resume order: `misc/retex/atd-place-2026-12-14/README.md`.
+- [ ] arch_gm's 2,255 file-wide tags (and startup_2's 325, retro-hamsters-ds's 442): `atd links move` places only the ones with a single candidate. Decide whether to clear the rest, and how.
+- [ ] Link-tag placement and atd's place in the team (owner, 2026-12-14; the tooling half was done by the Fable run of 2026-12-22): no file-wide `@spec-link`/`@test-link`, placement by deterministic tooling, not prompts. `atd place` was built (`~/work/atd` branch `feat/atd-place`) and pulled for rework. Retex, measurements and resume order: `misc/retex/atd-place-2026-12-14/README.md`.

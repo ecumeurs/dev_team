@@ -178,7 +178,8 @@ for anything that slips past planning, once implementation catches up
    something tentative.
 10. **Verify the batch.** `atd weave`, `atd lint` (structural + CONTRACT-
     uniqueness), `atd crawl --gaps` (should show zero orphaned STABLE atoms —
-    everything you touched here is DRAFT), `atd check --full`. On a
+    everything you touched here is DRAFT), `atd check --full` (types that
+    code never links show `N/A`). On a
     cold-start ingestion, expect 0 impl/0 test links — that's correct for a
     pre-code project, not a defect to fix. On a milestone refinement, don't
     expect zero — read the actual numbers, and if links look stale relative

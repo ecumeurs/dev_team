@@ -61,18 +61,19 @@ search in step 2.
    project's stated purpose and what the code evidently does. Create no
    CONTRACT atom: list candidate guarantees in your report. `atd lint`
    reports the missing CONTRACT until a human settles one; say so.
-7. **Don't tag the code.** `atd update --spec-link` writes at the top of the
-   file, and a file-wide tag is not allowed. Until `atd` can write a tag on
-   its declaration, name the implementing file and symbol in the atom's
-   TECHNICAL INTERFACE, and report the code as untagged.
+7. **Tag what you extracted from.** For each atom, tag the declarations you
+   read it from, and the tests that check it, with `atd links add <id>
+   <file>:<declaration>` (`--test` for a test). Tag no others. If the code
+   already has file-wide tags, leave them and report how many
+   `atd links --problems` lists.
 8. **Verify the extraction, don't just dump it.** Run, in order:
    `atd weave`, `atd audit` (bloat + collision detection across the new
    atoms), `atd congruence --target <atom_id>` for any atom whose parents/
    dependents/tag-siblings look suspicious, `atd lint` (structural
    validation — required fields, enum values, broken `[[id]]` references),
    `atd crawl --gaps` (orphan STABLE atoms — shouldn't exist yet since
-   everything starts DRAFT, but check anyway). Skip `atd check --full`: with
-   no tags yet, it reports every atom.
+   everything starts DRAFT, but check anyway), `atd check --full` (atoms
+   left without an implementation or tests).
 9. **Leave atoms at DRAFT (or REVIEW at most).** Cold-start extraction never
    self-promotes to STABLE. Extracted atoms describe what the code currently
    does, not what's been reviewed and approved as the durable spec — that

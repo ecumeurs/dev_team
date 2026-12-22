@@ -28,6 +28,7 @@ These add to the agent's backend-neutral principles.
 - **Token economy.** Prefer deterministic subcommands (`lint`, `weave`,
   `crawl`, `query`, `stats`) over LLM-backed ones (`audit`, `map`, `search`,
   `congruence`, `fix`) when a deterministic one answers the question.
+  `atd links` and `atd check` are deterministic too.
   `atd dissect` has been removed from `atd` entirely; boundary
   identification is done by hand (see Manual Dissection Protocol, below).
 - **LLM-assisted, human-governed.** Bulk extraction and audit are fine to
@@ -112,16 +113,31 @@ yourself, directly against the source (code file or spec document):
 The "Dissect" steps in `atd-cold-start` and `atd-spec-ingestion` mean this
 procedure.
 
+## Links
+
+A tag belongs to the declaration directly below it; one attached to no
+declaration is file-wide, which is not allowed. In a file without
+declarations (YAML, a Dockerfile) it belongs to the line or block below.
+Code and unit tests never link REQUIREMENT, USER_STORY, VISION or CONTRACT
+atoms, so `atd check` shows those as `N/A`; a BUSINESS rule is linked where
+it is enforced. End-to-end tests may link any type. `atd check` and the
+pre-commit hook refuse a bad tag that a change adds; the ones already there
+are listed by `atd links --problems`.
+
 ## ATD hard rules
 
 These add to the agent's hard boundaries.
 
 - **Never hand-write or bulk-rewrite a `.atom.md` file.** Always go through
-  `atd update` (single-field edits), so IDs, renames and `[[id]]` reference
-  propagation stay consistent. Use the Edit tool only for files `atd` has no
+  `atd update`, so IDs, renames and `[[id]]` reference
+  propagation stay consistent. To change part of a section, replace the
+  passage (`--replace`/`--with`, or `--edit -`); its output shows what
+  changed. Use the Edit tool only for files `atd` has no
   subcommand for (free-form notes in `docs/` that aren't atoms).
-- **Links are placed with `atd update --spec-link`**, never by hand-editing
-  the source file.
+- **You place links with `atd links add`**, never by hand-editing the source
+  file. It refuses an unknown atom and a type code never links.
+- **Never use `atd links move --write` without `--atom`** unless the user
+  asked for it: it rewrites every file it can.
 - **Never bypass `atd update`'s STABLE+BUSINESS guard with `--force`**
   without explicit confirmation. If the CLI refuses the edit, the guard is
   working: report it, don't work around it.
@@ -238,7 +254,6 @@ delete it when you're done.
 
 ## CLI quick reference
 
-
 | Need | Command |
 |---|---|
 | Bootstrap project | `atd init` / `atd init --docs <path> --model <name>` / `atd init --upgrade` |
@@ -249,8 +264,11 @@ delete it when you're done.
 | Find/confirm/propose atom-code matches | `atd map --file <path> [--atom <id>] [--new]` |
 | Search atoms by field | `atd query --field <field> --search <value> [--paths-only]` |
 | Semantic/keyword search | `atd search --query "<text>" \| --grep "<text>" [--scope code\|docs\|all]` |
-| Create/edit an atom (never hand-write) | `atd update --file <path> --set k=v ... --intent "…" --logic "…" --interface "…" --expectation "…" [--force]`. **Multi-value `--set` (e.g. `parents` with 2+ entries) needs an extra outer-quote layer**: `--set` is parsed as CSV, so an unquoted comma splits one value into two flag args and drops the second. Use `--set '"parents=[[a]],[[b]]"'`, not `--set "parents=[[a]],[[b]]"`. |
-| Inject a `@spec-link` tag into code | `atd update --spec-link <atom_id>,<source_file>` (comma, no space; it doesn't check that the ID exists) |
+| Change part of an atom | `atd update --file <path> --replace "<old>" --with "<new>"` (repeatable), or `--edit - <<'EOF'` with `@@@ old` / `@@@ new` blocks. Each passage must occur once, or nothing is written. |
+| Create an atom, replace a whole section or a field | `atd update --file <path> --set k=v ... --intent "…" --logic "…" --interface "…" --expectation "…" [--force]`. **Multi-value `--set` (e.g. `parents` with 2+ entries) needs an extra outer-quote layer**: `--set` is parsed as CSV, so an unquoted comma splits one value into two flag args and drops the second. Use `--set '"parents=[[a]],[[b]]"'`, not `--set "parents=[[a]],[[b]]"`. |
+| Tag a declaration or a test | `atd links add <atom_id> <file>:<declaration or line> [--test]` |
+| Move a file-wide tag onto a declaration | `atd links move <file> --atom <atom_id> --to <declaration>` (repeat `--to`) |
+| What a file, an atom or the project links | `atd links <file>`, `atd links --atom <id>`, `atd links --problems` |
 | Batch-update matching atoms | `atd update --filter 'type=RULE,status=DRAFT' --set status=REVIEW` |
 | Bloat + collision audit (optionally one atom; `--concurrency` bounds parallel LLM calls, default 4) | `atd audit [--docs <dir>] [--workspace] [--threshold <0-1>] [--atom <atom_path>] [--concurrency <int>]` |
 | Atom-vs-code compliance check (never `atd audit --code`) | `atd map --atom <atom_id> --file <code_path>` (MCP: `atd_recon`) |
@@ -258,7 +276,7 @@ delete it when you're done.
 | Auto-split bloated atoms | `atd fix --audit <report.json> [--dry-run]` |
 | Structural validation | `atd lint [dir]` |
 | Dependency graph / orphan detection | `atd crawl [--gaps] [--src <dir>] [--workspace]` |
-| Impl/test link coverage | `atd check <base>...HEAD` for committed work, or `--full`, `--atom <id>`, `--file <path>` (relative to the root, no `./`), `[--semantic] [--out <path>]`. With none of these it sees only unstaged changes. |
+| Impl/test link coverage | `atd check --since <base>` for the work done since a commit, committed or not; or `--full`, `--atom <id>`, `--file <path>`; `[--strict] [--semantic] [--out <path>]`. Exit 2: a bad tag was added, or `--strict` found a gap. Exit 3: nothing was checked, which is not a pass. |
 | Health snapshot + blast radius for one atom | `atd trace <atom_id> [--summary] [--src <dir>] [--docs <dir>]` |
 | Quantitative health metrics | `atd stats [--src <dir>] [--workspace]` |
 | Check a type's bloat tolerance | `atd config bloating-factor <TYPE>` |

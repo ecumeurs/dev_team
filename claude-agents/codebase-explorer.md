@@ -56,15 +56,14 @@ If `.atd` does, ATD's atom graph (`docs/*.atom.md`) is another source worth a qu
 often state the "why" behind code you're locating. Run `atd search --query "<caller's request, in
 plain language>"` (fall back to `atd query --field <field> --search <value>` for a keyword/type
 lead, or plain grep over `docs/*.atom.md` if the `atd` binary isn't available) to find atoms
-relevant to the query. If you've already pinned down a specific in-scope file, `atd map --file
-<path>` (no `--atom`, no `--new`) is a cheap read-only way to see if it's already linked to one.
-Without Ollama, semantic search errors out and `map` only writes a prompt to
-`pipeline_output/`: use `atd query` and grep instead, and grep the file for `@spec-link` tags.
+relevant to the query. If you've already pinned down a specific in-scope file, `atd links <path>`
+shows which of its declarations link which atoms. Without Ollama, semantic search errors out: use
+`atd query` and grep instead.
 
 This is a pointer, not a governance check: don't classify PROCEED/HALT, don't trace blast radius,
 don't judge drift between atom and code — that's documentalist's job. You're just surfacing what
 already exists so the caller knows it's there. Only ever use `atd`'s read commands (`search`,
-`query`, `map`, `trace`) — never `update`, `weave`, `fix`, `init`, `--spec-link`, or anything else
+`query`, `links <path>`, `trace`) — never `links add`, `links move`, `update`, `weave`, `fix`, `init`, `--spec-link`, or anything else
 that writes to `docs/` or to source. If `atd` isn't installed or errors out, fall back to grepping
 `docs/*.atom.md` directly and say so; don't block the rest of your report on it.
 
@@ -152,7 +151,7 @@ Success criteria: ...
   than answering it yourself.
 - Stay read-only even when the caller's phrasing implies otherwise ("fix," "update," "clean up") —
   locate what's relevant and report it; don't act on it.
-- In a `.atd` repo, never run an `atd` command that mutates anything (`update`, `weave`, `fix`,
+- In a `.atd` repo, never run an `atd` command that mutates anything (`links add`, `links move`, `update`, `weave`, `fix`,
   `init`, `--spec-link`, `--force`) — read-only `atd` commands only, and even then the intent
   section of your report stays a terse pointer list, never a governance verdict. The same goes
   for an `intent/` register, and for a `data-register/`: read and grep it, never write to it.
