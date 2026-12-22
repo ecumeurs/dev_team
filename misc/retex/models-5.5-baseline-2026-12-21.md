@@ -75,3 +75,32 @@ $15.59–$39.07).
 - Signals that don't need volume: gate fixes, golden changes, architect DRIFT
   traced to a builder, stops and questions (Opus 5.6 can be over-cautious),
   details missing from builder reports (Sonnet 5.6), contexts over 300k.
+
+## First look at 5.6 (2026-12-22, provisional)
+
+The sample is still small, so the owner draws no conclusion yet. Transcripts
+from 2026-12-15 to 2026-12-22 13:16 UTC, in arch_gm, db_audit_gm and
+retro-hamsters-ds, sorted by the model stamped on each turn. Every wave driver
+was still on Opus 5.5, so no wave is all-5.6.
+
+| chunks built only by chunk-builder | chunks | median | range | median ctx |
+|---|---:|---:|---:|---:|
+| 5.5, all three projects | 61 | $1.10 | 0.15–5.63 | 102k |
+| 5.6, all three projects | 13 | $1.33 | 0.30–4.32 | 151k |
+| 5.5, arch_gm waves 7–10 | 12 | $1.76 | 0.40–4.67 | 157k |
+| 5.6, arch_gm waves 11–12 | 5 | $2.00 | 0.44–2.86 | 216k |
+
+- Cost: no difference that can be told apart from the 5.5 range, in any role.
+- Way of working, in nearly every role: more tool calls per turn (builders 1.04
+  → 1.38, architects 1.04 → 2.59), more output per turn, larger contexts
+  (architect median 100k → 244k).
+- Quality: no 5.6 chunk handed to a senior, no golden moved, two chunks fixed
+  after merging. Four of the 13 had not been through a wave gate.
+- To watch: chunks over 1,100 added lines, median $2.67 and 257k of context on
+  5.6 (5 chunks) against $1.31 and 126k on 5.5 (13, some of them cheap moves).
+- arch_gm's first-server slowdown: about 8 points of wave 11's 9.9 % were
+  already in wave 10's code, built on 5.5.
+- `opus` resolves by Claude Code version: 2.1.353 gives Opus 5.5, 2.1.354 and
+  later Opus 5.6. `/clear` keeps the old process; quit and restart `claude`.
+
+Look again after two or three waves with a 5.6 driver.
