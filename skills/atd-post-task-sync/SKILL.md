@@ -12,9 +12,13 @@ evidence supports it.
 1. **Scope the change.** Use `git diff`/`git log` (via bash) or whatever
    file list the handoff gives you to know what code actually moved.
 2. **Coverage check.** Run `atd check --since <base>`, where `<base>` is the
-   commit the task or wave started from. It lists the atoms whose tagged
+   commit the task or wave started from. It compares that commit with the
+   current tree, so check out an older change before you check it. It lists
+   the atoms whose tagged
    declarations or atom files changed, the links the change removed, and the
-   bad tags it added. Exit 3 means nothing was checked: wrong base, or no
+   bad tags it added. When it says that changed declarations carry no tag,
+   list them with `--untagged`: they are where to look for missing links.
+   Atoms it reports as linked elsewhere in the changed files need no review. Exit 3 means nothing was checked: wrong base, or no
    linked code in the change. Say which; it is not a pass. Exit 2 means a tag
    this change added is wrong: fix it (step 4). Quote the "Scope:" line in
    your report. Add
