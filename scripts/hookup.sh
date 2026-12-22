@@ -105,6 +105,8 @@ ensure_link "$REPO_DIR/scripts/agent-stats.py"   "$HOME/.local/bin/agent-stats" 
 
 # fedit: the command agents edit a file with when they read it through Bash.
 ensure_link "$REPO_DIR/scripts/fedit.py"         "$HOME/.local/bin/fedit"                       "fedit"           || failed=1
+# atd-retag: moves a project's old file-wide link tags onto declarations, run by the owner.
+ensure_link "$REPO_DIR/scripts/atd-retag.py"     "$HOME/.local/bin/atd-retag"                   "atd-retag"       || failed=1
 # chunk-cost: projected chunk and lane costs of a build plan, and its check.
 ensure_link "$REPO_DIR/scripts/chunk-cost.py"    "$HOME/.local/bin/chunk-cost"                  "chunk-cost"      || failed=1
 
