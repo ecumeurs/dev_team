@@ -10,6 +10,9 @@ Each ends at a stop for the owner. No code changes in either phase; a probe
 runs in a scratch worktree and is removed. Commit your documents where the
 version's spec work is committed.
 
+When the version's goal is to restructure existing code with its behaviour
+unchanged, load skill `refactor-version` too.
+
 Read first: `specs/architecture.md`, `specs/growth.md`, the project's
 coding rules, the roadmap entries the version touches, and the record of
 the last version that changed the structure (its design, its wave log's

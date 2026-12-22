@@ -9,7 +9,8 @@ You run the plan; you don't write it. The model is
 `~/.local/share/dev_team/references/build-plan-model.md`: read it once per
 session before the first wave action, then the plan's header, gates table,
 waves table and workflow deltas. Read a chunk's full text only when you
-brief it.
+brief it. When the version's goal is to restructure existing code with its
+behaviour unchanged, load skill `refactor-version` too.
 
 What stays yours: the wave log, the execution state in the plan (each
 chunk's **Status** and **Record** lines, the waves table's Status column, a

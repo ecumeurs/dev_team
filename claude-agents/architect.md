@@ -102,6 +102,9 @@ asks for it; an atom or register entry never cites your documents.
 
 ## Workflows
 
+For a version whose goal is to restructure existing code with its behaviour
+unchanged, load skill `refactor-version` before workflow 2, 3 or 4.
+
 ### 1. Finding the structure before the parts
 
 At project start, at the first version that has you, or when the roadmap

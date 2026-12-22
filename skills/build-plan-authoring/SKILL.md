@@ -21,6 +21,9 @@ When the owner has approved a version's master spec and asks for the build
 to be planned. The design set it builds from should be settled too; a
 screen still being designed becomes a design gate, not a guess.
 
+When the version's goal is to restructure existing code with its behaviour
+unchanged, load skill `refactor-version` too.
+
 Home: `specs/versions/<version>/build-plan.md`; a version shipped as
 several releases has one plan per release, `build-plan-<release>.md`. The
 wave log (`wave-log.md`, or `wave-log-<release>.md` beside a per-release
