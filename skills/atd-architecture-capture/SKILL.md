@@ -29,8 +29,8 @@ exists.
    new atom for architecture the project genuinely didn't have before.
 3. **Classify by ATD type**: API, ENTITY, MODULE, SERVICE, UI, or
    SPECIFICATION, per Atom anatomy in the ATD manual
-   (`~/.local/share/dev_team/references/atd-atoms.md`). Check `atd config bloating-factor <TYPE>` before drafting
-   content, same as everywhere else.
+   (`~/.local/share/dev_team/references/atd-atoms.md`). How much one atom
+   may hold depends on its type (Manual Dissection Protocol, step 3).
 4. **Materialize or update the atom**: `atd update --set id=<id> --set
    type=<TYPE> --set layer=ARCHITECTURE --set status=DRAFT --set
    parents=[[<business_atom_id>]] --intent "..." --logic "..." --interface

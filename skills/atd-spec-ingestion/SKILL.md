@@ -6,7 +6,7 @@ description: Use when documentalist is handed a spec-writer master spec (initial
 # ATD Spec Ingestion
 
 Neither cold-start extraction nor post-task sync fits this case cleanly:
-cold-start assumes code to `roadmap` and manually dissect; post-task sync
+cold-start assumes code to dissect; post-task sync
 assumes a git diff. Here the input is a finished (or "finished-for-now")
 master spec document from spec-writer — sometimes on a project with no code
 yet (cold-start extraction), sometimes mid-project, where spec-writer has
@@ -99,9 +99,8 @@ for anything that slips past planning, once implementation catches up
    lint` enforces the CONTRACT-uniqueness rule and will catch a violation,
    but check this yourself before running lint, not after.
 5. **Dissect the relevant spec sections manually.** Run the Manual Dissection
-   Protocol (ATD manual) directly against the spec document —
-   `atd dissect` no longer exists, so there's no shortcut even though it used
-   to accept `.md` files. On cold-start, that's the whole document; on a
+   Protocol (ATD manual) directly against the spec document. On cold-start,
+   that's the whole document; on a
    milestone refinement, focus on the sections spec-writer's handoff flagged
    as new or changed (step 2) — re-reading the full doc for context is fine,
    but don't re-materialize sections that haven't moved. Read the section
@@ -110,8 +109,9 @@ for anything that slips past planning, once implementation catches up
 6. **Classify by content, not by section position.** Map spec sections to
    atom types deliberately: scope/mechanics → `REQUIREMENT`; a workflow the
    end user walks through → `USER_STORY`; a single invariant or constraint →
-   `RULE`; narrative "why" context → `DOMAIN`. Check `atd config
-   bloating-factor <TYPE>` before writing — `RULE` (~0.8) must be one
+   `RULE`; narrative "why" context → `DOMAIN`. A spec section about tooling
+   gets no atom unless it states a business requirement (principle 7,
+   business facts only). `RULE` must be one
    constraint per atom, so a spec paragraph covering three related rules
    needs three RULE atoms, not one; `USER_STORY`/`REQUIREMENT` narrative
    tolerance is looser but still isn't a license to dump the whole section
@@ -139,13 +139,10 @@ for anything that slips past planning, once implementation catches up
    BUSINESS-layer (it will be both here), the same STABLE+BUSINESS `--force`
    guard applies as everywhere else: don't bypass it without explicit
    confirmation from whoever invoked you.
-   - **Multi-parent atoms:** `--set` is parsed by pflag as CSV, so an
-     unquoted comma inside a value (e.g. `--set parents=[[a]],[[b]]`) gets
-     silently split into two flag values and the second one — lacking a
-     `key=`, is silently dropped. **Wrap the entire `key=value` pair in one
-     extra layer of double quotes** to keep commas inside a single CSV field:
-     `--set '"parents=[[a]],[[b]]"'`. Verify with a re-read of the file after
-     any multi-parent `--set`, don't assume it landed.
+   - **Multi-parent atoms:** write the list in one pair of brackets,
+     `--set 'parents=[[[a]], [[b]]]'`. Without them (`parents=[[a]],[[b]]`)
+     the second parent is dropped in silence. Re-read the file after any
+     multi-parent `--set`.
 8. **Still no `@spec-link`/`@test-link`, ARCHITECTURE/IMPLEMENTATION atoms,
    or `atd map` from this workflow — even once code exists.** Originating
    downstream atoms or links is coding-leader's job (via atd-cold-start/
@@ -184,17 +181,8 @@ for anything that slips past planning, once implementation catches up
     pre-code project, not a defect to fix. On a milestone refinement, don't
     expect zero — read the actual numbers, and if links look stale relative
     to the atoms you just touched, that's the drift-check flag from step 8,
-    not something to fix yourself here. `atd audit` is optional supporting
-    evidence here, not authoritative: its bloat/collision detection is
-    LLM-backed, and dense BUSINESS-layer prose plus a misconfigured or weak
-    embedding provider can produce noisy false positives on both bloat and
-    collision detection. Before trusting an `audit` verdict enough to act on
-    it (e.g. running `atd fix` or merging atoms), sanity-check the embedding
-    routing (`atd config list` — the task named for embeddings, typically
-    `embed`, should point at an actual embedding model, not a chat model) and
-    spot-check a couple of flagged pairs by reading the atoms yourself.
-    Report a flagged-but-unfixed `audit` finding as-is rather than acting on
-    a signal you don't trust.
+    not something to fix yourself here. Reread the batch yourself for
+    overlapping or compound atoms: no command detects them.
 11. **Leave everything at DRAFT.** Same as cold-start: this is a first
     honest draft (or honest revision) of the BUSINESS layer, not a reviewed,
     human-approved spec. Do not self-promote to REVIEW or STABLE, and do not

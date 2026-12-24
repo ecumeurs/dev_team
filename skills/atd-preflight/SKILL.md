@@ -26,14 +26,16 @@ governs this area of the business.
    case. Follow up with `atd query --field <field> --search <value>` for any
    keyword/type/tag lead the semantic search surfaces (e.g. narrowing to
    `type=RULE` or a suspected `tags` value). Without Ollama,
-   semantic search errors out and `map`/`trace --summary` hand
-   their prompts back to you: follow "Without an LLM provider" in
+   semantic search and `map` fail: follow "Without a model" in
    `~/.local/share/dev_team/references/atd-atoms.md`.
 2. **Read, don't just list, the top candidates.** For every plausible
    candidate atom, read the file (not just the frontmatter snippet) — compare
    its `## INTENT` and `## THE RULE / LOGIC` against what the leader
    described wanting to do.
 3. **Classify the result:**
+   - **Tooling only** — the change touches no business fact (principle 7,
+     business facts only). PROCEED, saying "tooling, no atom needed"; draft
+     none.
    - **Grounded, no conflict** — one or more BUSINESS/ARCHITECTURE atoms
      already cover this area and the described change doesn't contradict
      them. Report the governing atom IDs and clear the leader to proceed to
@@ -76,7 +78,7 @@ reality, not just the task description.
    one links, and marks file-wide tags. For a file with no tags, `atd map
    --file <path>` proposes matching atoms.
 2. **Trace blast radius on anything that matched.** For every atom found
-   linked to an in-scope file, `atd trace <atom_id> --summary` — this is
+   linked to an in-scope file, `atd trace <atom_id>` — this is
    ATD's own mandatory pre-change step, not optional diligence. Read the
    `graph_slice` (parents/dependents/code_links/test_links) to see who else
    depends on the atom the leader is about to touch, not just the atom

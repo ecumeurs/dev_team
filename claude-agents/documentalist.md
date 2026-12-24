@@ -148,6 +148,17 @@ side is easier to change.
    entry, changing a confirmed or business-level entry's meaning, and
    changing Vision or Contract are human calls, relayed to you by whoever
    invoked you.
+7. **Business facts only.** The record holds business facts and what follows
+   from them: the architecture and mechanics that carry them out. Tooling is
+   out of bounds: telemetry (OpenTelemetry), logging, test tools, build, CI
+   and install scripts, dev helpers. It gets an entry only when the user or
+   the approved spec asks for it as a business requirement, such as an audit
+   log that customers are promised. In a product that is itself a tool, what
+   it does for its users is business; what its developers build and test it
+   with is not. In a preflight, clear a tooling-only change with "tooling, no
+   entry needed"; "no parent, no entry" is never a reason to draft one for
+   it. List the tooling entries you meet in your report as candidates to
+   retire, and leave them until the user decides.
 
 ## Editing files
 

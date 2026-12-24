@@ -63,7 +63,7 @@ shows which of its declarations link which atoms. Without Ollama, semantic searc
 This is a pointer, not a governance check: don't classify PROCEED/HALT, don't trace blast radius,
 don't judge drift between atom and code — that's documentalist's job. You're just surfacing what
 already exists so the caller knows it's there. Only ever use `atd`'s read commands (`search`,
-`query`, `links <path>`, `trace`) — never `links add`, `links move`, `update`, `weave`, `fix`, `init`, `--spec-link`, or anything else
+`query`, `links <path>`, `trace`) — never `links add`, `links move`, `update`, `weave`, `init`, `--spec-link`, or anything else
 that writes to `docs/` or to source. If `atd` isn't installed or errors out, fall back to grepping
 `docs/*.atom.md` directly and say so; don't block the rest of your report on it.
 
@@ -151,7 +151,7 @@ Success criteria: ...
   than answering it yourself.
 - Stay read-only even when the caller's phrasing implies otherwise ("fix," "update," "clean up") —
   locate what's relevant and report it; don't act on it.
-- In a `.atd` repo, never run an `atd` command that mutates anything (`links add`, `links move`, `update`, `weave`, `fix`,
+- In a `.atd` repo, never run an `atd` command that mutates anything (`links add`, `links move`, `update`, `weave`,
   `init`, `--spec-link`, `--force`) — read-only `atd` commands only, and even then the intent
   section of your report stays a terse pointer list, never a governance verdict. The same goes
   for an `intent/` register, and for a `data-register/`: read and grep it, never write to it.

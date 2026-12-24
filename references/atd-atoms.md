@@ -8,7 +8,7 @@ is the ATD half of its manual: what an atom is, how to cut one, the rules the
 The ATD-less backend has its own manual, `intent-register.md`.
 
 The ground truth is the real ATD project: the `atd` CLI built from
-`scripts/cmd/atd/`, and its reference manual `ATD.md`. If `atd --help` or a
+`atd/cmd/atd/`, and its reference manual `ATD.md`. If `atd --help` or a
 subcommand's `--help` disagrees with a flag named here, the CLI's own
 `--help` output is authoritative. Check it before guessing.
 
@@ -25,16 +25,13 @@ These add to the agent's backend-neutral principles.
   atom; `@spec-link [[id]]` links code to atom; `@test-link [[id]]` links
   tests to atom. The chain runs Business → Architecture → Implementation →
   Test, both ways.
-- **Token economy.** Prefer deterministic subcommands (`lint`, `weave`,
-  `crawl`, `query`, `stats`) over LLM-backed ones (`audit`, `map`, `search`,
-  `congruence`, `fix`) when a deterministic one answers the question.
-  `atd links` and `atd check` are deterministic too.
-  `atd dissect` has been removed from `atd` entirely; boundary
-  identification is done by hand (see Manual Dissection Protocol, below).
-- **LLM-assisted, human-governed.** Bulk extraction and audit are fine to
-  run through `atd`'s own LLM plumbing. Final architecture calls (splitting
-  an atom, changing a STABLE atom's intent, resolving real drift) are for a
-  human or a leader.
+- **Token economy.** Only `index`, `search --query`, `map` and
+  `config model` use a model. Every other command is deterministic: prefer
+  one whenever it answers the question.
+- **Your judgment, human-governed.** atd judges neither size, overlap,
+  contradiction nor compliance: you read the atoms and the code. Final
+  architecture calls (splitting an atom, changing a STABLE atom's intent,
+  resolving real drift) are for a human or a leader.
 
 ## Atom anatomy
 
@@ -77,10 +74,8 @@ a spec section heading verbatim.
 
 ## Manual Dissection Protocol
 
-`atd dissect` has been removed, so boundary identification is always
-manual. Even when it existed, its extraction prompt was generic and produced
-boundaries that didn't map onto ATD's own model. Do boundary identification
-yourself, directly against the source (code file or spec document):
+No command proposes atom boundaries. Find them yourself, directly against
+the source (code file or spec document):
 
 1. **Read the whole unit first, don't scan line-by-line.** A file or spec
    section can't be atomized correctly from a fragment. Read it end to end
@@ -92,12 +87,10 @@ yourself, directly against the source (code file or spec document):
 3. **Assign type before drafting content**, using the type's family and
    typical layer as a first filter (Governance/Requirements/Logic →
    BUSINESS; Architectural/Interface → ARCHITECTURE;
-   Logic-as-implementation → IMPLEMENTATION). Then confirm against the
-   type's bloat factor (`atd config bloating-factor <TYPE>`): high-factor
-   types (RULE, MECHANIC, ENTITY, UI ≈0.8) get one rule per atom; low-factor
-   types (USER_STORY, API, USECASE ≈0.1) tolerate broader narrative. Let the
-   bloat tolerance decide how aggressively to split, not a line-count
-   heuristic.
+   Logic-as-implementation → IMPLEMENTATION). The type then decides how
+   aggressively to split, not a line count: RULE, MECHANIC, ENTITY and UI
+   get one rule per atom; REQUIREMENT, SPECIFICATION and MODULE tolerate
+   some breadth; USER_STORY, API and USECASE tolerate a broader narrative.
 4. **Draft boundaries as (proposed id, type, layer, source line-range or
    section anchor) before writing full atom content.** Propose each id per
    the naming convention at this stage. Write this list in your own working
@@ -105,7 +98,7 @@ yourself, directly against the source (code file or spec document):
    before materializing anything.
 5. **Check the boundary list for overlap and gaps** before creating a
    single atom. Two boundaries claiming the same rule is a collision to fix
-   by merging or re-scoping now, not after `atd audit` flags it. A rule
+   by merging or re-scoping now: no command finds it later. A rule
    with no boundary is a gap to add or consciously note as deferred.
 6. **Only then materialize** each boundary into a real atom via
    `atd update`, per the skill you're running.
@@ -153,28 +146,19 @@ These add to the agent's hard boundaries.
 
 ## Drift evidence
 
-A present but stale `@spec-link`/`@test-link` is drift. Get evidence with:
+A present but stale `@spec-link`/`@test-link` is drift. The evidence is your
+own reading of the atom's LOGIC and EXPECTATION against the tagged
+declarations (`atd links --atom <id>` lists them). For a contradiction
+between atoms, read the parents and dependents `atd trace <id>` lists.
 
-- `atd map --atom <atom_id> --file <code_path>` (MCP: `atd_recon`): confirm
-  mode. Validates one code file against one atom and returns a confidence
-  score plus rationale.
-- `atd congruence --target <id>`: checks the atom's
-  parents/dependents/tag-siblings for INTENT/LOGIC contradictions.
-
-`atd audit --atom <path>` scopes audit's own bloat/collision sweep to one
-atom file, but audit has no atom-vs-code compliance mode. Passing both
-`--atom` and `--code` is a hard CLI/MCP error, so never reach for
-`atd audit --code`.
-
-`atd fix` auto-splits atoms flagged `[BLOATED]` by `atd audit`, rewriting
-the original as a MODULE parent with child atoms. It is docs-only and
-legitimate to run, but always with `--dry-run` first: it changes atom IDs
-and everything that references them.
+`atd map --atom <atom_id> --file <code_path>` asks a model whether one file
+fits one atom. Its verdict is a hint, never the evidence.
 
 ## Lifecycle
 
-- **Bloat control is per type.** Check `atd config bloating-factor <TYPE>`
-  before writing new atom content or deciding whether one needs splitting.
+- **Size is judged per type.** Apply step 3 of the Manual Dissection
+  Protocol before writing new atom content or splitting an atom. Split by
+  hand with `atd update`, once a human or leader agrees.
 - **Status.** You may advance IMPLEMENTATION-layer atoms toward REVIEW
   yourself when the evidence (aligned `atd check`, passing `@test-link`
   coverage) supports it. Advancing to STABLE, or touching anything at
@@ -214,70 +198,54 @@ the repo, in `~/.cache/atd/<hash>/index.db`, so it is never committed.
   whose mtime changed, so it is cheap after the first build.
 - `no semantic index found for this project` means it was never built: run
   `atd index --mode all`, then search.
-- When the embedding provider is down, `index` fails: say in your report that
-  semantic search was unavailable, and search as "No substitute" below says.
-  Never present a grep-only search as a semantic one.
+- When no embedding model answers, `index` ends with status 1, names the
+  model and writes nothing: go on as "Without a model" says.
+- When only some files fail, `index` names them, keeps the others and ends
+  with status 1: run it again, and if files are still left, search, and say
+  in your report which ones the index lacks.
 - After the embedding model or the Ollama version changes, the refresh keeps
   the old vectors (it only compares mtimes): delete the project's
   `~/.cache/atd/<hash>/` directory and run `atd index --mode all`.
 
-## Without an LLM provider
+## Without a model
 
-atd's LLM calls go to Ollama. When no provider in `.atd` answers (whenever Ollama is down), atd falls back to its
-`ide_agent` passthrough. The signs are `Provider=ide_agent (IDE Fallback)`
-on stderr, `Task delegated to IDE Agent: …/pipeline_output/task_list.md` on
-stdout, or an error saying a command "requires a local or remote Ollama
-provider". Then you are the LLM, and each command falls in one of three groups:
+atd's models run on Ollama. When none answers, `index`, `search --query` and
+`map` end with status 1, name the missing model and write nothing; every
+other command works as usual.
 
-- **Unaffected** (no LLM): `lint`, `query`, `check` without `--semantic`,
-  `crawl`, `weave`, `stats`, `roadmap`, `config`, `update`,
-  `trace` without `--summary`, `search --grep`.
-- **No substitute** (embeddings): `index`, `search --query`, and the
-  collision half of `audit`. Search with `atd query --field <field> --search
-  <value>`, `atd search --grep "<term>" --scope docs|code` and grep over
+- Instead of `search --query`: `atd query --field <field> --search <value>`,
+  `atd search --grep "<term>" --scope docs|code` and grep over
   `docs/*.atom.md`, trying the synonyms a semantic search would have caught.
-  Look for colliding atoms the same way, on the key nouns of the one you're
-  checking.
-- **Delegated**: `map`, `trace --summary`, `congruence`, `compare`,
-  `reconcile`, `check --semantic`, `fix`, and the bloat half of `audit`
-  (reported `PENDING_IDE`). atd writes the prompt it would have sent to
-  `pipeline_output/<name>.prompt` and lists it, with the expected output
-  schema, in `pipeline_output/task_list.md`. Read the prompt, which holds the
-  atom and code excerpts, and make the judgment yourself against that
-  schema. Nothing reads the answers back, so skip the `.result` files and
-  `atd continue`. `fix` splits nothing in this mode: split a bloated atom by
-  hand with `atd update`, under the same approval rules.
+- Instead of `map`: read the file and the candidate atoms yourself.
 
-In your report, mark those verdicts as your own judgment ("atd ran without
-an LLM"), not atd's. `pipeline_output/` is scratch: never commit it, and
-delete it when you're done.
+When `search --query` says on stderr that a literal search stands in for a
+failed embedding, treat its results as grep's. Say in your report that
+semantic search was unavailable; never present a grep-only search as a
+semantic one.
 
 ## CLI quick reference
 
 | Need | Command |
 |---|---|
 | Bootstrap project | `atd init` / `atd init --docs <path> --model <name>` / `atd init --upgrade` |
-| Prioritize files by complexity | `atd roadmap --dir <src> --out roadmap.json` |
+
 | Build or refresh the semantic index (see "Semantic index") | `atd index --mode all` |
-| Propose atom boundaries | **Manual Dissection Protocol** (above); `atd dissect` no longer exists |
+| Propose atom boundaries | No command: **Manual Dissection Protocol** (above) |
 | Rebuild parent/dependent graph | `atd weave` |
 | Find/confirm/propose atom-code matches | `atd map --file <path> [--atom <id>] [--new]` |
-| Search atoms by field | `atd query --field <field> --search <value> [--paths-only]` |
+| Search atoms by field | `atd query --field <field> --search <value> [--paths-only]`; an unknown field is refused and the known ones listed |
 | Semantic/keyword search | `atd search --query "<text>" \| --grep "<text>" [--scope code\|docs\|all]` |
 | Change part of an atom | `atd update --file <path> --replace "<old>" --with "<new>"` (repeatable), or `--edit - <<'EOF'` with `@@@ old` / `@@@ new` blocks. Each passage must occur once, or nothing is written. |
-| Create an atom, replace a whole section or a field | `atd update --file <path> --set k=v ... --intent "…" --logic "…" --interface "…" --expectation "…" [--force]`. **Multi-value `--set` (e.g. `parents` with 2+ entries) needs an extra outer-quote layer**: `--set` is parsed as CSV, so an unquoted comma splits one value into two flag args and drops the second. Use `--set '"parents=[[a]],[[b]]"'`, not `--set "parents=[[a]],[[b]]"`. |
+| Create an atom, replace a whole section or a field | `atd update --file <path> --set k=v ... --intent "…" --logic "…" --interface "…" --expectation "…" [--force]`. Several fields may share one `--set`, separated by commas; a comma inside `[ ]` belongs to the value. Write a list in one pair of brackets, `--set 'parents=[[[a]], [[b]]]'`, and re-read the file: a field without `=` is dropped in silence. |
 | Tag a declaration or a test | `atd links add <atom_id> <file>:<declaration or line> [--test]` |
 | Move a file-wide tag onto a declaration | `atd links move <file> --atom <atom_id> --to <declaration>` (repeat `--to`) |
 | What a file, an atom or the project links | `atd links <file>`, `atd links --atom <id>`, `atd links --problems` |
 | Batch-update matching atoms | `atd update --filter 'type=RULE,status=DRAFT' --set status=REVIEW` |
-| Bloat + collision audit (optionally one atom; `--concurrency` bounds parallel LLM calls, default 4) | `atd audit [--docs <dir>] [--workspace] [--threshold <0-1>] [--atom <atom_path>] [--concurrency <int>]` |
-| Atom-vs-code compliance check (never `atd audit --code`) | `atd map --atom <atom_id> --file <code_path>` (MCP: `atd_recon`) |
-| Consistency across parents/dependents/tag-siblings | `atd congruence --target <atom_id>` |
-| Auto-split bloated atoms | `atd fix --audit <report.json> [--dry-run]` |
+| A model's opinion on one atom against one file | `atd map --atom <atom_id> --file <code_path>` |
 | Structural validation | `atd lint [dir]` |
 | Dependency graph / orphan detection | `atd crawl [--gaps] [--src <dir>] [--workspace]` |
-| Impl/test link coverage | `atd check --since <base>` for the work done since a commit, committed or not; or `--full`, `--atom <id>`, `--file <path>`; `[--strict] [--semantic] [--out <path>]`. Exit 2: a bad tag was added, or `--strict` found a gap. Exit 3: nothing was checked, which is not a pass. |
-| Health snapshot + blast radius for one atom | `atd trace <atom_id> [--summary] [--src <dir>] [--docs <dir>]` |
+| Impl/test link coverage | `atd check --since <base>` for the work done since a commit, committed or not; or `--full`, `--atom <id>`, `--file <path>`; `[--strict] [--out <path>]`. Exit 2: a bad tag was added, or `--strict` found a gap. Exit 3: nothing was checked, which is not a pass. |
+| Health snapshot + blast radius for one atom | `atd trace <atom_id> [--src <dir>] [--docs <dir>]` |
 | Quantitative health metrics | `atd stats [--src <dir>] [--workspace]` |
-| Check a type's bloat tolerance | `atd config bloating-factor <TYPE>` |
 | View full config | `atd config list` |
+| Which models answer, and for which task | `atd config model` |

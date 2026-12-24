@@ -21,11 +21,9 @@ evidence supports it.
    Atoms it reports as linked elsewhere in the changed files need no review. Exit 3 means nothing was checked: wrong base, or no
    linked code in the change. Say which; it is not a pass. Exit 2 means a tag
    this change added is wrong: fix it (step 4). Quote the "Scope:" line in
-   your report. Add
-   `--semantic` for an LLM compliance verdict per `@spec-link` (slower, use
-   it before promoting an atom to STABLE, not on every routine sync).
-3. **For every atom the diff touches:** `atd trace <atom_id> --summary`
-   for narrative context (what governs this code and why), then read the
+   your report.
+3. **For every atom the diff touches:** `atd trace <atom_id>`
+   for context (what governs this code, what depends on it), then read the
    atom file directly (path comes from the trace output) to compare its
    `## THE RULE / LOGIC` and `## EXPECTATION` against what the diff actually
    does.
@@ -47,6 +45,8 @@ evidence supports it.
    - **Removed link** — the change deleted a tag or its declaration. If the
      atom has none left, either the behaviour is gone, which is drift, or
      the code moved without its tag, which is a missing link.
+   - **Tooling** — no atom, no tag, nothing to report as missing
+     (principle 7, business facts only).
    - **No atom exists at all** — new code with no plausible parent. If the
      leader ran the atd-architecture-capture skill during planning, this
      should be the exception (an emergent decision made mid-implementation,
@@ -62,8 +62,7 @@ evidence supports it.
      (file, line, what it does instead) and let coding-leader/human decide
      which side is wrong.
 5. **Close the loop.** After any atom edits: `atd weave`, `atd lint`, and
-   `atd check --atom <id>` for each atom you changed. Don't run `atd audit`
-   in a sync: it is slow and flags most sound atoms as bloated.
+   `atd check --atom <id>` for each atom you changed.
 6. **Report** status changes, links added, and — most importantly — every
    drift you flagged and did not resolve yourself. The report, not the
    atom, carries the provenance: whose sign-off, which chunk or merge. Atoms

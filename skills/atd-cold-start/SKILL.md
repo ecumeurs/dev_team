@@ -29,7 +29,7 @@ search in step 2.
    consumers, UI routes. Read the project's README and docs for its stated
    purpose. Work the areas that carry the most business behaviour first; on
    a large codebase, stop after the first few and report the rest as
-   uncovered. Internal tooling (build scripts, dev helpers) gets no atoms.
+   uncovered. Tooling gets no atoms (principle 7, business facts only).
 3. **Index (best-effort).** `atd index --mode all` builds the semantic vector DB. This
    needs a configured embedding provider (Ollama by default); if it's not
    available, skip it and rely on `atd query` / grep instead — don't block
@@ -48,11 +48,8 @@ search in step 2.
    --set layer=<LAYER> --set status=DRAFT --set priority=<n> --intent "..."
    --logic "..." --interface "..." --expectation "..."`. An ARCHITECTURE or
    IMPLEMENTATION atom also takes `--set parents=[[<id>]]`: the commit hook
-   refuses it without one. Check the type's
-   bloat tolerance first with `atd config bloating-factor <TYPE>` — types
-   like `RULE`/`MECHANIC` (factor ≥0.7) must stay single-rule; `MODULE`/
-   `REQUIREMENT`/`SPECIFICATION` (0.3) and `USER_STORY`/`API`/`USECASE` (0.1)
-   tolerate broader narrative. Confirm the id from the command's own output
+   refuses it without one. Size each atom by its type (Manual Dissection
+   Protocol, step 3). Confirm the id from the command's own output
    before moving on (see the ATD manual's CLI quick reference)
    — don't just assume your proposed id landed.
 6. **Weave.** `atd weave` after any batch of new atoms, to populate
@@ -66,10 +63,9 @@ search in step 2.
    <file>:<declaration>` (`--test` for a test). Tag no others. If the code
    already has file-wide tags, leave them and report how many
    `atd links --problems` lists.
-8. **Verify the extraction, don't just dump it.** Run, in order:
-   `atd weave`, `atd audit` (bloat + collision detection across the new
-   atoms), `atd congruence --target <atom_id>` for any atom whose parents/
-   dependents/tag-siblings look suspicious, `atd lint` (structural
+8. **Verify the extraction, don't just dump it.** Reread the new atoms
+   against each other for overlap, contradiction and compound rules: no
+   command checks that. Then run, in order: `atd weave`, `atd lint` (structural
    validation — required fields, enum values, broken `[[id]]` references),
    `atd crawl --gaps` (orphan STABLE atoms — shouldn't exist yet since
    everything starts DRAFT, but check anyway), `atd check --full` (atoms
