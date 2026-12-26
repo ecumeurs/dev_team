@@ -34,7 +34,7 @@ takes away what it is good at.
    the executor runs for hours without anyone to ask.
 6. **Fill in the project facts.** Run the full checks on the starting
    commit, and write down the coverage figure and any test that already
-   fails.
+   fails. When that commit doesn't exist yet, leave both to the driver.
 7. **Data.** In a repo with a data register, hand the draft to
    `data-steward` for its preflight. Its measures go under **Must hold**,
    its human decisions under **Owner's calls**.

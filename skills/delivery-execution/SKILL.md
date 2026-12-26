@@ -14,7 +14,8 @@ write the code, and you read reports rather than diffs.
 1. The plan is approved, and every owner's call is answered or names what
    waits on it. Anything else goes back to the owner now.
 2. Cut `<version>-d<id>` from `main`, in its own worktree.
-3. Set the plan's status to `building` and commit it there.
+3. Fill in the starting figures the plan leaves to you, set its status to
+   `building` and commit it there.
 4. Dispatch `fable-executor` in the background:
 
 ```

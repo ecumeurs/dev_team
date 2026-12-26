@@ -34,9 +34,15 @@ others by Fable. They never build at the same time on the same code.
 
 ## The plan
 
-`specs/versions/<version>/delivery-<id>.md`, with `<id>` an integer. One
-page: about 100 lines. When it needs more, the delivery is too big or the
-plan is deciding things that belong to the executor.
+`specs/versions/<version>/delivery-<id>.md`, with `<id>` an integer. When
+the spec numbers its own deliveries, take the next number it doesn't use.
+One page: about 1,200 words, or 1,800 when it takes over a wave plan's
+chunks. When it needs more, the delivery is too big or the plan is deciding
+things that belong to the executor.
+
+A delivery may also fix a defect: it is then built from its issue in place
+of the master spec, and its first acceptance check reproduces the fault on
+the starting commit.
 
 ```
 # <Version>, delivery <id>: <name>
@@ -59,7 +65,8 @@ measure). Only those this delivery could break.
 
 ## Read
 Links to the spec sections, design documents and architecture sections that
-govern it. For existing code, the entry points only.
+govern it. For existing code, the entry points only. A design not written
+yet is named as awaited, with the owner's call or gate that brings it.
 
 ## Acceptance
 Numbered. Each check says how it is shown: a test, a run, a measurement, or
@@ -67,12 +74,16 @@ the owner's hand. The ones for the owner's hand come last.
 
 ## Owner's calls
 | Call | Recommendation | Answer |
-Costly-to-reverse decisions this delivery needs. Answered before the build
-starts, or the part that waits on each is named.
+Decisions this delivery needs that are costly to reverse, and limits only
+the owner can set (a wait, a memory budget, a price). Answered before the
+build starts, or the part that waits on each is named.
 
 ## Project facts
 The full checks' commands, how to run the program, the starting coverage and
-the commit it was measured on, what may not be touched, the known traps.
+the commit it was measured on (the driver fills these in when the starting
+commit doesn't exist yet), what the project wants changed in the same commit
+as the code, what may not be touched, the known traps. A project that keeps
+no coverage figure says what it checks instead.
 ```
 
 **It never holds** file lists, function signatures, an order of work, a
@@ -84,7 +95,8 @@ on is a rule under **Must hold**, with its source.
 One branch, `<version>-d<id>`, cut from `main` in its own worktree. The
 executor commits there step by step; the closing's fixes and record changes
 land there too. It merges `--no-ff` into `main` when the owner asks, after
-the closing.
+the closing. When the owner's checks need a test site, it is deployed from
+the branch after the closing and before the merge, on their word.
 
 ## The gates it replaces
 

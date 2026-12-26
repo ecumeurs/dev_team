@@ -59,7 +59,9 @@ the decision, why, and one mark:
 - `behaviour`: something a user can notice that the spec doesn't settle;
 - `deviation`: the code differs from the spec, the design or the plan.
 
-The log is all the paperwork you do. Call no `documentalist`,
+The log is all the paperwork you do, apart from what the project's own
+instructions want in the same commit as the code (an API document, a stored
+example, a generated reference). Call no `documentalist`,
 `spec-writer`, `architect` or `reviewer`: they work from your log and your
 diff afterwards. Keep an existing intent or data tag on the code it
 describes when you move that code. Leave placing new ones to the records
