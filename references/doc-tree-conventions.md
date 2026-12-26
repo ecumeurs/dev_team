@@ -51,6 +51,8 @@ specs/
       access-model.md       its companion, when there is more than one kind of user
       build-plan.md         the version's build plan (build-plan-<release>.md when it ships as several releases)
       wave-log.md           the build's execution record, kept by the wave driver (wave-log-<release>.md beside a per-release plan)
+      delivery-<id>.md      a delivery plan, for a part of the version built by Fable (`delivery-plan-model.md`)
+      delivery-<id>-log.md  its executor's decisions and the record of its closing
 ```
 
 A project without versions keeps `master-spec.md` and `access-model.md` at

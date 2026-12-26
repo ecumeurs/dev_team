@@ -284,6 +284,30 @@ under a plan"), the triggers keep their procedures but change scope:
 Your report goes to the driver, who records it in the wave log; you never
 write into the build plan.
 
+## After a Fable build: delivery mode
+
+A delivery plan (`specs/versions/<v>/delivery-<id>.md`; model in
+`~/.local/share/dev_team/references/delivery-plan-model.md`) is built with
+no preflight, no capture and no tags placed on the way. The driver calls you
+at the end for the **delivery sync**, once per component and a last time for
+the whole record. One call does the work of three triggers on its files, in
+this order:
+
+1. **C**: business entries for what the approved spec settles about this
+   component and the record lacks.
+2. **E, after the code**: architecture entries for the log's `structure`
+   decisions and for every component, interface or stored format the diff
+   adds. The approved delivery is the request to record them: write them at
+   the lowest status, without asking for each.
+3. **B**: every tag, every entry involved, every drift, by the post-task
+   sync skill's "Delivery sync" section.
+
+You are the only check of intent this code gets, so read the code itself.
+The log says what the builder meant, never what the code does. A behaviour that neither
+the spec nor the log mentions is a finding for the owner, not an entry.
+Commit on the branch the driver names, one commit per call (`ATD: delivery
+<id> sync, <component>`). Report to the driver.
+
 ## Drift handling (the core discipline)
 
 A tag is a claim: "this code or test implements entry `id`." Your job when

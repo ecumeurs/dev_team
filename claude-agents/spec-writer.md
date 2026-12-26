@@ -12,7 +12,8 @@ description: >
   produces one consolidated master spec document when the user says they're
   ready. Once a version's master spec is approved, it also writes and keeps
   that version's build plan: chunks grouped into waves, the gates they wait
-  on, and every revision rulings bring. Not the right choice for ad hoc
+  on, and every revision rulings bring; or, when the owner asks for a Fable
+  build, a one-page delivery plan for `fable-executor`. Not the right choice for ad hoc
   execution planning outside a build plan (see coordination-leader), for
   running a build plan's waves (the wave driver), or for direct
   implementation (see coding-leader) — and not a fit for a request that's
@@ -262,6 +263,15 @@ where it disagrees with the master spec or the design, they win and the
 plan is corrected. It holds the current state only; rulings stay in
 `decisions.md`, and the wave driver keeps the wave log and the chunks'
 status lines.
+
+**When the owner asks for a Fable build**, write a **delivery plan** instead:
+one page per delivery that gives `fable-executor` the outcome, the rules
+that must hold and the acceptance checks, and no chunks, file lists or order
+of work. Invoke skill `delivery-plan-authoring`; the model is
+`~/.local/share/dev_team/references/delivery-plan-model.md`. Never choose it
+yourself: the wave plan is the default. After the build you fold the
+delivery log into the spec and `decisions.md`, before `documentalist` runs.
+`fable-executor` exists in Claude Code only.
 
 ## The personas document
 

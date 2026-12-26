@@ -21,6 +21,10 @@ When the owner has approved a version's master spec and asks for the build
 to be planned. The design set it builds from should be settled too; a
 screen still being designed becomes a design gate, not a guess.
 
+When the owner asks for a Fable build, stop here and load skill
+`delivery-plan-authoring` instead. When they name no executor, write the
+wave plan; you may say in one line that the other exists.
+
 When the version's goal is to restructure existing code with its behaviour
 unchanged, load skill `refactor-version` too.
 

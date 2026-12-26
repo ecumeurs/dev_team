@@ -72,6 +72,11 @@ version, per "Data register" in
   doesn't cover, or an inserted chunk adds data, the driver gets a peek
   before that part is built.
 
+Under a delivery plan (`specs/versions/<v>/delivery-<id>.md`) it is the
+same: `spec-writer` calls the preflight on the draft plan, and the driver
+calls the sync at the delivery's closing, which also places the `@data`
+tags.
+
 ## Acting on the verdict
 
 - **CLEAR**: carry the entry IDs it gives into the work and the handoff,

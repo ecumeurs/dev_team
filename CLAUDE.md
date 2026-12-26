@@ -19,7 +19,8 @@ later session on every project. Edit with care and commit as usual.
   `claude-sonnet-5-6` for codebase-explorer, multimodal-looker,
   coding-executor, chunk-builder, documentalist, security-advisor and
   web-researcher,
-  `claude-opus-5-6` for the rest. The tier mapping to restore later is
+  `claude-fable-5-2` for fable-executor (Claude Code only, no OpenCode
+  port), `claude-opus-5-6` for the rest. The tier mapping to restore later is
   `profiles/claude-models.json`.
 - Claude Code has no primary-mode agents: every agent is a subagent.
 
