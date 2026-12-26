@@ -78,3 +78,34 @@ approved with the plan, so apply them as confirmed changes, still through
 the backend's own guards and the Vision and Contract gates. Anything the
 diff changed beyond them is classified as usual, drift included. Report per
 chunk, so the driver can trace a finding to its chunk.
+
+## Delivery sync — after a Fable build
+
+Called once per component of a delivery (see "After a Fable build: delivery
+mode"), after its quality review and fixes. The code was written with no
+preflight, capture or new link, so go through it from both sides:
+
+- **From the code.** Read every changed source file of the component. For
+  each declaration that carries out an atom, place the `@spec-link`; for
+  each test that checks one, the `@test-link` (placed as the ATD manual
+  says, on the declaration, never file-wide). For behaviour with no atom,
+  look in the spec and the delivery log: create the atom for what the spec
+  settles (BUSINESS) or the log marks `structure` (ARCHITECTURE), as DRAFT
+  and through `atd`, and report the rest.
+- **From the record.** Take every atom the plan's **Must hold** cites and
+  every live atom about this component. Find the code and the test that
+  hold it. An atom with no code, or code with no test, is a finding even
+  when nothing contradicts it.
+
+Classify and treat drift as above. A log entry marked `deviation` explains a
+drift; it doesn't settle it. An atom whose code the delivery removed on
+purpose is proposed for retirement.
+
+The **last call** covers the whole record: BUSINESS atoms in the delivery's
+scope left without code or test, atoms with no live parent, duplicates
+written by separate calls, then `atd weave`, `atd lint` and
+`atd check --since <base>`.
+
+Report counts first (files read, links placed, atoms written), then every
+finding with its file and line, then what you did not reach. Never report a
+component as synced when part of it was not read.

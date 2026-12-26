@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""agent-stats: what a build-plan chunk or wave cost, read from the Claude Code
-transcripts.
+"""agent-stats: what a build-plan chunk or wave, or a delivery, cost, read from
+the Claude Code transcripts.
 
   agent-stats chunk <id> [--release v3.3]   one chunk: its owner(s) and every agent they started
   agent-stats wave <n>  [--release v3.3]    one wave: its tagged agents, the driver's turns
                                             in the wave's window, and untagged agents there
+  agent-stats delivery <id> [--release v1]  one delivery built by fable-executor, its closing
+                                            included, counted as a wave is
   agent-stats list [--release v3.3]         the releases, waves and chunks the briefs name
 
 Options: --md (markdown tables, for the wave log), --line (one line, for a chunk's
@@ -29,7 +31,9 @@ session's starting branch, not where an agent worked, so it can't be used.
 Instead a top-level agent is tagged from its brief, as wave-execution writes it:
 "Chunk mode. Build chunk 23 ... of v3.2, wave 6" (or "Resume chunk"), a chunk
 branch or worktree (v3.2-c30), a wave branch or worktree (v3.2-w6), or
-"v3.2 wave 6". Agents it starts inherit its tag. A wave's window runs from its
+"v3.2 wave 6". A delivery's are "Delivery mode. Build delivery 2 of v1",
+"delivery 2 of v1" or its branch, v1-d2. Agents it starts inherit its tag. A
+wave's window runs from its
 first tagged agent to its merge into main (from git), or to its last tagged
 agent when not merged yet.
 
@@ -78,6 +82,8 @@ BREL = r"v\d+(?:\.\d+)*"            # in a branch or worktree name it may not be
 CHUNK_HEAD_RE = re.compile(r"Chunk mode\.\s+(?:Build|Resume)\s+chunk\s+(\d+[a-z]?)\b.*?\bof\s+(" + BREL + r")\W{1,3}wave\s+(\d+)", re.S)
 CHUNK_BRANCH_RE = re.compile(r"\b(" + BREL + r")-c(\d+[a-z]?)\b")
 WAVE_BRANCH_RE = re.compile(r"\b(" + BREL + r")-w(\d+)\b")
+DELIVERY_RE = re.compile(r"\bdelivery\s+(\d+)\s+of\s+(" + BREL + r")(?![\w.]*\d)", re.I)
+DELIVERY_BRANCH_RE = re.compile(r"\b(" + BREL + r")-d(\d+)\b")
 WAVE_TEXT_RE = re.compile(r"\b(" + REL + r")\W{1,3}wave\s+(\d+)\b", re.I)
 WAVE_ONLY_RE = re.compile(r"\bwave\s+(\d+)\b", re.I)
 REL_RE = re.compile(r"\b(" + REL + r")\b")
@@ -269,6 +275,12 @@ def tag_brief(brief, description=""):
     m = CHUNK_HEAD_RE.search(head)
     if m:
         return (m.group(2), int(m.group(3)), m.group(1))
+    m = DELIVERY_RE.search(head) or DELIVERY_RE.search(description)
+    if m:
+        return (m.group(2), f"d{m.group(1)}", None)
+    m = DELIVERY_BRANCH_RE.search(head) or DELIVERY_BRANCH_RE.search(description)
+    if m:
+        return (m.group(1), f"d{m.group(2)}", None)
     rel = wave = chunk = None
     m = LOOSE_CHUNK_RE.search(head)
     if m:
@@ -365,7 +377,7 @@ def max_time(a):
 
 
 def merge_time(repo, release, wave):
-    branch = f"{release}-w{wave}"
+    branch = f"{release}-{wave}" if isinstance(wave, str) else f"{release}-w{wave}"
     try:
         out = subprocess.run(["git", "-C", repo, "log", "main", "--merges", "--format=%cI",
                               "--grep", f"^Merge {re.escape(branch)}\\b", "-1"],
@@ -379,7 +391,7 @@ def merge_time(repo, release, wave):
 
 def area_of(path):
     p = path or ""
-    if re.search(r"build-plan|wave-log", p):
+    if re.search(r"build-plan|wave-log|/delivery-\d", p):
         return "plan"
     if re.search(r"(^|/)specs/", p):
         return "spec"
@@ -553,7 +565,7 @@ def select_wave(agents, release, wave, repo):
     within = lambda when: when is not None and lo <= ts(when) <= hi
     # The driver's own turns count from the previous wave's merge (starting the wave:
     # reading the plan, cutting the branch), or from the first tagged agent.
-    prev = merge_time(repo, release, wave - 1)
+    prev = None if isinstance(wave, str) else merge_time(repo, release, wave - 1)
     d_lo = prev if prev and prev < lo else lo
     d_within = lambda when: when is not None and d_lo <= ts(when) <= hi
     selection = []
@@ -691,7 +703,7 @@ def as_json(title, total, by_role, by_chunk, acts, by_agent):
 
 def main():
     ap = argparse.ArgumentParser(prog="agent-stats", description=__doc__.split("\n\n")[0])
-    ap.add_argument("kind", choices=["chunk", "wave", "list"])
+    ap.add_argument("kind", choices=["chunk", "wave", "delivery", "list"])
     ap.add_argument("id", nargs="?")
     ap.add_argument("--release")
     ap.add_argument("--project", default=".")
@@ -719,7 +731,10 @@ def main():
         for a in agents:
             if a.depth == 1 and a.tag and a.tag[0] == release:
                 waves[a.tag[1]].add(a.tag[2])
-        for w in sorted(waves, key=lambda x: (x is None, x or 0)):
+        for w in sorted(waves, key=lambda x: (x is None, isinstance(x, str), int(str(x or 0).lstrip("d")))):
+            if isinstance(w, str):
+                print(f"{release} delivery {w[1:]}")
+                continue
             chunks = sorted((c for c in waves[w] if c), key=lambda c: (int(chunk_base(c)), c))
             print(f"{release} wave {w if w is not None else '?'}: chunks {', '.join(chunks) or '-'}")
         return
@@ -732,16 +747,17 @@ def main():
         title = f"{release} chunk {args.id}" + (f" (wave {', '.join(map(str, waves))})" if waves else "")
         extra = [f"- Owners: {len(owners)} ({', '.join(describe(o) for o in owners)})"] if len(owners) > 1 else []
     else:
-        selection, tagged, lo, hi, untagged, others = select_wave(agents, release, int(args.id), repo)
+        wave = f"d{int(args.id)}" if args.kind == "delivery" else int(args.id)
+        selection, tagged, lo, hi, untagged, others = select_wave(agents, release, wave, repo)
         if not selection:
-            sys.exit(f"agent-stats: no brief names {release} wave {args.id}")
-        merged = merge_time(repo, release, int(args.id))
-        title = f"{release} wave {args.id}"
+            sys.exit(f"agent-stats: no brief names {release} {args.kind} {args.id}")
+        merged = merge_time(repo, release, wave)
+        title = f"{release} {args.kind} {args.id}"
         extra = [f"- Ends: {'at its merge into main' if merged else 'at its last tagged agent (not merged yet)'}"]
         if untagged:
-            extra.append(f"- Counted, but their brief names no wave: " + "; ".join(f"{a.role}: {describe(a)}" for a in untagged))
+            extra.append(f"- Counted, but their brief names no {args.kind}: " + "; ".join(f"{a.role}: {describe(a)}" for a in untagged))
         if others:
-            extra.append("- Not counted: other top-level sessions active in the window, with no agent of this wave: "
+            extra.append(f"- Not counted: other top-level sessions active in the window, with no agent of this {args.kind}: "
                          + ", ".join(a.session[:8] for a in others))
 
     total, by_role, by_chunk, acts, by_agent = measure(selection)

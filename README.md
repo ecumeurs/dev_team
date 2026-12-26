@@ -39,6 +39,7 @@ Teardown leaves the timer running; stop it with
 | `coding-executor` | Implements one bounded, already-scoped step. |
 | `senior-executor` | Same, for a scoped step resting on an invariant the existing checks can't fully confirm, or as the escalation when a cheaper owner fails on one (Opus, high effort). |
 | `chunk-builder` | Builds one build-plan chunk from the wave driver's brief, with a minimal toolset. |
+| `fable-executor` | Builds a whole delivery on Fable from a one-page delivery plan. Only when the owner asks for it; Claude Code only. |
 | `codebase-explorer` | Read-only: finds code, call chains, patterns. |
 | `web-researcher` | Read-only: external libraries, docs, OSS source. |
 | `reviewer` | OKAY/REJECT gate on plans and finished work. |
@@ -78,8 +79,15 @@ under `~/work` and writes new findings to each project's `SECURITY_TODO.md`.
 2. Once approved, `spec-writer` writes a build plan: chunks grouped into
    waves (`references/build-plan-model.md`).
 3. From your top-level session, run each wave with the `wave-execution`
-   skill: one `coding-leader` per chunk, one shared preflight, test pass and
-   merge per wave.
+   skill: one builder per chunk, one shared preflight, test pass and merge
+   per wave.
+
+**Or give it to Fable.** Ask `spec-writer` for a delivery plan
+(`references/delivery-plan-model.md`): one page with the outcome, the rules
+that must hold and the acceptance checks. Then run it with the
+`delivery-execution` skill: `fable-executor` builds it without gates on the
+way, and the end is heavier, with an independent quality review, then a full
+documentalist pass over the code.
 
 ## Tools
 

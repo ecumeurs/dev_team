@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] Fable builds: `fable-executor`, `references/delivery-plan-model.md`, skills `delivery-plan-authoring` and `delivery-execution`, documentalist's delivery sync, `agent-stats delivery`. Never run. First trial: a delivery of infinite-flow-game; compare time, cost, the defects the review finds and the owner's time with that project's v1 waves 1–6 (wave log). Watch: whether one page is enough, whether the delivery sync holds on Sonnet, and coverage (Fable's arch_gm run C dropped it from 85 % to 47 %).
 - [ ] `project-catch` skill: a first version, never run. Try it on the Fable-built draft the owner means to turn into a team project, then revise it; atd itself comes first, after the Fable run (`misc/retex/atd-kinks-2026-12-22/`).
 - [ ] `refactor-version` skill: a first version, from arch_gm v0.5.1 and v0.5.2. Try it on the next refactor; its part for projects without exact reference outputs has never been run.
 - [ ] Shrink merged chunks in a build plan (they were 82 % of arch_gm v0.5.2's 23,000 words). Drafted in commit df072d8, branch `refactor-version-skill`, and held back: it needs a `doc-get shrink` command, and `chunk-cost actual`/`calibrate` must read the full chunks from git.

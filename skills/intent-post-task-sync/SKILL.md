@@ -73,3 +73,33 @@ approved with the plan, so apply them as confirmed changes, still through
 the backend's own guards and the Vision and Contract gates. Anything the
 diff changed beyond them is classified as usual, drift included. Report per
 chunk, so the driver can trace a finding to its chunk.
+
+## Delivery sync — after a Fable build
+
+Called once per component of a delivery (see "After a Fable build: delivery
+mode"), after its quality review and fixes. The code was written with no
+preflight, capture or new tag, so go through it from both sides:
+
+- **From the code.** Read every changed source file of the component. For
+  each function, type, route or stored format that carries out an entry, place
+  the tag; do the same for each test that checks one. For behaviour with no
+  entry, look in the spec and the delivery log: record what the spec
+  settles (business) or the log marks `structure` (architecture), and
+  report the rest.
+- **From the record.** Take every entry the plan's **Must hold** cites and
+  every live entry about this component. Find the code and the test that
+  hold it. An entry with no code, or code with no test, is a finding even
+  when nothing contradicts it.
+
+Classify and treat drift as above. A log entry marked `deviation` explains a
+drift; it doesn't settle it. An entry whose code the delivery removed on
+purpose is proposed for retirement.
+
+The **last call** covers the whole record: business entries in the
+delivery's scope left without code or test, architecture entries that serve
+no live business entry, duplicates written by separate calls, then the
+consistency checks.
+
+Report counts first (files read, tags placed, entries written), then every
+finding with its file and line, then what you did not reach. Never report a
+component as synced when part of it was not read.

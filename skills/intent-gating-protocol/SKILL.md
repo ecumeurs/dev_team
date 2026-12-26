@@ -93,6 +93,14 @@ task to the wave, per "Intent gating under a plan" in
 A wave preflight's halt stops the chunk it concerns, not the wave. The
 verdicts below mean the same thing per chunk.
 
+## Under a delivery plan: gate at the end
+
+When the work is a delivery built by `fable-executor`
+(`specs/versions/<v>/delivery-<id>.md`), nothing is gated while it is built.
+`spec-writer` puts the governing entries in the plan's **Must hold**, and
+the driver calls documentalist for the delivery sync at the closing (skill
+`delivery-execution`), which records, tags and checks in one pass.
+
 ## Acting on the verdict
 
 - **PROCEED** — carry the governing entry IDs forward as context for the

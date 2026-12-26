@@ -4,7 +4,8 @@ A build plan turns a version's settled master spec and design set into
 numbered **chunks**, grouped into **waves**, that the team builds one wave
 at a time. This file is the one place the model is defined. A project's
 plans state only how they differ from it (see "What a plan holds"), never
-restate it.
+restate it. A version, or part of one, that the owner gives to Fable follows
+`delivery-plan-model.md` instead.
 
 Three parties read it: `spec-writer`, who writes and maintains the plan
 (skill `build-plan-authoring`); the **wave driver**, normally the user's
