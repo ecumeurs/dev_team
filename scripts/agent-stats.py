@@ -75,7 +75,7 @@ CONTEXT_WARN = 350_000   # within 50k of the 400k cap (auto-compaction); marked 
 
 REL = r"v\d+(?:\.\d+)+"             # a release in prose is dotted: v3.3 ("plan v12" is a plan version)
 BREL = r"v\d+(?:\.\d+)*"            # in a branch or worktree name it may not be: v1-w2
-CHUNK_HEAD_RE = re.compile(r"Chunk mode\.\s+(?:Build|Resume)\s+chunk\s+(\d+[a-z]?)\b.*?\bof\s+(" + REL + r")\W{1,3}wave\s+(\d+)", re.S)
+CHUNK_HEAD_RE = re.compile(r"Chunk mode\.\s+(?:Build|Resume)\s+chunk\s+(\d+[a-z]?)\b.*?\bof\s+(" + BREL + r")\W{1,3}wave\s+(\d+)", re.S)
 CHUNK_BRANCH_RE = re.compile(r"\b(" + BREL + r")-c(\d+[a-z]?)\b")
 WAVE_BRANCH_RE = re.compile(r"\b(" + BREL + r")-w(\d+)\b")
 WAVE_TEXT_RE = re.compile(r"\b(" + REL + r")\W{1,3}wave\s+(\d+)\b", re.I)
