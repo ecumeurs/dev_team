@@ -41,7 +41,8 @@ Rules:
     one, the same as Edit's old_string/new_string. To delete
     lines, include a neighbouring line in old and keep it in new. An empty
     new deletes the old text.
-  - Blocks apply in order, each to the result of the previous ones.
+  - Blocks apply in order, each to the result of the previous ones. A file
+    may be named more than once; its blocks still apply in order.
   - Files are written only when every block of every file matched, each
     atomically, keeping its mode; a symlink's target is edited. A file with
     CRLF line endings is matched and written with CRLF.
@@ -113,8 +114,12 @@ def parse(stream, marker, default_file):
                     raise InputError(f"line {lineno}: `{marker} file` needs a path")
                 if block is not None and part == "old":
                     raise InputError(f"line {lineno}: block {block['n']} has no `{marker} new`")
-                current = (path, [])
-                files.append(current)
+                # A file named twice is one file: its blocks are applied together.
+                real = os.path.realpath(path)
+                current = next((f for f in files if os.path.realpath(f[0]) == real), None)
+                if current is None:
+                    current = (path, [])
+                    files.append(current)
                 block, part = None, None
             elif word in ("old", "old all"):
                 if block is not None and part == "old":
@@ -298,11 +303,6 @@ def main():
             print("\n".join(failures), file=sys.stderr)
             print("fedit: nothing written", file=sys.stderr)
             return 1
-        seen = {}
-        for path, real, data, _, _ in results:
-            if real in seen and seen[real] != path:
-                raise InputError(f"{path} and {seen[real]} are the same file; put its blocks under one `file` line")
-            seen[real] = path
         for path, real, data, reports, diff in results:
             if not args.dry_run:
                 write_atomic(real, data)
